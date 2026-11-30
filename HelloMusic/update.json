@@ -1,9 +1,9 @@
 {
-  "latest_version_name": "1.4 (22.11.2026) Build 051",
-  "latest_version_code": 45,
+  "latest_version_name": "1.4 (30.11.2026) Build 058",
+  "latest_version_code": 58,
   "force_update": false,
-  "release_notes": "Добавлена лента музыки, исправлены баги с некоторыми стилями",
-  "update_url": "https://appteka.store/app/f7ar342182",
+  "release_notes": "Исправили дизайн ленты, плеера и некоторых элементов интерфейса. Добавили подписку на канал - это даст награду (какую пока не скажем, сами пока не придумали). Исправили вылет приложения на Android 16. Мелкие улучшения и исправления. Спасибо, что следите за нашим продуктом! 🧡",
+  "update_url": "https://appteka.store/app/b9cr344802",
   "appteka_url": "https://appteka.store/profile/598037", 
   "rustore_url": "https://www.rustore.ru/catalog/app/acd.q.hellomusic"
 }
