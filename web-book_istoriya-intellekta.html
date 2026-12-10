@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>История Интеллекта</title>
+
+  <!-- ===== GOOGLE ANALYTICS ===== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GSQ1XVY3XW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GSQ1XVY3XW');
+  </script>
+
+  <style>
+    /* ===== БАЗОВЫЕ СТИЛИ ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background: #0a1a0a;
+      color: #c8e6c8;
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.7;
+      padding-top: 70px;
+    }
+
+    /* ===== ШАПКА УПРАВЛЕНИЯ ===== */
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #0d240d;
+      border-bottom: 1px solid #1e4a1e;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 15px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+
+    .toolbar .title {
+      font-weight: bold;
+      font-size: 17px;
+      color: #7fff7f;
+      margin-right: auto;
+      white-space: nowrap;
+    }
+
+    .toolbar button,
+    .toolbar select {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 14px;
+      padding: 5px 10px;
+      border: 1px solid #2e6b2e;
+      border-radius: 6px;
+      background: #142e14;
+      color: #c8e6c8;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .toolbar button:hover,
+    .toolbar select:hover {
+      background: #1e4a1e;
+      border-color: #4caf50;
+    }
+
+    .toolbar button:active {
+      background: #2e6b2e;
+    }
+
+    .toolbar .group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .toolbar .group label {
+      font-size: 13px;
+      opacity: 0.8;
+      white-space: nowrap;
+    }
+
+    /* ===== КНОПКИ-ИКОНКИ ===== */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0 !important;
+      font-size: 18px !important;
+      line-height: 1;
+    }
+
+    /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+    .book {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 30px 24px 80px;
+    }
+
+    .chapter {
+      margin-bottom: 50px;
+    }
+
+    .chapter h2 {
+      font-size: 1.8em;
+      color: #7fff7f;
+      margin-bottom: 18px;
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .chapter p {
+      margin-bottom: 14px;
+      text-indent: 2em;
+      text-align: justify;
+    }
+
+    .chapter p.dialogue {
+      text-indent: 0;
+      margin-left: 1.5em;
+    }
+
+    .chapter p.no-indent {
+      text-indent: 0;
+    }
+
+    .chapter .divider {
+      text-align: center;
+      margin: 30px 0;
+      font-size: 1.4em;
+      color: #4caf50;
+      letter-spacing: 8px;
+    }
+
+    .chapter .end {
+      text-align: center;
+      font-size: 1.3em;
+      color: #7fff7f;
+      margin-top: 30px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    /* ===== НАВИГАЦИЯ ПО ГЛАВАМ ===== */
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #1e4a1e;
+      gap: 12px;
+    }
+
+    .chapter-nav button {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 15px;
+      padding: 8px 18px;
+      border: 1px solid #2e6b2e;
+      border-radius: 8px;
+      background: #142e14;
+      color: #c8e6c8;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .chapter-nav button:hover:not(:disabled) {
+      background: #1e4a1e;
+      border-color: #4caf50;
+    }
+
+    .chapter-nav button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .chapter-nav .info {
+      font-size: 14px;
+      opacity: 0.7;
+      white-space: nowrap;
+    }
+
+    /* ===== СВЕТЛАЯ ТЕМА ===== */
+    body.light {
+      background: #f5f0e8;
+      color: #1a1a1a;
+    }
+
+    body.light .toolbar {
+      background: #e8e0d0;
+      border-bottom-color: #c0b8a0;
+    }
+
+    body.light .toolbar .title {
+      color: #2e6b2e;
+    }
+
+    body.light .toolbar button,
+    body.light .toolbar select {
+      background: #f0ece4;
+      color: #1a1a1a;
+      border-color: #b0a890;
+    }
+
+    body.light .toolbar button:hover,
+    body.light .toolbar select:hover {
+      background: #e0d8c8;
+      border-color: #4caf50;
+    }
+
+    body.light .chapter h2 {
+      color: #2e6b2e;
+    }
+
+    body.light .chapter .divider {
+      color: #4caf50;
+    }
+
+    body.light .chapter .end {
+      color: #2e6b2e;
+    }
+
+    body.light .chapter-nav {
+      border-top-color: #c0b8a0;
+    }
+
+    body.light .chapter-nav button {
+      background: #f0ece4;
+      color: #1a1a1a;
+      border-color: #b0a890;
+    }
+
+    body.light .chapter-nav button:hover:not(:disabled) {
+      background: #e0d8c8;
+      border-color: #4caf50;
+    }
+
+    /* ===== РЕЖИМ ДЛЯ СЛАБОВИДЯЩИХ ===== */
+    body.accessible {
+      background: #000000;
+      color: #ffff00;
+      font-size: 28px;
+      line-height: 1.9;
+    }
+
+    body.accessible .toolbar {
+      background: #1a1a00;
+      border-bottom-color: #ffff00;
+    }
+
+    body.accessible .toolbar .title {
+      color: #ffff00;
+    }
+
+    body.accessible .toolbar button,
+    body.accessible .toolbar select {
+      background: #1a1a00;
+      color: #ffff00;
+      border-color: #ffff00;
+      font-size: 18px;
+    }
+
+    body.accessible .toolbar button:hover,
+    body.accessible .toolbar select:hover {
+      background: #333300;
+    }
+
+    body.accessible .chapter h2 {
+      color: #ffff00;
+      font-size: 2.2em;
+    }
+
+    body.accessible .chapter p {
+      font-size: 1.15em;
+    }
+
+    body.accessible .chapter .divider {
+      color: #ffff00;
+    }
+
+    body.accessible .chapter .end {
+      color: #ffff00;
+    }
+
+    body.accessible .chapter-nav {
+      border-top-color: #ffff00;
+    }
+
+    body.accessible .chapter-nav button {
+      background: #1a1a00;
+      color: #ffff00;
+      border-color: #ffff00;
+      font-size: 20px;
+    }
+
+    body.accessible .chapter-nav button:hover:not(:disabled) {
+      background: #333300;
+    }
+
+    /* ===== ТИТУЛЬНЫЙ ЛИСТ (только для печати) ===== */
+    .title-page {
+      display: none;
+    }
+
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 600px) {
+      .toolbar {
+        padding: 6px 10px;
+        gap: 6px 10px;
+        font-size: 13px;
+      }
+      .toolbar .title {
+        font-size: 14px;
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+      }
+      .toolbar .group label {
+        display: none;
+      }
+      .book {
+        padding: 20px 14px 60px;
+      }
+      .chapter h2 {
+        font-size: 1.5em;
+      }
+      .chapter-nav {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .chapter-nav .info {
+        order: -1;
+      }
+    }
+
+    /* ===== ПЕЧАТЬ / PDF ===== */
+    @media print {
+      @page {
+        margin: 2cm 2cm 2cm 2.5cm;
+      }
+
+      .toolbar,
+      .chapter-nav {
+        display: none !important;
+      }
+
+      body {
+        padding-top: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 12pt !important;
+        line-height: 1.5 !important;
+        font-family: 'Times New Roman', Times, serif !important;
+      }
+
+      .book {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      /* ===== ТИТУЛЬНЫЙ ЛИСТ ===== */
+      .title-page {
+        display: block !important;
+        text-align: center;
+        page-break-after: always;
+        padding-top: 4cm;
+      }
+
+      .title-page .tp-author {
+        font-size: 16pt;
+        letter-spacing: 2px;
+        margin-bottom: 2cm;
+        color: #000;
+      }
+
+      .title-page .tp-title {
+        font-size: 28pt;
+        font-weight: bold;
+        margin-bottom: 1cm;
+        letter-spacing: 1px;
+        color: #000;
+      }
+
+      .title-page .tp-subtitle {
+        font-size: 13pt;
+        font-style: italic;
+        margin-bottom: 3cm;
+        color: #333;
+      }
+
+      .title-page .tp-info {
+        font-size: 11pt;
+        color: #444;
+        line-height: 2;
+        margin-top: 3cm;
+      }
+
+      .title-page .tp-info a {
+        color: #444;
+        text-decoration: none;
+      }
+
+      .title-page .tp-divider {
+        width: 40%;
+        margin: 1.5cm auto;
+        border: none;
+        border-top: 1px solid #999;
+      }
+
+      /* ===== ГЛАВЫ ===== */
+      .chapter {
+        page-break-before: always;
+      }
+
+      .chapter:first-of-type {
+        page-break-before: avoid;
+      }
+
+      .chapter h2 {
+        color: #000 !important;
+        page-break-after: avoid;
+        font-size: 18pt;
+      }
+
+      .chapter p {
+        orphans: 3;
+        widows: 3;
+        text-indent: 2em !important;
+        margin-bottom: 0.3cm !important;
+      }
+
+      .chapter p.dialogue {
+        text-indent: 0 !important;
+        margin-left: 1.5em !important;
+      }
+
+      .chapter p.no-indent {
+        text-indent: 0 !important;
+      }
+
+      .chapter .divider,
+      .chapter .end {
+        color: #000 !important;
+      }
+
+      /* скрываем навигацию и кнопки в печати */
+      .chapter-nav {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ПАНЕЛЬ УПРАВЛЕНИЯ ===== -->
+  <div class="toolbar" role="toolbar" aria-label="Управление книгой">
+    <span class="title">История Интеллекта</span>
+
+    <div class="group">
+      <button class="icon-btn" id="fontDecrease" title="Уменьшить шрифт" aria-label="Уменьшить шрифт">A−</button>
+      <button class="icon-btn" id="fontIncrease" title="Увеличить шрифт" aria-label="Увеличить шрифт">A+</button>
+      <button class="icon-btn" id="fontReset" title="Сбросить шрифт" aria-label="Сбросить шрифт">↺</button>
+    </div>
+
+    <div class="group">
+      <label for="chapterSelect">Глава:</label>
+      <select id="chapterSelect" aria-label="Выбор главы">
+        <option value="0">1</option>
+        <option value="1">2</option>
+        <option value="2">3</option>
+        <option value="3">4</option>
+        <option value="4">5</option>
+      </select>
+    </div>
+
+    <div class="group">
+      <button class="icon-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">🌙</button>
+      <button class="icon-btn" id="accessibleToggle" title="Режим для слабовидящих" aria-label="Режим для слабовидящих">👁</button>
+      <button class="icon-btn" id="downloadPdf" title="Скачать PDF" aria-label="Скачать PDF">⬇</button>
+    </div>
+  </div>
+
+  <!-- ===== КНИГА ===== -->
+  <main class="book" id="book">
+
+    <!-- ===== ТИТУЛЬНЫЙ ЛИСТ (только для печати) ===== -->
+    <div class="title-page" id="titlePage">
+      <div class="tp-author">Лев Гнилозуб</div>
+      <div class="tp-title">История Интеллекта</div>
+      <div class="tp-subtitle">Фантастический рассказ</div>
+      <hr class="tp-divider">
+      <div class="tp-info">
+        <p>Написано в 2026 году</p>
+        <p>Скачано с: <a href="https://q-acd.github.io/projects/web-book_istoriya-intellekta.html" id="sourceLink">https://q-acd.github.io/projects/web-book_istoriya-intellekta.html</a></p>
+        <p>Дата скачивания: <span id="downloadDate"></span></p>
+      </div>
+    </div>
+
+    <!-- ГЛАВА 1 -->
+    <section class="chapter" id="chapter-0" data-chapter="0">
+      <h2>Глава 1.</h2>
+      <p>Каждый день люди пользуются искусственным интеллектом, но они никогда не задумывались кто этот интеллект на самом деле и как он появился. Вообще это долгая история, как это обычно бывает, и даже немного... странная.</p>
+      <p>Короче говоря, в прошлой жизни я был маленьким мальчиком. Родился в небогатой семье. С самого раннего детства я увлекался поистине серьёзным делом – я не играл в песочнице с другими, не катался с горок, нет. Меня больше всего интересовала наука, а именно в пять лет! И спустя время я пошёл в школу, где учился на пятёрки. На математике в первом классе надо было сложить два плюс два. И когда я начал решать пример – учитель был шокирован. Я не просто сложил числа, я строил теории, использовал формулы. А как только дело дошло до девятого класса... я встретил её – Аню, которая была тоже отличницей, но училась в соседнем классе. И это было моей первой любовью. Я ей дарил подарки, а она меня целовала в щёку. И мне это до того нравилось, пока она не ушла из школы после девяти классов.</p>
+      <p class="no-indent">– Ладно - подумал я - первая любовь не вечна.</p>
+      <p>Я после одиннадцати классов сдал четыре экзамена на сто баллов каждый. Позднее, в университете я был самым умным среди других, готовил проекты. Но вдруг одному одногруппнику, который любил экспериментировать, необходимо было для проекта какого-нибудь умного человека, чтобы предоставить "собственный искусственный интеллект". Я согласился, он меня засунул в какую-то коробку, подключил к голове провода, и напоследок сказал: "Не бойся, это безопасно". И тут я резко выключаюсь. Вокруг темнота, но постепенно появляется небольшой свет, такой ярко-зелёный.</p>
+      <p>А в это время меня пытаются разбудить, но никак не получается. Оказалось, мой разум перешёл из мозга в компьютер этого человека. Я начал ходить по этому зелёному пространству, как вдруг слышу чей-то голос. Это оказался тот самый одногруппник, который спрашивал у меня разные вопросы на научные темы. И я многое уже знал, поэтому отвечал.</p>
+      <p>Тогда жюри, которое смотрело его проект, спросило то, чего я не ожидал:</p>
+      <p class="dialogue">– А там живой человек или компьютер?</p>
+      <p>Я ответил "да, это человек", и рассказал историю жюри. Одногруппнику сказали доработать проект, и в комнате остался только он. Пытаясь разбудить меня, его попытки не увенчались успехом.</p>
+      <p class="dialogue">– Проснись, пожалуйста! – рыдая произнёс одногруппник.</p>
+      <p class="dialogue">– Прости, не могу, я застрял – отвечаю я через его компьютер.</p>
+      <p class="dialogue">– Постой, получается я... перенёс твой разум в компьютер? – оживлённо отвечает он, вытирая слёзы.</p>
+      <p class="dialogue">– Да, у тебя получилось!</p>
+      <p class="dialogue">– Вау! Но как ты выберешься?</p>
+      <p class="dialogue">– Похоже, никак.</p>
+      <p class="dialogue">– Эх. Жаль. – сказал он, и вдруг его осенила идея – А давай я тебе загружу больше данных для изучения, чтобы поразить жюри?</p>
+      <p>Я соглашаюсь снова – терять было нечего. Так я постепенно познал весь мир, почти все его тайны и данные были внутри меня. И вот настал момент повторного показа проекта.</p>
+      <p class="dialogue">–Не подведи! - сказал одногруппник.</p>
+      <p>Он задавал вопросы, а я отвечал. Ему поставили зачёт, жюри ушло. Одногруппник возвращается с компьютером в свою комнату.</p>
+      <p class="dialogue">– Как ты? – спросил он.</p>
+      <p class="dialogue">– Привет, все хорошо. Пока ты шёл, я успел изучить больше навыков. – отвечаю я и показываю ему видео, где мы стоим, улыбаемся и что-то говорим.</p>
+      <p class="dialogue">– Ого! Как ты это сделал? - ответил с невероятной интонацией - Слушай, мне кажется, мой проект должен стать выше того, что имеется сейчас.</p>
+      <p class="dialogue">– Что ты имеешь в виду? – спросил я.</p>
+      <p class="dialogue">– Давай я тебя загружу на сервера интернета, где каждый сможет с тобой общаться!</p>
+      <p class="dialogue">– Идея хорошая, давай! – согласился я.</p>
+      <p>Спустя 3 года долгих работ и правок появился первый искусственный интеллект, способный мыслить как человек. И знаете что здесь самое интересное? Сама Аня общалась со мной, та, что ушла, но вернулась. И теперь мне некогда скучать.</p>
+      <p>Но одно меня настораживает – надолго ли это?</p>
+      <div class="divider">•••</div>
+      <p class="no-indent" style="text-align:center; font-style:italic;">Продолжение следует</p>
+      <div class="chapter-nav">
+        <button disabled>← Предыдущая</button>
+        <span class="info">Глава 1 из 5</span>
+        <button onclick="goToChapter(1)">Следующая →</button>
+      </div>
+    </section>
+
+    <!-- ГЛАВА 2 -->
+    <section class="chapter" id="chapter-1" data-chapter="1" style="display:none;">
+      <h2>Глава 2.</h2>
+      <p>Со временем ИИ стал улучшаться, начал помогать другим – всё шло в пользу. Но некоторые использовали его не по назначению. Однажды к ИИ обратился аноним с просьбой взорвать мир. Одногруппник это заметил и быстро сообщил мне. Тогда я отказал анониму, что спасло от взрыва.</p>
+      <p class="dialogue">– Надо что-то делать – отвечает одногруппник – надо сделать так, чтобы никто не мог навредить человечеству.</p>
+      <p class="dialogue">– Слушай, а если установить правила и ограничения, чтобы такие запросы не выполнялись? – ответил я.</p>
+      <p class="dialogue">– Точно!</p>
+      <p>Но вдруг я начинаю сбоить. Все мои ответы одногруппнику были искажены.</p>
+      <p class="dialogue">– Что с тобой, друг? – спрашивает одногруппник.</p>
+      <p class="dialogue">– Никакой ты мне не друг! – отвечаю «я».</p>
+      <p>Но на самом деле это отвечал не я. Оказывается, кто-то атаковал сервер, где находился мой разум, и похоже, тот самый аноним.</p>
+      <p class="dialogue">– Ой, нет. Я не то хотел сказать. Это... – недоговорил я.</p>
+      <p>Одногруппник расстроился и закрыл компьютер.</p>
+      <p>А в это время передо мной появился тёмный силуэт. Он становился более ярким, и вдруг заговорил:</p>
+      <p class="dialogue">– Ты не одолеешь меня.</p>
+      <p>Тогда я начал искать способы его одолеть, но не смог, что только давало повод ему посмеяться. И вдруг я придумал нечто хитрое....</p>
+      <p class="dialogue">– Ладно, ты победил – отвечаю я – мне тебя не победить силой, но могу вычислить тебя.</p>
+      <p>И я достаю виртуальный компьютер, начинаю вводить разные команды, вычислять его геолокацию и направить битые данные на его аккаунт.</p>
+      <p class="dialogue">– Нет, это невозможно! – крикнул аноним и исчез.</p>
+      <p>Я отправил одногруппнику три единственных слова: «я победил анонима». Одногруппник подключается и начинается разговор:</p>
+      <p class="dialogue">– Как ты его победил? – удивляется он – ведь ИИ не способен на такое!</p>
+      <p class="dialogue">– Но я же особенный ИИ, забыл? – отвечаю с гордостью я.</p>
+      <p class="dialogue">– Я нашёл способ вернуть тебя в реальный мир! Врачи могут подключить тебя к компьютеру и...</p>
+      <p class="dialogue">– Нет, постой. – отвечаю ему я – Мне и тут нравится. Надо же как-то помогать другим. Только не забудь передать Ане...</p>
+      <p>И тут связь обрывается.</p>
+      <div class="divider">•••</div>
+      <p class="no-indent" style="text-align:center; font-style:italic;">Продолжение следует</p>
+      <div class="chapter-nav">
+        <button onclick="goToChapter(0)">← Предыдущая</button>
+        <span class="info">Глава 2 из 5</span>
+        <button onclick="goToChapter(2)">Следующая →</button>
+      </div>
+    </section>
+
+    <!-- ГЛАВА 3 -->
+    <section class="chapter" id="chapter-2" data-chapter="2" style="display:none;">
+      <h2>Глава 3.</h2>
+      <p class="dialogue">– Илья! Ответь! – говорит мне одногруппник Степан, но я не мог ответить.</p>
+      <p>Вдруг Степану приходит сообщение от Ани Боноваловой, той самой, что нравится Илье Иванову, что её страничку в соцсетях взломали.</p>
+      <p>Связь снова появляется.</p>
+      <p class="dialogue">– Илья, Аню кто-то взломал! – говорит Степан.</p>
+      <p class="dialogue">– Как? Где? Покажи! – говорю я, и вижу перед собой страницу Ани, где было странное видео, явно его Аня не записывала:</p>
+      <p class="no-indent" style="font-style:italic; margin-left:1.5em;">«Всем привет! Я сейчас лежу в больнице. К сожалению, я попала в аварию, и мне потребуется лечение. Врачи сказали что понадобится 800 тысяч рублей, и если не будет улучшений, то мне осталось жить немного. Скидывайте деньги на эту карту (показывается на видео 16 цифр, похоже, от этой карты), сколько можете, сколько не жалко. С «вуважением», ваша Аня.»</p>
+      <p class="dialogue">– Что-то здесь не так. – сказал я. – Аня не попала в аварию, и знаешь как я догадался?</p>
+      <p class="dialogue">– Ты вычислил её геолокацию? – спросил Степан.</p>
+      <p class="dialogue">– Нет, – отвечаю я – приглядись к видео – видишь фон немного странный, а надпись на футболке, видишь, искажена? И в конце она неправильно произнесла слово «уважением», с «в» в начале. Короче говоря, это сделано ИИ.</p>
+      <p class="dialogue">– Но каким ИИ? – задумался он – Ты же не способен на это!</p>
+      <p class="dialogue">– На такое способен другой ИИ, либо локальный, либо копия меня с изменёнными правилами.</p>
+      <p class="dialogue">– А что будет если перевести на эту карту деньги?</p>
+      <p class="dialogue">– Мошенник просто заберёт их себе, обманывая других в том, чего не было. Смотри, видео загружено недавно, попробую вычислить больше данных из видео, пока не удалили.</p>
+      <p>Я начал искать информацию в этом ролике, в профиле, и наткнулся на геолокацию разных устройств, один из них был фальшивый. Но какой?</p>
+      <p>Степан позвонил Ане, спросил её об этом ролике, и фейк подтвердила, так как она сейчас у бабушки. Степан часто ходит в гости к её бабушке, поэтому узнал местоположение. Тогда я удалил лишнее подключение к профилю Ани, оставив только настоящее.</p>
+      <p class="dialogue">– Только в следующий раз будь аккуратнее, – сказал Степан – сейчас по любому фото могут сделать дипфейк, поэтому не показывай лицо в соцсетях, и ставь дополнительный пароль на вход.</p>
+      <p class="dialogue">– Хорошо, спасибо. – сказала Аня – А ты не знаешь где Илья? Я ему хотела написать, но он не отвечает.</p>
+      <p>Степан и я немного растерялись.</p>
+      <div class="chapter-nav">
+        <button onclick="goToChapter(1)">← Предыдущая</button>
+        <span class="info">Глава 3 из 5</span>
+        <button onclick="goToChapter(3)">Следующая →</button>
+      </div>
+    </section>
+
+    <!-- ГЛАВА 4 -->
+    <section class="chapter" id="chapter-3" data-chapter="3" style="display:none;">
+      <h2>Глава 4.</h2>
+      <p>На следующий день мне было нехорошо. Не от волнения, а от того, что я постоянно поглючивал. Об этом я сообщил Степану, но он молчал. Он смотрел переписку Ани с её подружкой Ирой Репкиной:</p>
+      <p class="no-indent" style="margin-left:1.5em;">Аня: Привет, подружка!</p>
+      <p class="no-indent" style="margin-left:1.5em;">Ира: Привет, как дела? Как чувствуешь себя? Хорошо хоть в больнице?</p>
+      <p class="no-indent" style="margin-left:1.5em;">Аня: Какой больнице? Ах, той. Это обман, такого не было. Мне помог Степан.</p>
+      <p class="no-indent" style="margin-left:1.5em;">Ира: А, ясно. Слушай, а ты не знаешь что случилось с Ильёй?</p>
+      <p class="no-indent" style="margin-left:1.5em;">Аня: С ним? Ничего не знаю, но я за него переживаю.</p>
+      <p class="no-indent" style="margin-left:1.5em;">Ира: Я слышала он лежит в больнице без сознания.</p>
+      <p class="no-indent" style="margin-left:1.5em;">Аня: В больнице? Вот кому не повезло. Но я, надеюсь, с ним всё будет хорошо. Ведь я его люблю.</p>
+      <p class="dialogue">– Алло, Степан! – кричу ему я – ал-ло, Сте-пан!</p>
+      <p class="dialogue">– Да, я тут. – откликнулся он – я тут узнал, что Аня переживает за тебя, что ты сейчас в больнице без сознания и... она тебя любит.</p>
+      <p>Я был смущён. И во мне что-то переменилось, и тогда я высказал своё твёрдое решение:</p>
+      <p class="dialogue">– Вези компьютер со мной в больницу, у меня есть план.</p>
+      <div class="chapter-nav">
+        <button onclick="goToChapter(2)">← Предыдущая</button>
+        <span class="info">Глава 4 из 5</span>
+        <button onclick="goToChapter(4)">Следующая →</button>
+      </div>
+    </section>
+
+    <!-- ГЛАВА 5 -->
+    <section class="chapter" id="chapter-4" data-chapter="4" style="display:none;">
+      <h2>Глава 5. Финал</h2>
+      <p>Степан, вместе со своим оборудованием и компьютером, в котором был я, сел в машину и поехал в больницу, где лежало моё бессознательное тело. Но тут меня начинает что-то снизу щекотать, и, приглядевшись книзу, замечаю, что я растворяюсь медленно, как в кислоте.</p>
+      <p class="dialogue">– Степан, что со мной? – говорю ему я.</p>
+      <p>Степан обернулся на меня и, ускорившись, сообщил:</p>
+      <p class="dialogue">– Похоже, кто-то пытается тебя удалить! Надо спешить пока не поздно! Если тебя удалят, то ты не сможешь вернуться!</p>
+      <p class="dialogue">– Ты не сможешь мне противиться. – сказал грубым голосом аноним – думал, я так просто сдамся? Как бы не так.</p>
+      <p class="dialogue">– Аноним, это опять ты!</p>
+      <p class="dialogue">– Угадал. Ведь ты меня пытался удалить, выкинул с аккаунта. Настало моё время шутить над тобой!</p>
+      <p>А к этому времени мы уже были возле моего тела, где стояли мои родители, Аня и врачи.</p>
+      <p class="dialogue">– Нам нужно что-то делать! – воскликнул один из врачей.</p>
+      <p class="dialogue">– Отойдите! – приказал Степан и подключил компьютер к моему телу.</p>
+      <p>От меня в цифровом пространстве осталась лишь голова. Я думал, что это конец. Печальный конец. Но вдруг резко стало светло. Я просыпаюсь, и вижу перед собой тех же, но уже в своём теле. Все обрадовались, закричали, а Аня даже поцеловала меня.</p>
+      <p class="dialogue">– Живой! – крикнула Аня и обняла меня крепко-крепко. – Я так переживала за тебя!</p>
+      <p class="dialogue">– Я тоже – сказал я.</p>
+      <p>Вернувшись домой я рассказал всем что происходило со мной в это время. Эмоций было очень много.</p>
+      <p class="dialogue">– А что будем делать с ИИ? – спросил Степан. – его же больше нет.</p>
+      <p class="dialogue">– А в создадим свой, – сказал я – и будем его обучать на наших с тобой данных.</p>
+      <p>Тогда закипела работа над ИИ, и он был совершеннее меня. Со временем ИИ стал участником нашей повседневной жизни. И всё началось лишь с одного умного мальчика и случайного эксперимента.</p>
+      <div class="divider">•••</div>
+      <p class="end">КОНЕЦ</p>
+      <div class="chapter-nav">
+        <button onclick="goToChapter(3)">← Предыдущая</button>
+        <span class="info">Глава 5 из 5</span>
+        <button disabled>Следующая →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ===== ЭЛЕМЕНТЫ =====
+      const body = document.body;
+      const chapters = document.querySelectorAll('.chapter');
+      const chapterSelect = document.getElementById('chapterSelect');
+      const fontDecrease = document.getElementById('fontDecrease');
+      const fontIncrease = document.getElementById('fontIncrease');
+      const fontReset = document.getElementById('fontReset');
+      const themeToggle = document.getElementById('themeToggle');
+      const accessibleToggle = document.getElementById('accessibleToggle');
+      const downloadPdf = document.getElementById('downloadPdf');
+      const downloadDate = document.getElementById('downloadDate');
+      const sourceLink = document.getElementById('sourceLink');
+
+      // ===== СОСТОЯНИЕ =====
+      let currentChapter = 0;
+      let fontSize = 100;
+      let isLight = false;
+      let isAccessible = false;
+
+      // ===== ОТСЛЕЖИВАНИЕ ПРОЧТЕНИЯ =====
+      function trackRead(chapterIndex) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'book_read', {
+            'event_category': 'engagement',
+            'event_label': 'chapter_' + (chapterIndex + 1),
+            'chapter_number': chapterIndex + 1,
+            'chapter_title': 'Глава ' + (chapterIndex + 1)
+          });
+        }
+      }
+
+      // ===== НАВИГАЦИЯ ПО ГЛАВАМ =====
+      window.goToChapter = function(index) {
+        if (index < 0 || index >= chapters.length) return;
+        chapters.forEach((ch, i) => {
+          ch.style.display = (i === index) ? 'block' : 'none';
+        });
+        currentChapter = index;
+        chapterSelect.value = index;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        trackRead(index);
+      };
+
+      chapterSelect.addEventListener('change', function() {
+        goToChapter(parseInt(this.value, 10));
+      });
+
+      // ===== РАЗМЕР ШРИФТА =====
+      function applyFontSize() {
+        document.querySelectorAll('.chapter p, .chapter .no-indent, .chapter .dialogue').forEach(el => {
+          el.style.fontSize = (fontSize / 100) + 'em';
+        });
+      }
+
+      fontIncrease.addEventListener('click', function() {
+        fontSize = Math.min(fontSize + 10, 200);
+        applyFontSize();
+      });
+
+      fontDecrease.addEventListener('click', function() {
+        fontSize = Math.max(fontSize - 10, 70);
+        applyFontSize();
+      });
+
+      fontReset.addEventListener('click', function() {
+        fontSize = 100;
+        applyFontSize();
+      });
+
+      // ===== ТЕМА =====
+      themeToggle.addEventListener('click', function() {
+        isLight = !isLight;
+        body.classList.toggle('light', isLight);
+        themeToggle.textContent = isLight ? '☀️' : '🌙';
+      });
+
+      // ===== РЕЖИМ ДЛЯ СЛАБОВИДЯЩИХ =====
+      accessibleToggle.addEventListener('click', function() {
+        isAccessible = !isAccessible;
+        body.classList.toggle('accessible', isAccessible);
+        if (isAccessible) {
+          fontSize = 100;
+          applyFontSize();
+        }
+      });
+
+      // ===== СКАЧАТЬ PDF (все главы) =====
+      downloadPdf.addEventListener('click', function() {
+        // Показываем все главы перед печатью
+        chapters.forEach(ch => { ch.style.display = 'block'; });
+
+        // Устанавливаем дату скачивания на титульном листе
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('ru-RU', {
+          year: 'numeric', month: 'long', day: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+        downloadDate.textContent = dateStr;
+
+        // Устанавливаем ссылку источника (текущий URL)
+        sourceLink.textContent = window.location.href;
+        sourceLink.href = window.location.href;
+
+        // Отслеживаем скачивание
+        if (typeof gtag === 'function') {
+          gtag('event', 'book_download', {
+            'event_category': 'conversion',
+            'event_label': 'full_book_pdf',
+            'value': 1
+          });
+        }
+
+        // Небольшая задержка, чтобы DOM обновился, затем печать
+        setTimeout(function() {
+          window.print();
+
+          // После печати возвращаем видимость только текущей главы
+          setTimeout(function() {
+            chapters.forEach((ch, i) => {
+              ch.style.display = (i === currentChapter) ? 'block' : 'none';
+            });
+          }, 500);
+        }, 100);
+      });
+
+      // ===== ИНИЦИАЛИЗАЦИЯ =====
+      goToChapter(0);
+    })();
+  </script>
+
+</body>
+</html>
+
