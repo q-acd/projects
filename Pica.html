@@ -1,0 +1,10039 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101018">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Pica 4.0 — видеокружочки</title>
+
+<style>
+:root{
+ --bg:#101018;
+ --card:#191b25;
+ --panel:#252836;
+ --text:#f7f8fc;
+ --muted:#959bae;
+ --line:#ffffff12;
+ --a:#339af0;
+ --b:#6574ff;
+ --grad:linear-gradient(135deg,var(--a),var(--b));
+ --red:#ff5266;
+ --green:#39d69b;
+ --top:env(safe-area-inset-top,0px);
+ --bottom:env(safe-area-inset-bottom,0px);
+ color-scheme:dark
+}
+
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent
+}
+
+html,body{
+ margin:0;
+ min-height:100%;
+ background:var(--bg);
+ color:var(--text);
+ font:15px/1.45 -apple-system,BlinkMacSystemFont,
+ "Segoe UI",Roboto,Arial,sans-serif
+}
+
+body{
+ overflow-x:hidden;
+ overscroll-behavior-y:none
+}
+
+body.busy{
+ overflow:hidden
+}
+
+button,input,select,textarea{
+ font:inherit
+}
+
+button{
+ color:inherit;
+ border:0;
+ background:none;
+ cursor:pointer;
+ user-select:none;
+ -webkit-user-select:none;
+ transition:transform .16s,opacity .2s,background .2s
+}
+
+button:active:not(:disabled){
+ transform:scale(.95)
+}
+
+button:disabled{
+ opacity:.4;
+ cursor:not-allowed
+}
+
+button:focus-visible{
+ outline:3px solid var(--a);
+ outline-offset:3px
+}
+
+[hidden]{
+ display:none!important
+}
+
+svg{
+ display:block;
+ flex-shrink:0
+}
+
+h1,h2,h3,p{
+ margin-top:0
+}
+
+h1{
+ font-size:29px;
+ line-height:1.2;
+ letter-spacing:-1px;
+ margin-bottom:5px
+}
+
+h2{
+ font-size:18px;
+ margin-bottom:12px
+}
+
+h3{
+ font-size:15px;
+ margin-bottom:12px
+}
+
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.full{width:100%}
+
+.row{
+ display:flex;
+ align-items:center;
+ gap:10px
+}
+
+.spread{
+ justify-content:space-between
+}
+
+.flex{
+ flex:1;
+ min-width:0
+}
+
+.wrap{
+ flex-wrap:wrap
+}
+
+.app{
+ padding-bottom:calc(120px + var(--bottom));
+ min-height:100dvh
+}
+
+.page{
+ display:none;
+ max-width:700px;
+ margin:auto;
+ padding:calc(20px + var(--top)) 17px 25px
+}
+
+.page.active{
+ display:block;
+ animation:fade .22s ease
+}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(6px)}
+ to{opacity:1;transform:none}
+}
+
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin:6px 0 23px
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ font-size:34px;
+ line-height:1.1;
+ letter-spacing:-1.8px;
+ font-weight:900
+}
+
+.brand i{
+ font-style:normal;
+ color:var(--a)
+}
+
+.plus-badge{
+ font-size:10px;
+ background:linear-gradient(135deg,#9766ff,#ed70cb);
+ color:white;
+ border-radius:8px;
+ padding:4px 7px;
+ letter-spacing:.4px;
+ font-weight:800
+}
+
+.primary,.secondary,.danger,.positive{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ padding:14px 17px;
+ border-radius:15px;
+ font-weight:650
+}
+
+.primary{
+ color:white;
+ background:var(--grad);
+ box-shadow:0 7px 22px #339af024
+}
+
+.secondary{
+ background:var(--panel);
+ border:1px solid var(--line)
+}
+
+.danger{
+ color:var(--red);
+ background:#ff52661b
+}
+
+.positive{
+ background:var(--green);
+ color:#082c20
+}
+
+.icon-btn{
+ width:46px;
+ height:46px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:var(--panel);
+ flex-shrink:0
+}
+
+.section{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:23px 0 13px;
+ gap:10px
+}
+
+.section h2{
+ margin:0
+}
+
+/* Главная */
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ display:flex;
+ align-items:center;
+ min-height:172px;
+ padding:24px;
+ border-radius:28px;
+ background:var(--grad);
+ color:white
+}
+
+.hero:before,.hero:after{
+ content:"";
+ position:absolute;
+ border:1px solid #ffffff35;
+ border-radius:50%;
+ z-index:-1
+}
+
+.hero:before{
+ width:245px;
+ height:245px;
+ right:-67px
+}
+
+.hero:after{
+ width:178px;
+ height:178px;
+ right:-34px
+}
+
+.hero-text{
+ max-width:70%
+}
+
+.hero h2{
+ font-size:22px;
+ letter-spacing:-.6px;
+ margin-bottom:6px
+}
+
+.hero p{
+ font-size:13px;
+ opacity:.84;
+ margin-bottom:17px
+}
+
+.hero button{
+ padding:11px 18px;
+ border-radius:30px;
+ background:white;
+ color:#182334;
+ font-weight:700
+}
+
+.hero-icon{
+ width:80px;
+ height:80px;
+ position:absolute;
+ right:17px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ border:2px solid #ffffff88;
+ background:#ffffff22
+}
+
+.hero-icon svg{
+ width:36px;
+ height:36px
+}
+
+.empty{
+ padding:36px 20px;
+ border-radius:23px;
+ text-align:center;
+ background:var(--card);
+ border:1px solid var(--line)
+}
+
+.empty-icon{
+ width:82px;
+ height:82px;
+ margin:0 auto 17px;
+ display:grid;
+ place-items:center;
+ color:var(--a);
+ background:var(--panel);
+ border-radius:50%
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px
+}
+
+.video-card{
+ min-width:0;
+ border-radius:24px;
+ background:var(--card);
+ padding:11px;
+ border:1px solid var(--line)
+}
+
+.thumb{
+ position:relative;
+ overflow:hidden;
+ width:100%;
+ aspect-ratio:1;
+ border-radius:50%;
+ background:#090b10
+}
+
+.thumb.custom{
+ border-radius:18px
+}
+
+.thumb video{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ pointer-events:none
+}
+
+.thumb-overlay{
+ position:absolute;
+ inset:0;
+ display:grid;
+ place-items:center
+}
+
+.thumb-overlay span{
+ display:grid;
+ place-items:center;
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ background:#0005;
+ color:white;
+ backdrop-filter:blur(8px)
+}
+
+.video-meta{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:5px;
+ margin-top:11px;
+ font-size:11px;
+ color:var(--muted)
+}
+
+.duration{
+ padding:4px 7px;
+ border-radius:10px;
+ background:var(--panel);
+ font-variant-numeric:tabular-nums
+}
+
+/* Плавающая навигация */
+
+.dock{
+ position:fixed;
+ z-index:30;
+ bottom:calc(16px + var(--bottom));
+ left:50%;
+ transform:translateX(-50%);
+ display:flex;
+ align-items:center;
+ width:min(calc(100% - 32px),540px);
+ gap:13px;
+ pointer-events:none
+}
+
+.island{
+ flex:1;
+ min-width:0;
+ display:flex;
+ padding:6px;
+ gap:3px;
+ border-radius:40px;
+ background:var(--card);
+ background:color-mix(in srgb,var(--card) 86%,transparent);
+ border:1px solid var(--line);
+ backdrop-filter:blur(25px) saturate(160%);
+ -webkit-backdrop-filter:blur(25px) saturate(160%);
+ box-shadow:0 12px 42px #0003;
+ pointer-events:auto
+}
+
+.island button{
+ flex:1;
+ min-width:0;
+ min-height:54px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ padding:5px 3px;
+ color:var(--muted);
+ border-radius:30px;
+ font-size:10.5px;
+ font-weight:550
+}
+
+.island button.active{
+ color:var(--a);
+ background:color-mix(in srgb,var(--a) 15%,transparent)
+}
+
+.island button span:last-child{
+ max-width:100%;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap
+}
+
+.island svg{
+ width:23px;
+ height:23px
+}
+
+.dock-record{
+ width:68px;
+ height:68px;
+ display:grid;
+ place-items:center;
+ flex-shrink:0;
+ border-radius:50%;
+ background:var(--grad);
+ color:white;
+ box-shadow:0 8px 28px #339af047;
+ border:1px solid #ffffff25;
+ pointer-events:auto
+}
+
+.dock-record svg{
+ width:31px;
+ height:31px
+}
+
+/* Настройки */
+
+.card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:21px;
+ padding:17px;
+ margin:13px 0
+}
+
+.setting-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:13px;
+ padding:10px 0
+}
+
+.setting-row>span:first-child{
+ flex:1;
+ min-width:0
+}
+
+select,input[type=text],input[type=search],textarea{
+ background:var(--panel);
+ border:1px solid var(--line);
+ color:var(--text);
+ border-radius:12px;
+ padding:11px;
+ outline:none
+}
+
+select{
+ max-width:58%
+}
+
+input[type=text]:focus,
+input[type=search]:focus,
+textarea:focus{
+ border-color:var(--a)
+}
+
+input[type=range]{
+ width:100%;
+ margin:0;
+ min-height:28px;
+ accent-color:var(--a);
+ cursor:pointer
+}
+
+input[type=color]{
+ width:65px;
+ height:42px;
+ padding:3px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:12px
+}
+
+.toggle{
+ position:relative;
+ width:48px;
+ height:28px;
+ flex-shrink:0
+}
+
+.toggle input{
+ width:0;
+ height:0;
+ opacity:0
+}
+
+.toggle span{
+ position:absolute;
+ inset:0;
+ background:#85899c66;
+ border-radius:30px;
+ cursor:pointer;
+ transition:.2s
+}
+
+.toggle span:before{
+ content:"";
+ position:absolute;
+ width:22px;
+ height:22px;
+ left:3px;
+ top:3px;
+ background:white;
+ border-radius:50%;
+ transition:.2s
+}
+
+.toggle input:checked+span{
+ background:var(--a)
+}
+
+.toggle input:checked+span:before{
+ transform:translateX(20px)
+}
+
+.preview{
+ width:min(80vw,350px);
+ aspect-ratio:1;
+ margin:15px auto 22px;
+ position:relative;
+ overflow:hidden;
+ border-radius:28px;
+ background:var(--panel)
+}
+
+.preview canvas{
+ width:100%;
+ height:100%;
+ display:block
+}
+
+#styleSource{
+ position:absolute;
+ width:2px;
+ height:2px;
+ opacity:.01;
+ pointer-events:none
+}
+
+.chips{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding:4px 3px 9px;
+ scrollbar-width:none
+}
+
+.chips::-webkit-scrollbar{
+ display:none
+}
+
+.chip{
+ flex-shrink:0;
+ padding:11px 15px;
+ border-radius:26px;
+ background:var(--panel);
+ border:1px solid transparent;
+ color:var(--muted);
+ font-size:13px;
+ white-space:nowrap
+}
+
+.chip.active{
+ border-color:var(--a);
+ color:var(--text);
+ background:color-mix(in srgb,var(--a) 17%,var(--panel))
+}
+
+.chip.locked{
+ opacity:.72
+}
+
+.gradient-chip{
+ min-width:80px;
+ min-height:66px;
+ border-radius:18px;
+ color:white!important;
+ text-shadow:0 1px 4px #0009
+}
+
+.gradient-chip.active{
+ border-color:white;
+ outline:2px solid var(--a);
+ outline-offset:2px
+}
+
+.accent-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px
+}
+
+.accent{
+ height:46px;
+ display:grid;
+ place-items:center;
+ color:white;
+ border-radius:14px;
+ background:var(--swatch)
+}
+
+.accent.active{
+ outline:2px solid var(--a);
+ outline-offset:3px
+}
+
+.theme-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px
+}
+
+.theme-option{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ padding:8px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:var(--panel);
+ font-size:11px;
+ text-align:left;
+ min-width:0
+}
+
+.theme-option.active{
+ outline:2px solid var(--a);
+ outline-offset:1px
+}
+
+.theme-mini{
+ width:100%;
+ height:67px;
+ position:relative;
+ overflow:hidden;
+ border-radius:11px;
+ background:var(--mini-bg)
+}
+
+.theme-mini:before{
+ content:"";
+ position:absolute;
+ width:65%;
+ height:14px;
+ top:12px;
+ left:8px;
+ border-radius:7px;
+ background:var(--mini-card)
+}
+
+.theme-mini:after{
+ content:"";
+ position:absolute;
+ width:45%;
+ height:20px;
+ right:8px;
+ bottom:9px;
+ border-radius:13px;
+ background:var(--mini-accent)
+}
+
+.theme-name{
+ display:block;
+ width:100%;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis
+}
+
+/* Pica Plus */
+
+.plus-card{
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ color:white;
+ border-radius:24px;
+ padding:21px;
+ background:linear-gradient(135deg,#6a4ae3,#a251dc,#d969ba);
+ margin:15px 0
+}
+
+.plus-card:before{
+ content:"✦";
+ position:absolute;
+ z-index:-1;
+ right:-12px;
+ top:-45px;
+ font-size:180px;
+ color:#ffffff20;
+ transform:rotate(15deg)
+}
+
+.plus-card h2{
+ font-size:24px;
+ letter-spacing:-.6px
+}
+
+.plus-card p{
+ color:#ffffffe0;
+ font-size:13px
+}
+
+.plus-card button{
+ padding:13px 16px;
+ border-radius:15px;
+ background:white;
+ color:#764cdb;
+ font-weight:750
+}
+
+.plus-star{
+ width:80px;
+ height:80px;
+ display:grid;
+ place-items:center;
+ margin:4px auto 15px;
+ border-radius:26px;
+ font-size:45px;
+ color:white;
+ background:linear-gradient(135deg,#7350ee,#dd69bd);
+ box-shadow:0 8px 28px #a453dc33
+}
+
+.feature{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:12px 0
+}
+
+.feature-icon{
+ width:42px;
+ height:42px;
+ background:#a16afb20;
+ color:#ae7cff;
+ flex-shrink:0;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ font-size:21px
+}
+
+.feature b{
+ display:block;
+ font-size:14px
+}
+
+.feature small{
+ color:var(--muted)
+}
+
+/* Камера */
+
+.camera{
+ position:fixed;
+ inset:0;
+ z-index:50;
+ overflow:hidden;
+ background:#10151e;
+ color:white;
+ touch-action:none;
+ user-select:none;
+ -webkit-user-select:none;
+ -webkit-touch-callout:none;
+ isolation:isolate;
+ --size:min(86vw,54dvh,480px)
+}
+
+.camera-bg{
+ position:absolute;
+ z-index:-2;
+ inset:0;
+ background:radial-gradient(
+ ellipse at 50% 40%,#34435b,#10141c 78%)
+}
+
+.camera-glow{
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ opacity:.18
+}
+
+.camera-top{
+ position:absolute;
+ z-index:8;
+ top:calc(16px + var(--top));
+ left:18px;
+ right:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center
+}
+
+.round{
+ width:47px;
+ height:47px;
+ border:1px solid #ffffff12;
+ border-radius:50%;
+ background:#ffffff19;
+ color:white;
+ display:grid;
+ place-items:center;
+ flex-shrink:0
+}
+
+.round.active{
+ color:#ffdb67;
+ background:#ffcf4a30
+}
+
+.timer{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:10px 16px;
+ border-radius:30px;
+ background:#0003;
+ font-size:16px;
+ font-weight:650;
+ font-variant-numeric:tabular-nums
+}
+
+.dot{
+ height:9px;
+ width:9px;
+ background:#ffffff66;
+ border-radius:50%
+}
+
+.dot.live{
+ background:#ff5263;
+ animation:blink 1s infinite
+}
+
+@keyframes blink{
+ 50%{opacity:.3}
+}
+
+.camera-center{
+ position:absolute;
+ width:var(--size);
+ height:var(--size);
+ left:50%;
+ top:43%;
+ transform:translate(-50%,-50%)
+}
+
+.camera-stage{
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ border-radius:50%;
+ background:#161b25;
+ box-shadow:0 17px 65px #0005;
+ touch-action:none
+}
+
+.camera-stage.custom{
+ border-radius:27px
+}
+
+#camVideo,#camCanvas{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:cover;
+ pointer-events:none
+}
+
+#camCanvas{
+ opacity:.01
+}
+
+#camCanvas.visible{
+ opacity:1
+}
+
+.ring{
+ position:absolute;
+ width:calc(100% + 18px);
+ height:calc(100% + 18px);
+ left:-9px;
+ top:-9px;
+ transform:rotate(-90deg);
+ overflow:visible;
+ pointer-events:none
+}
+
+.ring-bg{
+ fill:none;
+ stroke:#ffffff28;
+ stroke-width:3
+}
+
+.ring-value{
+ fill:none;
+ stroke:var(--a);
+ stroke-width:4.5;
+ stroke-linecap:round;
+ stroke-dasharray:100;
+ stroke-dashoffset:100;
+ transition:stroke-dashoffset .09s linear
+}
+
+.camera-center.custom .ring{
+ display:none
+}
+
+.linear{
+ position:absolute;
+ bottom:-15px;
+ width:100%;
+ height:4px;
+ overflow:hidden;
+ background:#ffffff30;
+ border-radius:10px
+}
+
+.linear span{
+ display:block;
+ height:100%;
+ width:0;
+ background:var(--a)
+}
+
+.loader{
+ position:absolute;
+ z-index:6;
+ inset:0;
+ display:grid;
+ place-items:center;
+ background:#11182755
+}
+
+.spinner{
+ width:39px;
+ height:39px;
+ border:3px solid #ffffff40;
+ border-top-color:white;
+ border-radius:50%;
+ animation:spin .75s linear infinite
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+.cam-status{
+ position:absolute;
+ width:100%;
+ text-align:center;
+ bottom:calc(100% + 22px);
+ font-size:12px;
+ color:#ffffffc0
+}
+
+.cam-info{
+ position:absolute;
+ top:calc(100% + 24px);
+ width:100%;
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ font-size:11px;
+ color:#ffffffaa;
+ font-variant-numeric:tabular-nums
+}
+
+.cam-info span{
+ padding:5px 10px;
+ background:#0002;
+ border-radius:20px
+}
+
+#zoomLabel{
+ position:absolute;
+ z-index:7;
+ bottom:15%;
+ left:50%;
+ transform:translateX(-50%);
+ padding:7px 13px;
+ border-radius:25px;
+ background:#0007;
+ font-weight:650;
+ font-size:13px
+}
+
+.cam-bottom{
+ position:absolute;
+ z-index:10;
+ bottom:calc(25px + var(--bottom));
+ left:0;
+ right:0;
+ display:grid;
+ grid-template-columns:1fr 1fr 1fr;
+ justify-items:center;
+ align-items:center;
+ padding:0 22px
+}
+
+.hint{
+ position:absolute;
+ bottom:calc(126px + var(--bottom));
+ left:10px;
+ right:10px;
+ color:#ffffffbd;
+ font-size:13px;
+ text-align:center;
+ pointer-events:none
+}
+
+.rec{
+ width:83px;
+ height:83px;
+ display:grid;
+ place-items:center;
+ padding:6px;
+ border:4px solid #ffffffed;
+ background:#ffffff13;
+ border-radius:50%;
+ touch-action:none;
+ box-shadow:0 7px 25px #0003
+}
+
+.rec:active:not(:disabled){
+ transform:none
+}
+
+.rec-inner{
+ width:100%;
+ height:100%;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:var(--a);
+ transition:.18s
+}
+
+.rec-inner svg{
+ width:30px;
+ height:30px
+}
+
+.rec.recording{
+ border-color:var(--a);
+ box-shadow:0 0 0 9px #339af024
+}
+
+.rec.recording .rec-inner{
+ width:32px;
+ height:32px;
+ border-radius:9px;
+ background:#ff455e
+}
+
+.rec.recording svg{
+ display:none
+}
+
+.rec.locked{
+ border-color:var(--green);
+ box-shadow:0 0 0 9px #35d38a22
+}
+
+.rec.cancelling{
+ border-color:var(--red)
+}
+
+.lock-guide{
+ position:absolute;
+ z-index:9;
+ bottom:calc(160px + var(--bottom));
+ left:50%;
+ transform:translateX(-50%);
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ padding:12px;
+ background:#ffffff1a;
+ border-radius:30px;
+ pointer-events:none
+}
+
+.screen-flash{
+ position:absolute;
+ z-index:5;
+ inset:0;
+ box-shadow:inset 0 0 100px 35px #fff;
+ opacity:.8;
+ pointer-events:none
+}
+
+/* Редактор */
+
+.overlay{
+ position:fixed;
+ inset:0;
+ z-index:65;
+ overflow:auto;
+ overscroll-behavior:contain;
+ background:var(--bg)
+}
+
+.overlay-inner{
+ max-width:640px;
+ margin:auto;
+ padding:calc(15px + var(--top)) 17px
+ calc(28px + var(--bottom))
+}
+
+.overlay-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:17px
+}
+
+.overlay-header h2{
+ margin:0
+}
+
+.editor-stage{
+ position:relative;
+ width:min(100%,46dvh,440px);
+ aspect-ratio:1;
+ margin:0 auto;
+ background:#090b10;
+ border-radius:24px;
+ overflow:hidden;
+ touch-action:none;
+ cursor:grab;
+ user-select:none
+}
+
+.editor-stage:active{
+ cursor:grabbing
+}
+
+#editorVideo,#editorCanvas{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ pointer-events:none
+}
+
+#editorVideo{
+ opacity:.01
+}
+
+#editorCanvas{
+ display:block
+}
+
+.crop-grid{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ opacity:0;
+ transition:opacity .2s;
+ background:
+ linear-gradient(90deg,
+ transparent 33.1%,#ffffff50 33.3%,
+ transparent 33.5%,transparent 66.4%,
+ #ffffff50 66.6%,transparent 66.8%),
+ linear-gradient(
+ transparent 33.1%,#ffffff50 33.3%,
+ transparent 33.5%,transparent 66.4%,
+ #ffffff50 66.6%,transparent 66.8%)
+}
+
+.editor-stage.dragging .crop-grid{
+ opacity:1
+}
+
+.editor-hint{
+ text-align:center;
+ font-size:12px;
+ color:var(--muted);
+ margin:10px 0 16px
+}
+
+.value{
+ font-weight:650;
+ color:var(--a);
+ font-variant-numeric:tabular-nums
+}
+
+.trim-row{
+ display:grid;
+ grid-template-columns:62px 1fr 66px;
+ align-items:center;
+ gap:10px;
+ margin-top:12px;
+ font-size:12px
+}
+
+.trim-row output{
+ color:var(--a);
+ text-align:right;
+ font-variant-numeric:tabular-nums
+}
+
+.timeline{
+ position:relative;
+ width:100%;
+ height:9px;
+ margin-top:15px;
+ background:var(--panel);
+ overflow:hidden;
+ border-radius:10px
+}
+
+.timeline span{
+ position:absolute;
+ top:0;
+ bottom:0;
+ background:var(--grad);
+ border-radius:10px
+}
+
+.progress{
+ height:9px;
+ width:100%;
+ border-radius:10px;
+ overflow:hidden;
+ background:var(--panel);
+ margin:16px 0
+}
+
+.progress span{
+ display:block;
+ height:100%;
+ width:0;
+ background:var(--grad);
+ transition:width .12s
+}
+
+.export-percent{
+ font-size:35px;
+ letter-spacing:-1px;
+ font-weight:800;
+ font-variant-numeric:tabular-nums
+}
+
+.export-status{
+ font-size:13px;
+ color:var(--muted);
+ margin-top:10px
+}
+
+/* Собственный язык */
+
+.string-row{
+ padding:14px 0;
+ border-bottom:1px solid var(--line)
+}
+
+.string-row:last-child{
+ border-bottom:0
+}
+
+.string-key{
+ display:block;
+ font-family:ui-monospace,monospace;
+ color:var(--a);
+ font-size:12px;
+ margin-bottom:6px;
+ overflow-wrap:anywhere
+}
+
+.string-original{
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:8px;
+ overflow-wrap:anywhere
+}
+
+.string-row input{
+ width:100%
+}
+
+.language-toolbar{
+ position:sticky;
+ z-index:2;
+ top:0;
+ padding:12px 0;
+ background:var(--bg)
+}
+
+/* Модальные окна */
+
+.backdrop{
+ position:fixed;
+ z-index:90;
+ inset:0;
+ background:#0009;
+ backdrop-filter:blur(9px);
+ display:flex;
+ align-items:flex-end;
+ justify-content:center
+}
+
+.sheet{
+ width:100%;
+ max-width:680px;
+ max-height:92dvh;
+ overflow:auto;
+ padding:20px 18px calc(23px + var(--bottom));
+ background:var(--card);
+ border-radius:27px 27px 0 0;
+ animation:rise .22s ease
+}
+
+@keyframes rise{
+ from{opacity:.5;transform:translateY(55px)}
+ to{opacity:1;transform:none}
+}
+
+.handle{
+ width:40px;
+ height:5px;
+ background:var(--muted);
+ opacity:.35;
+ border-radius:8px;
+ margin:-7px auto 18px
+}
+
+.sheet-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:15px;
+ gap:10px
+}
+
+.sheet-heading h2{
+ margin:0
+}
+
+.player{
+ width:min(100%,47dvh,420px);
+ aspect-ratio:1;
+ overflow:hidden;
+ background:#000;
+ border-radius:23px;
+ margin:0 auto 15px
+}
+
+.player video{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:contain
+}
+
+.actions{
+ display:flex;
+ gap:10px;
+ margin-top:11px
+}
+
+.actions>*{
+ flex:1;
+ min-width:0;
+ padding:13px 9px
+}
+
+.toast{
+ position:fixed;
+ z-index:150;
+ left:50%;
+ bottom:calc(105px + var(--bottom));
+ transform:translate(-50%,20px);
+ opacity:0;
+ pointer-events:none;
+ width:max-content;
+ max-width:90vw;
+ padding:13px 18px;
+ background:#262b38f0;
+ border:1px solid #ffffff15;
+ color:white;
+ text-align:center;
+ border-radius:21px;
+ font-size:13px;
+ transition:.2s;
+ backdrop-filter:blur(15px)
+}
+
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0)
+}
+
+@media(min-width:600px){
+ .grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))
+ }
+ .cam-bottom{
+  max-width:480px;
+  margin:auto
+ }
+}
+
+@media(max-height:680px){
+ .camera{
+  --size:min(75vw,47dvh,400px)
+ }
+ .camera-center{
+  top:41%
+ }
+ .cam-bottom{
+  bottom:calc(12px + var(--bottom))
+ }
+ .hint{
+  bottom:calc(102px + var(--bottom))
+ }
+ .rec{
+  width:73px;
+  height:73px
+ }
+ .cam-info{
+  top:calc(100% + 15px)
+ }
+ .lock-guide{
+  bottom:calc(130px + var(--bottom))
+ }
+}
+
+@media(orientation:landscape) and (max-height:550px){
+ .camera{
+  --size:min(72dvh,49vw)
+ }
+ .camera-center{
+  top:52%;
+  left:42%
+ }
+ .cam-bottom{
+  width:100px;
+  left:auto;
+  right:15px;
+  top:60px;
+  bottom:10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-around;
+  padding:0
+ }
+ .hint,.lock-guide,.cam-info,.cam-status{
+  display:none
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ .page,.sheet{
+  animation:none
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<main>
+
+<section class="page" id="home">
+
+ <header>
+  <div>
+   <div class="brand">
+    <span>Pica<i>.</i></span>
+    <span class="plus-badge" id="brandPlus" hidden>PLUS</span>
+   </div>
+
+   <div class="muted" data-t="subtitle"></div>
+  </div>
+
+  <div class="row">
+
+   <button class="icon-btn"
+           onclick="openPlus()"
+           aria-label="Pica Plus">
+    ✦
+   </button>
+
+   <button class="icon-btn"
+           onclick="chooseVideo()"
+           aria-label="Импортировать видео">
+    <span data-icon="plus"></span>
+   </button>
+
+  </div>
+ </header>
+
+ <div class="hero">
+  <div class="hero-text">
+
+   <h2 data-t="hero"></h2>
+
+   <p data-t="heroText"></p>
+
+   <button onclick="openCamera()" data-t="record"></button>
+
+  </div>
+
+  <div class="hero-icon">
+   <span data-icon="video"></span>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2 data-t="recent"></h2>
+  <span class="muted" id="videoCount">0</span>
+ </div>
+
+ <div id="recentArea"></div>
+
+</section>
+
+<section class="page" id="style">
+
+ <header>
+  <div>
+   <h1 data-t="style"></h1>
+   <div class="muted" data-t="styleText"></div>
+  </div>
+ </header>
+
+ <div class="preview">
+
+  <video id="styleSource" autoplay muted playsinline></video>
+
+  <canvas id="styleCanvas" width="540" height="540"></canvas>
+
+ </div>
+
+ <button id="previewButton"
+         class="secondary full"
+         onclick="togglePreview()"></button>
+
+ <div class="section">
+  <h2 data-t="shapes"></h2>
+ </div>
+
+ <div class="chips" id="shapeChips"></div>
+
+ <div class="section">
+  <h2 data-t="gradients"></h2>
+ </div>
+
+ <div class="chips" id="gradientChips"></div>
+
+ <button class="secondary full"
+         id="customGradientButton"
+         onclick="openCustomGradient()"></button>
+
+ <div class="section">
+  <h2 data-t="filters"></h2>
+ </div>
+
+ <div class="chips" id="filterChips"></div>
+
+ <div class="actions" style="margin-top:22px">
+
+  <button class="secondary" onclick="chooseVideo()">
+   <span data-icon="gallery"></span>
+   <span data-t="import"></span>
+  </button>
+
+  <button class="primary" onclick="openCamera()">
+   <span data-icon="video"></span>
+   <span data-t="record"></span>
+  </button>
+
+ </div>
+
+</section>
+
+<section class="page" id="settings">
+
+ <header>
+  <div>
+   <h1 data-t="settings"></h1>
+   <div class="muted" data-t="settingsText"></div>
+  </div>
+ </header>
+
+ <div class="plus-card">
+
+  <h2>✦ Pica Plus</h2>
+
+  <p id="subStatus"></p>
+
+  <button id="plusButton" onclick="openPlus()"></button>
+
+ </div>
+
+ <div class="card">
+
+  <h3 data-t="theme"></h3>
+
+  <div class="theme-grid" id="themeGrid"></div>
+
+ </div>
+
+ <div class="card">
+
+  <h3 data-t="language"></h3>
+
+  <div class="setting-row">
+
+   <span data-t="appLanguage"></span>
+
+   <select id="languageSelect" onchange="setLanguage(this.value)">
+    <option value="ru">Русский</option>
+    <option value="en">English</option>
+    <option value="zh">中文</option>
+    <option value="ru_cool">Русский мемный</option>
+    <option value="custom">Свой язык</option>
+   </select>
+
+  </div>
+
+  <button class="secondary full"
+          id="customLanguageButton"
+          onclick="openLanguageEditor()"></button>
+
+ </div>
+
+ <div class="card">
+
+  <h3 data-t="accent"></h3>
+
+  <div class="accent-grid" id="accentGrid"></div>
+
+ </div>
+
+ <div class="card">
+
+  <h3 data-t="cameraSettings"></h3>
+
+  <div class="setting-row">
+
+   <span data-t="quality"></span>
+
+   <select id="qualitySelect" onchange="setQuality(this.value)">
+    <option value="480">480 × 480</option>
+    <option value="720">720 × 720</option>
+    <option value="1080">1080 × 1080 ✦</option>
+   </select>
+
+  </div>
+
+  <div class="setting-row">
+
+   <span data-t="exportFPS"></span>
+
+   <select id="fpsSelect" onchange="setFPS(this.value)">
+    <option value="24">24 FPS</option>
+    <option value="30">30 FPS</option>
+    <option value="60">60 FPS ✦</option>
+   </select>
+
+  </div>
+
+  <div class="setting-row">
+
+   <span data-t="exportMode"></span>
+
+   <select id="modeSelect" onchange="setting('mode',this.value)">
+    <option value="auto">Автоматически</option>
+    <option value="offline">Покадровый</option>
+    <option value="realtime">Совместимый</option>
+   </select>
+
+  </div>
+
+  <p id="codecStatus" class="muted small"></p>
+
+  <div class="setting-row">
+
+   <span data-t="mirror"></span>
+
+   <label class="toggle">
+    <input id="mirrorToggle"
+           type="checkbox"
+           onchange="setting('mirror',this.checked)">
+    <span></span>
+   </label>
+
+  </div>
+
+  <div class="setting-row">
+
+   <span data-t="vibration"></span>
+
+   <label class="toggle">
+    <input id="vibrationToggle"
+           type="checkbox"
+           onchange="setting('vibration',this.checked)">
+    <span></span>
+   </label>
+
+  </div>
+
+  <div class="setting-row">
+
+   <span data-t="showFPS"></span>
+
+   <label class="toggle">
+    <input id="showFPSToggle"
+           type="checkbox"
+           onchange="setting('showFPS',this.checked)">
+    <span></span>
+   </label>
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <h3 data-t="about"></h3>
+
+  <button class="secondary full">Pica 4.0.0</button>
+
+  <p class="muted small"
+     style="margin:12px 0 0"
+     data-t="privacy"></p>
+
+ </div>
+
+</section>
+
+</main>
+
+</div>
+
+<!-- ПЛАВАЮЩИЙ ОСТРОВ -->
+
+<div class="dock" id="dock">
+
+ <nav class="island">
+
+  <button data-page="home" onclick="go('home')">
+   <span data-icon="gallery"></span>
+   <span data-t="gallery"></span>
+  </button>
+
+  <button data-page="style" onclick="go('style')">
+   <span data-icon="sparkles"></span>
+   <span data-t="style"></span>
+  </button>
+
+  <button data-page="settings" onclick="go('settings')">
+   <span data-icon="settings"></span>
+   <span data-t="settings"></span>
+  </button>
+
+ </nav>
+
+ <button class="dock-record"
+         onclick="openCamera()"
+         aria-label="Снимать">
+  <span data-icon="video"></span>
+ </button>
+
+</div>
+
+<!-- КАМЕРА -->
+
+<div class="camera" id="camera" hidden>
+
+ <div class="camera-bg"></div>
+
+ <div class="camera-glow" id="cameraGlow"></div>
+
+ <div class="camera-top">
+
+  <button class="round" onclick="backCamera()">
+   <span data-icon="close"></span>
+  </button>
+
+  <div class="timer">
+   <span class="dot" id="recordDot"></span>
+   <span id="timer">00:00</span>
+   <span style="opacity:.4">/</span>
+   <span id="limitLabel" style="opacity:.65">00:30</span>
+  </div>
+
+  <button class="round" id="flashButton"
+          onclick="toggleFlash()">
+   <span data-icon="flash"></span>
+  </button>
+
+ </div>
+
+ <div class="camera-center" id="cameraCenter">
+
+  <div class="cam-status" id="cameraStatus"></div>
+
+  <div class="camera-stage" id="cameraStage">
+
+   <video id="camVideo" autoplay muted playsinline></video>
+
+   <canvas id="camCanvas" width="720" height="720"></canvas>
+
+   <div class="loader" id="cameraLoader">
+    <div class="spinner"></div>
+   </div>
+
+   <div id="zoomLabel" hidden>1.0×</div>
+
+  </div>
+
+  <svg class="ring" viewBox="0 0 200 200">
+
+   <circle class="ring-bg"
+           cx="100" cy="100" r="97"></circle>
+
+   <circle class="ring-value"
+           id="progressRing"
+           cx="100" cy="100" r="97"
+           pathLength="100"></circle>
+
+  </svg>
+
+  <div class="linear" id="linear" hidden>
+   <span id="linearValue"></span>
+  </div>
+
+  <div class="cam-info" id="camInfo">
+   <span id="fpsLabel">— FPS</span>
+   <span id="resolutionLabel">720 × 720</span>
+  </div>
+
+ </div>
+
+ <div class="screen-flash" id="screenFlash" hidden></div>
+
+ <div class="lock-guide" id="lockGuide" hidden>
+  <span data-icon="up"></span>
+  <span data-icon="lock"></span>
+ </div>
+
+ <div class="hint" id="gestureHint"></div>
+
+ <div class="cam-bottom">
+
+  <button class="round"
+          id="switchButton"
+          onclick="switchCamera()">
+   <span data-icon="switch"></span>
+  </button>
+
+  <button class="rec" id="recordButton" disabled>
+   <span class="rec-inner">
+    <span data-icon="video"></span>
+   </span>
+  </button>
+
+  <button class="round"
+          id="rightButton"
+          onclick="rightAction()">
+   <span id="rightIcon" data-icon="gallery"></span>
+  </button>
+
+ </div>
+
+</div>
+
+<!-- РЕДАКТОР -->
+
+<section class="overlay" id="editor" hidden>
+
+ <div class="overlay-inner">
+
+  <div class="overlay-header">
+
+   <button class="icon-btn"
+           id="editorClose"
+           onclick="closeEditor()">
+    <span data-icon="close"></span>
+   </button>
+
+   <h2 data-t="editor"></h2>
+
+   <button class="icon-btn"
+           id="editorReset"
+           onclick="resetCrop()">
+    <span data-icon="reset"></span>
+   </button>
+
+  </div>
+
+  <div class="editor-stage" id="editorStage">
+
+   <video id="editorVideo"
+          playsinline
+          preload="auto"></video>
+
+   <canvas id="editorCanvas"
+           width="720" height="720"></canvas>
+
+   <div class="crop-grid"></div>
+
+   <div class="loader" id="editorLoader">
+    <div class="spinner"></div>
+   </div>
+
+  </div>
+
+  <div class="editor-hint" data-t="cropHint"></div>
+
+  <div id="editControls">
+
+   <div class="row">
+
+    <button class="icon-btn"
+            id="editPlay"
+            onclick="toggleEditorPlayback()">
+     <span data-icon="play"></span>
+    </button>
+
+    <span id="editCurrent" class="small muted">00:00</span>
+
+    <input class="flex"
+           type="range"
+           id="editSeek"
+           min="0" max="1" step=".01" value="0">
+
+    <span id="editDuration" class="small muted">00:00</span>
+
+   </div>
+
+   <div class="card">
+
+    <div class="row spread">
+     <strong data-t="zoom"></strong>
+     <span class="value" id="zoomValue">1.0×</span>
+    </div>
+
+    <input id="editZoom"
+           type="range"
+           min="1" max="4" step=".01" value="1"
+           style="margin-top:12px">
+
+    <div class="setting-row">
+
+     <span data-t="importMirror"></span>
+
+     <label class="toggle">
+      <input id="editMirror" type="checkbox">
+      <span></span>
+     </label>
+
+    </div>
+
+    <div class="setting-row">
+
+     <span data-t="speed"></span>
+
+     <select id="editSpeed">
+      <option value=".5">0.5× ✦</option>
+      <option value=".75">0.75× ✦</option>
+      <option value="1" selected>1×</option>
+      <option value="1.25">1.25× ✦</option>
+      <option value="1.5">1.5× ✦</option>
+      <option value="2">2× ✦</option>
+     </select>
+
+    </div>
+
+   </div>
+
+   <div class="card">
+
+    <div class="row spread">
+
+     <strong data-t="fragment"></strong>
+
+     <span id="fragmentDuration" class="value"></span>
+
+    </div>
+
+    <div class="timeline">
+     <span id="timelineSelection"></span>
+    </div>
+
+    <div class="trim-row">
+
+     <span data-t="start"></span>
+
+     <input id="trimStart"
+            type="range"
+            min="0" max="1" step=".01" value="0">
+
+     <output id="startValue"></output>
+
+    </div>
+
+    <div class="trim-row">
+
+     <span data-t="end"></span>
+
+     <input id="trimEnd"
+            type="range"
+            min="0" max="1" step=".01" value="1">
+
+     <output id="endValue"></output>
+
+    </div>
+
+    <p id="trimHint"
+       class="small muted"
+       style="margin:12px 0 0"></p>
+
+   </div>
+
+   <div class="card">
+
+    <div class="setting-row">
+
+     <span data-t="shapes"></span>
+
+     <select id="editShape"></select>
+
+    </div>
+
+    <div class="setting-row">
+
+     <span data-t="filters"></span>
+
+     <select id="editFilter"></select>
+
+    </div>
+
+    <div class="setting-row">
+
+     <span data-t="gradients"></span>
+
+     <select id="editGradient"></select>
+
+    </div>
+
+    <div class="setting-row">
+
+     <span data-t="sound"></span>
+
+     <label class="toggle">
+      <input type="checkbox" id="editSound" checked>
+      <span></span>
+     </label>
+
+    </div>
+
+   </div>
+
+   <div class="card">
+
+    <h3 data-t="exportSettings"></h3>
+
+    <div class="setting-row">
+     <span data-t="quality"></span>
+     <strong class="value" id="editQuality"></strong>
+    </div>
+
+    <div class="setting-row">
+     <span data-t="exportFPS"></span>
+     <strong class="value" id="editFPS"></strong>
+    </div>
+
+    <p class="muted small"
+       id="editCodecHint"
+       style="margin:8px 0 0"></p>
+
+   </div>
+
+   <div class="actions">
+
+    <button class="secondary"
+            onclick="closeEditor()"
+            data-t="cancel"></button>
+
+    <button class="primary"
+            id="exportButton"
+            onclick="exportVideo()">
+
+     <span data-icon="check"></span>
+
+     <span data-t="create"></span>
+
+    </button>
+
+   </div>
+
+  </div>
+
+  <div class="card" id="exportPanel" hidden>
+
+   <div class="row spread">
+
+    <strong data-t="processing"></strong>
+
+    <span class="export-percent" id="exportPercent">0%</span>
+
+   </div>
+
+   <div class="progress">
+    <span id="exportBar"></span>
+   </div>
+
+   <div class="export-status" id="exportStatus"></div>
+
+   <div class="muted small"
+        id="exportFrames"
+        style="margin-top:8px"></div>
+
+   <p class="muted small"
+      style="margin-top:12px"
+      data-t="exportHint"></p>
+
+   <button class="danger full"
+           onclick="cancelExport()"
+           data-t="cancel"></button>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- СОБСТВЕННЫЙ ЯЗЫК -->
+
+<section class="overlay" id="languageEditor" hidden>
+
+ <div class="overlay-inner">
+
+  <div class="overlay-header">
+
+   <button class="icon-btn"
+           onclick="closeLanguageEditor()">
+    <span data-icon="close"></span>
+   </button>
+
+   <h2>Свой язык</h2>
+
+   <button class="primary"
+           onclick="saveLanguageEditor()">
+    Готово
+   </button>
+
+  </div>
+
+  <div class="card">
+
+   <h3>Название языка</h3>
+
+   <input type="text"
+          class="full"
+          maxlength="40"
+          id="customLanguageName"
+          placeholder="Например: Мой русский">
+
+   <p class="muted small" style="margin:12px 0 0">
+    Изменяй значения строк интерфейса.
+    Пустые строки будут заменены русскими значениями.
+   </p>
+
+  </div>
+
+  <div class="actions">
+
+   <button class="secondary"
+           onclick="document.getElementById('jsonImport').click()">
+    Импорт JSON
+   </button>
+
+   <button class="secondary"
+           onclick="exportLanguageJSON()">
+    Экспорт JSON
+   </button>
+
+  </div>
+
+  <div class="language-toolbar">
+
+   <input type="search"
+          class="full"
+          id="stringSearch"
+          placeholder="Поиск по ключу или значению">
+
+  </div>
+
+  <div class="muted small" id="stringCount"></div>
+
+  <div class="card" id="stringList"></div>
+
+  <button class="danger full"
+          onclick="resetLanguageStrings()">
+   Сбросить все строки
+  </button>
+
+  <button class="primary full"
+          style="margin-top:12px"
+          onclick="saveLanguageEditor()">
+   Сохранить и применить
+  </button>
+
+ </div>
+
+</section>
+
+<!-- МОДАЛЬНЫЕ ОКНА -->
+
+<div class="backdrop" id="backdrop" hidden>
+ <div class="sheet" id="sheet"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<input type="file"
+       accept="video/*,.mp4,.mov,.webm,.m4v"
+       id="videoImport" hidden>
+
+<input type="file"
+       accept=".json,application/json"
+       id="jsonImport" hidden>
+
+<script>
+'use strict';
+
+/* ==========================================================
+   PICA 4.0
+   Локальное приложение без внешних библиотек
+========================================================== */
+
+const $ = id=>document.getElementById(id);
+
+const clamp = (x,min,max)=>Math.max(min,Math.min(max,x));
+
+const sleep = ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+const now = ()=>performance.now();
+
+const CHANNEL_URL = 'https://max.ru/channel_qacd';
+
+const escapeHTML = value=>String(value).replace(
+ /[&<>"']/g,
+ c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ })[c]
+);
+
+function formatTime(value){
+
+ const s=Math.max(0,Math.floor(Number(value)||0));
+
+ return String(Math.floor(s/60)).padStart(2,'0')
+  +':'+String(s%60).padStart(2,'0');
+}
+
+function exactTime(value){
+
+ return formatTime(value)+'.'
+  +Math.floor((Math.max(0,value)%1)*10);
+}
+
+function stopTracks(stream){
+
+ stream?.getTracks().forEach(track=>{
+
+  try{track.stop()}catch{}
+ });
+}
+
+function timeout(promise,ms,message='Время ожидания истекло'){
+
+ return new Promise((resolve,reject)=>{
+
+  const timer=setTimeout(
+   ()=>reject(new Error(message)),ms
+  );
+
+  Promise.resolve(promise).then(
+
+   value=>{
+    clearTimeout(timer);
+    resolve(value);
+   },
+
+   error=>{
+    clearTimeout(timer);
+    reject(error);
+   }
+  );
+ });
+}
+
+let toastTimer;
+
+function toast(message,duration=2800){
+
+ $('toast').textContent=message;
+
+ $('toast').classList.add('show');
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(
+  ()=>$('toast').classList.remove('show'),
+  duration
+ );
+}
+
+function vibrate(ms=25){
+
+ if(state.vibration){
+
+  try{navigator.vibrate?.(ms)}catch{}
+ }
+}
+
+/* ==========================================================
+   ИКОНКИ
+========================================================== */
+
+const ICONS={
+
+ video:`
+  <rect x="3" y="5" width="13" height="14" rx="3"/>
+  <path d="M16 10l5-3v10l-5-3"/>
+ `,
+
+ gallery:`
+  <rect x="3" y="3" width="18" height="18" rx="4"/>
+  <circle cx="8" cy="8" r="2"/>
+  <path d="M3 17l5-5 4 4 3-3 6 6"/>
+ `,
+
+ settings:`
+  <circle cx="12" cy="12" r="3"/>
+  <path d="M9 3l.5-1h5L15 4l2 1 2-.5 2.5 4-1.5 1.5v4l1.5 1.5-2.5 4-2-.5-2 1-.5 2h-5L9 20l-2-1-2 .5-2.5-4L4 14v-4L2.5 8.5 5 4.5 7 5z"/>
+ `,
+
+ sparkles:`
+  <path d="M12 3l2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3z"/>
+  <path d="M19 2v5M16.5 4.5h5"/>
+ `,
+
+ plus:`<path d="M12 5v14M5 12h14"/>`,
+
+ close:`<path d="M6 6l12 12M18 6L6 18"/>`,
+
+ flash:`<path d="M13 2L4 14h7l-1 8 10-13h-7z"/>`,
+
+ switch:`
+  <path d="M3 12a9 9 0 0 1 15-6l3 3"/>
+  <path d="M21 4v5h-5"/>
+  <path d="M21 12a9 9 0 0 1-15 6l-3-3"/>
+  <path d="M3 20v-5h5"/>
+  <circle cx="12" cy="12" r="3"/>
+ `,
+
+ lock:`
+  <rect x="5" y="10" width="14" height="11" rx="3"/>
+  <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+  <path d="M12 14v3"/>
+ `,
+
+ up:`<path d="M5 15l7-7 7 7"/>`,
+
+ play:`<path d="M8 5l12 7-12 7z"
+  fill="currentColor" stroke="none"/>`,
+
+ pause:`<path d="M8 5v14M16 5v14" stroke-width="4"/>`,
+
+ check:`<path d="M5 12l4 4L19 6"/>`,
+
+ trash:`
+  <path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>
+  <path d="M10 11v6M14 11v6"/>
+ `,
+
+ download:`
+  <path d="M12 3v12M7 10l5 5 5-5"/>
+  <path d="M4 16v4h16v-4"/>
+ `,
+
+ share:`
+  <circle cx="18" cy="5" r="3"/>
+  <circle cx="6" cy="12" r="3"/>
+  <circle cx="18" cy="19" r="3"/>
+  <path d="M9 10.5l6-4M9 13.5l6 4"/>
+ `,
+
+ reset:`
+  <path d="M3 12a9 9 0 1 1 3 6.7"/>
+  <path d="M3 5v7h7"/>
+ `
+};
+
+function icon(name,size=22){
+
+ return `<svg width="${size}"
+ height="${size}"
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="currentColor"
+ stroke-width="1.9"
+ stroke-linecap="round"
+ stroke-linejoin="round"
+ aria-hidden="true">${ICONS[name]||''}</svg>`;
+}
+
+document.querySelectorAll('[data-icon]').forEach(el=>{
+
+ el.innerHTML=icon(el.dataset.icon);
+});
+
+/* ==========================================================
+   ТЕМЫ ОФОРМЛЕНИЯ
+========================================================== */
+
+const THEMES=[
+
+ ['dark','Тёмная',true,false,
+  '#101018','#191b25','#252836','#f7f8fc','#959bae','#339af0'],
+
+ ['light','Светлая',true,true,
+  '#eef1f6','#ffffff','#e5eaf3','#17212b','#737e91','#339af0'],
+
+ ['system','Системная',true,false,
+  '#202937','#334154','#455368','#ffffff','#a0adbf','#339af0'],
+
+ ['amoled','AMOLED',false,false,
+  '#000000','#090909','#171717','#ffffff','#989898','#30a0ff'],
+
+ ['midnight','Midnight',false,false,
+  '#090e22','#121b35','#1d2947','#e6edff','#8b9cc3','#7795ff'],
+
+ ['telegram','Telegram Blue',false,false,
+  '#17212b','#202c39','#2b3b4d','#f5f8fb','#8da5bc','#52aeeb'],
+
+ ['lavender','Lavender',false,true,
+  '#eee9fa','#fbf9ff','#e6def7','#302645','#88769e','#9361ef'],
+
+ ['sakura','Sakura',false,true,
+  '#fff0f5','#ffffff','#fbe0eb','#4c253a','#a0708a','#eb75a7'],
+
+ ['forest','Forest',false,false,
+  '#0c1c18','#142c25','#203d34','#e8fff1','#90b7a0','#4bd498'],
+
+ ['coffee','Coffee',false,false,
+  '#211915','#30241e','#44352c','#fff0dd','#bba18b','#dc9d65'],
+
+ ['cyberpunk','Cyberpunk',false,false,
+  '#100c22','#1f1638','#322454','#faf1ff','#ab93ce','#cc63ff'],
+
+ ['sunset','Sunset',false,false,
+  '#24141e','#361d2b','#4a2939','#fff0e9','#c99a9c','#ff826e']
+
+].map(([id,name,free,light,bg,card,panel,text,muted,accent])=>({
+
+ id,name,free,light,bg,card,panel,text,muted,accent
+}));
+
+/* ==========================================================
+   ФОРМЫ
+========================================================== */
+
+const SHAPES=[
+
+ ['circle','Круг','●',true,
+ 'M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z'],
+
+ ['rounded','Скруглённый','▢',true,
+ 'M23 0H77Q100 0 100 23V77Q100 100 77 100H23Q0 100 0 77V23Q0 0 23 0Z'],
+
+ ['star','Звезда','★',false,
+ 'M50 2L61 35L97 36L69 58L79 94L50 73L21 94L31 58L3 36L39 35Z'],
+
+ ['heart','Сердце','♥',false,
+ 'M50 93C5 65 0 37 8 20C16 2 38 2 50 20C62 2 84 2 92 20C100 37 95 65 50 93Z'],
+
+ ['hexagon','Шестиугольник','⬡',false,
+ 'M25 5H75L99 50L75 95H25L1 50Z'],
+
+ ['drop','Капля','💧',false,
+ 'M50 2C34 24 7 51 12 72C20 106 80 106 88 72C93 51 66 24 50 2Z'],
+
+ ['diamond','Ромб','◆',false,
+ 'M50 1L99 50L50 99L1 50Z'],
+
+ ['bubble','Облако','☁',false,
+ 'M25 5H75Q97 5 97 28V62Q97 85 75 85H42L20 98L25 85Q3 82 3 62V28Q3 5 25 5Z'],
+
+ ['octagon','Восьмиугольник','⯃',false,
+ 'M30 2H70L98 30V70L70 98H30L2 70V30Z'],
+
+ ['squircle','Суперэллипс','◼',false,
+ 'M50 1C91 1 99 9 99 50C99 91 91 99 50 99C9 99 1 91 1 50C1 9 9 1 50 1Z'],
+
+ ['flower','Цветок','✿',false,
+ 'M50 12C67-6 86 5 84 25C106 29 104 53 88 61C100 83 78 98 63 88C53 105 32 101 28 84C7 91-5 69 10 54C-5 36 10 18 28 23C29 4 42 0 50 12Z'],
+
+ ['arch','Арка','∩',false,
+ 'M5 96V47A45 45 0 0 1 95 47V96Z']
+
+].map(([id,label,symbol,free,path])=>({
+
+ id,label,symbol,free,path
+}));
+
+/* ==========================================================
+   ГРАДИЕНТЫ
+========================================================== */
+
+const GRADIENTS=[
+
+ ['sunset',true,'#ff9966','#ff5e62'],
+ ['ocean',true,'#2193b0','#6dd5ed'],
+ ['mint',true,'#11998e','#38ef7d'],
+ ['lavender',true,'#a18cd1','#fbc2eb'],
+ ['midnight',true,'#232526','#414345'],
+
+ ['peach',false,'#ed9ca7','#ffdde1'],
+ ['berry',false,'#8e2de2','#4a00e0'],
+ ['forest',false,'#134e5e','#71b280'],
+ ['lava',false,'#f12711','#f5af19'],
+ ['sky',false,'#56ccf2','#2f80ed'],
+
+ ['candy',false,'#fc5c7d','#6a82fb'],
+ ['cosmos',false,'#0f0c29','#302b63','#24243e'],
+ ['gold',false,'#f7971e','#ffd200'],
+ ['grape',false,'#654ea3','#eaafc8'],
+ ['ice',false,'#83a4d4','#b6fbff'],
+
+ ['aurora',false,'#00c9a7','#5755fe','#e86ad3'],
+ ['cherry',false,'#9f174c','#ff7791'],
+ ['neon',false,'#12e8cb','#4961ff','#ab4bff'],
+ ['sakura',false,'#ff9aaf','#fbc2eb','#c4b5fd'],
+ ['carbon',false,'#080808','#272727','#080808']
+
+].map(([id,free,...colors])=>({
+
+ id,free,colors,
+ css:`linear-gradient(135deg,${colors.join(',')})`
+}));
+
+/* ==========================================================
+   ФИЛЬТРЫ
+========================================================== */
+
+const FILTERS=[
+
+ ['none','Обычный',true,'none'],
+
+ ['vivid','Сочный',true,
+ 'saturate(1.45) contrast(1.08)'],
+
+ ['noir','Ч/Б',false,
+ 'grayscale(1)'],
+
+ ['vintage','Винтаж',false,
+ 'sepia(.85) contrast(1.1)'],
+
+ ['warm','Тёплый',false,
+ 'sepia(.24) saturate(1.25)'],
+
+ ['cold','Холодный',false,
+ 'hue-rotate(14deg) saturate(1.18)'],
+
+ ['cinema','Кино',false,
+ 'contrast(1.2) saturate(.8) brightness(.93)'],
+
+ ['dream','Мечта',false,
+ 'brightness(1.14) contrast(.87) saturate(1.15)'],
+
+ ['mono','Драма',false,
+ 'grayscale(1) contrast(1.45)'],
+
+ ['retro','Ретро',false,
+ 'sepia(.45) contrast(.9) saturate(1.4)'],
+
+ ['neon','Неон',false,
+ 'saturate(1.9) contrast(1.17)'],
+
+ ['pastel','Пастель',false,
+ 'brightness(1.12) saturate(.72) contrast(.91)']
+
+].map(([id,label,free,css])=>({
+
+ id,label,free,css
+}));
+
+const ACCENTS=[
+
+ ['blue',true,'#339af0','#6574ff'],
+ ['pink',true,'#ff5d9e','#b65cff'],
+ ['orange',true,'#ff8a3d','#ffbf49'],
+ ['green',true,'#27c58b','#8bd450'],
+
+ ['aurora',false,'#00d2ff','#3a7bd5'],
+ ['sunrise',false,'#f857a6','#ff5858'],
+ ['royal',false,'#7f00ff','#e100ff'],
+ ['neon',false,'#00d6a0','#00b9f5'],
+
+ ['ruby',false,'#f43f5e','#be123c'],
+ ['violet',false,'#a78bfa','#7c3aed'],
+ ['gold',false,'#eab308','#f97316'],
+ ['ice',false,'#38bdf8','#818cf8']
+
+].map(([id,free,a,b])=>({id,free,a,b}));
+
+/* ==========================================================
+   СОСТОЯНИЕ
+========================================================== */
+
+const defaults={
+
+ theme:'dark',
+ lang:'ru',
+ accent:'blue',
+
+ shape:'circle',
+ gradient:'sunset',
+ filter:'none',
+
+ subscribed:false,
+
+ cameraFacing:'user',
+
+ quality:720,
+ fps:30,
+ mode:'auto',
+
+ mirror:true,
+ vibration:true,
+ showFPS:true,
+
+ customA:'#667eea',
+ customB:'#ed64a6',
+
+ customLanguageName:'Мой язык'
+};
+
+const state={...defaults};
+
+let customStrings=Object.create(null);
+
+function allowed(item){
+
+ return Boolean(item && (item.free || state.subscribed));
+}
+
+function limit(){
+
+ return state.subscribed?90:30;
+}
+
+function gradients(){
+
+ const colors=[state.customA,state.customB];
+
+ return [
+  ...GRADIENTS,
+  {
+   id:'custom',
+   label:'Свой',
+   free:false,
+   colors,
+   css:`linear-gradient(135deg,${colors.join(',')})`
+  }
+ ];
+}
+
+function validate(){
+
+ for(const [key,list] of [
+
+  ['theme',THEMES],
+  ['shape',SHAPES],
+  ['gradient',gradients()],
+  ['filter',FILTERS],
+  ['accent',ACCENTS]
+
+ ]){
+
+  if(!list.some(item=>
+   item.id===state[key] && allowed(item)
+  )){
+
+   state[key]=defaults[key];
+  }
+ }
+
+ if(!['ru','en','zh','ru_cool','custom'].includes(state.lang)){
+
+  state.lang='ru';
+ }
+
+ if(!state.subscribed &&
+   ['ru_cool','custom'].includes(state.lang)){
+
+  state.lang='ru';
+ }
+
+ state.quality=Number(state.quality);
+ state.fps=Number(state.fps);
+
+ if(![480,720,1080].includes(state.quality)){
+
+  state.quality=720;
+ }
+
+ if(![24,30,60].includes(state.fps)){
+
+  state.fps=30;
+ }
+
+ if(!state.subscribed){
+
+  state.quality=Math.min(720,state.quality);
+
+  state.fps=Math.min(30,state.fps);
+ }
+
+ if(!['auto','offline','realtime'].includes(state.mode)){
+
+  state.mode='auto';
+ }
+
+ if(!['user','environment'].includes(state.cameraFacing)){
+
+  state.cameraFacing='user';
+ }
+
+ for(const key of ['customA','customB']){
+
+  if(!/^#[0-9a-f]{6}$/i.test(state[key])){
+
+   state[key]=defaults[key];
+  }
+ }
+
+ if(typeof state.customLanguageName!=='string'){
+
+  state.customLanguageName='Мой язык';
+ }
+}
+
+function loadState(){
+
+ try{
+
+  const saved=JSON.parse(
+   localStorage.getItem('pica_state')||'{}'
+  );
+
+  for(const key of Object.keys(defaults)){
+
+   if(Object.prototype.hasOwnProperty.call(saved,key)){
+
+    state[key]=saved[key];
+   }
+  }
+
+  state.subscribed=
+   localStorage.getItem('pica_subscribed')==='true';
+
+  const strings=JSON.parse(
+   localStorage.getItem('pica_custom_strings')||'{}'
+  );
+
+  if(strings && typeof strings==='object'){
+
+   for(const key of Object.keys(RU)){
+
+    if(typeof strings[key]==='string'){
+
+     customStrings[key]=strings[key].slice(0,500);
+    }
+   }
+  }
+
+ }catch(error){
+
+  console.warn(error);
+ }
+
+ validate();
+}
+
+function saveState(){
+
+ try{
+
+  localStorage.setItem(
+   'pica_state',
+   JSON.stringify({...state,subscribed:undefined})
+  );
+
+  localStorage.setItem(
+   'pica_subscribed',
+   String(state.subscribed)
+  );
+
+  localStorage.setItem(
+   'pica_custom_strings',
+   JSON.stringify(customStrings)
+  );
+
+ }catch(error){
+
+  console.warn(error);
+ }
+}
+
+function setting(key,value){
+
+ state[key]=value;
+
+ validate();
+
+ saveState();
+}
+
+function setQuality(value){
+
+ if(Number(value)===1080 && !state.subscribed){
+
+  $('qualitySelect').value=state.quality;
+
+  openPlus();
+
+  return;
+ }
+
+ state.quality=Number(value);
+
+ saveState();
+
+ updateCodecStatus();
+}
+
+function setFPS(value){
+
+ if(Number(value)===60 && !state.subscribed){
+
+  $('fpsSelect').value=state.fps;
+
+  openPlus();
+
+  return;
+ }
+
+ state.fps=Number(value);
+
+ saveState();
+
+ updateCodecStatus();
+}
+
+/* ==========================================================
+   СТРОКИ ИНТЕРФЕЙСА
+========================================================== */
+
+const RU={
+
+ subtitle:'Твои видеокружочки',
+ hero:'Поделись моментом',
+ heroText:'Сними короткое видео в один жест',
+ record:'Снимать',
+ recent:'Мои кружочки',
+ gallery:'Галерея',
+ style:'Стиль',
+ styleText:'Сделай кружочек своим',
+ settings:'Настройки',
+ settingsText:'Под себя и свою камеру',
+
+ empty:'Пока нет видеокружочков',
+ emptyText:'Сними первый кружочек или импортируй видео.',
+ import:'Импорт',
+ importVideo:'Импортировать видео',
+
+ enableCamera:'Включить камеру',
+ disableCamera:'Выключить камеру',
+
+ shapes:'Формы',
+ gradients:'Градиенты',
+ filters:'Фильтры',
+ customGradient:'Собственный градиент',
+
+ theme:'Темы оформления',
+ language:'Язык',
+ appLanguage:'Язык приложения',
+ customLanguage:'Создать свой язык',
+ accent:'Акцентный цвет',
+
+ cameraSettings:'Камера и запись',
+ quality:'Качество',
+ exportFPS:'FPS при экспорте',
+ exportMode:'Режим экспорта',
+
+ mirror:'Зеркальная фронтальная камера',
+ vibration:'Вибрация',
+ showFPS:'Показывать FPS',
+
+ subscribe:'Получить Pica Plus',
+ channel:'Подписаться на канал',
+ confirmSub:'Я подписался',
+ subActive:'Pica Plus активна. Все возможности открыты!',
+ subInactive:'Больше стилей, 1080p, до 60 FPS и собственный язык.',
+ plusDetails:'Возможности Plus',
+
+ about:'О приложении',
+ privacy:'Видео обрабатываются и хранятся локально в браузере.',
+
+ hold:'Удерживай для записи • Двойной тап — смена камеры',
+ slide:'← Отмена     •     ↑ Зафиксировать',
+ locked:'Запись зафиксирована • Нажми для остановки',
+ releaseCancel:'Отпусти, чтобы отменить',
+
+ saved:'Видео сохранено',
+ deleted:'Видео удалено',
+ save:'Сохранить',
+ delete:'Удалить',
+ download:'Скачать',
+ share:'Поделиться',
+ cancel:'Отмена',
+ retry:'Переснять',
+
+ yourVideo:'Твой кружочек',
+ cameraError:'Не удалось открыть камеру',
+ switching:'Переключение камеры…',
+ restoring:'Восстановление камеры…',
+ flashError:'Вспышка недоступна',
+
+ unsupported:'Браузер не поддерживает запись видео',
+ storageError:'Хранилище недоступно или заполнено',
+ recordError:'Ошибка записи видео',
+ short:'Слишком короткая запись',
+ confirmDelete:'Удалить этот кружочек?',
+
+ processing:'Обработка видео',
+ editor:'Редактор видео',
+ cropHint:'Перемещай видео пальцем и изменяй масштаб',
+ zoom:'Масштаб',
+ fragment:'Фрагмент',
+ start:'Начало',
+ end:'Конец',
+ sound:'Оригинальный звук',
+ create:'Создать',
+ exportHint:'Не закрывай приложение во время обработки.',
+ editAgain:'Изменить',
+ importError:'Не удалось обработать видео',
+
+ speed:'Скорость воспроизведения',
+ importMirror:'Отразить по горизонтали',
+ exportSettings:'Параметры экспорта',
+
+ offlineExport:'Покадровое кодирование',
+ realtimeExport:'Совместимое кодирование',
+ audioExport:'Подготовка звука',
+ packing:'Сборка видеофайла',
+ ready:'Готово',
+ confirm:'Подтвердить',
+ close:'Закрыть'
+};
+
+const EN={
+
+ subtitle:'Your video bubbles',
+ hero:'Share a moment',
+ heroText:'Record a short video in one gesture',
+ record:'Record',
+ recent:'My bubbles',
+ gallery:'Gallery',
+ style:'Style',
+ styleText:'Make your bubble yours',
+ settings:'Settings',
+ settingsText:'Make it yours',
+ empty:'No videos yet',
+ emptyText:'Record a bubble or import a video.',
+ import:'Import',
+ importVideo:'Import video',
+ enableCamera:'Enable camera',
+ disableCamera:'Disable camera',
+ shapes:'Shapes',
+ gradients:'Gradients',
+ filters:'Filters',
+ customGradient:'Custom gradient',
+ theme:'Themes',
+ language:'Language',
+ appLanguage:'App language',
+ customLanguage:'Create your own language',
+ accent:'Accent color',
+ cameraSettings:'Camera and recording',
+ quality:'Quality',
+ exportFPS:'Export FPS',
+ exportMode:'Export mode',
+ mirror:'Mirror front camera',
+ vibration:'Vibration',
+ showFPS:'Show FPS',
+ subscribe:'Get Pica Plus',
+ channel:'Subscribe to channel',
+ confirmSub:'I subscribed',
+ subActive:'Pica Plus is active!',
+ subInactive:'More styles, 1080p, up to 60 FPS and custom language.',
+ plusDetails:'Plus features',
+ about:'About',
+ privacy:'Videos are processed and stored locally.',
+ hold:'Hold to record • Double tap to switch',
+ slide:'← Cancel     •     ↑ Lock',
+ locked:'Recording locked • Tap to stop',
+ releaseCancel:'Release to cancel',
+ saved:'Video saved',
+ deleted:'Video deleted',
+ save:'Save',
+ delete:'Delete',
+ download:'Download',
+ share:'Share',
+ cancel:'Cancel',
+ retry:'Retake',
+ yourVideo:'Your video',
+ cameraError:'Could not open camera',
+ switching:'Switching camera…',
+ restoring:'Restoring camera…',
+ flashError:'Flash unavailable',
+ unsupported:'Recording is not supported',
+ storageError:'Storage unavailable or full',
+ recordError:'Recording error',
+ short:'Recording is too short',
+ confirmDelete:'Delete this video?',
+ processing:'Processing video',
+ editor:'Video editor',
+ cropHint:'Drag your video and pinch to zoom',
+ zoom:'Zoom',
+ fragment:'Fragment',
+ start:'Start',
+ end:'End',
+ sound:'Original audio',
+ create:'Create',
+ exportHint:'Keep the app open while processing.',
+ editAgain:'Edit',
+ importError:'Could not process video',
+ speed:'Playback speed',
+ importMirror:'Flip horizontally',
+ exportSettings:'Export settings',
+ offlineExport:'Frame-by-frame encoding',
+ realtimeExport:'Compatible encoding',
+ audioExport:'Preparing audio',
+ packing:'Building video file',
+ ready:'Ready',
+ confirm:'Confirm',
+ close:'Close'
+};
+
+const ZH={
+
+ subtitle:'你的视频小圆圈',
+ hero:'分享这一刻',
+ heroText:'一键录制短视频',
+ record:'拍摄',
+ recent:'我的视频',
+ gallery:'相册',
+ style:'风格',
+ styleText:'定制你的视频',
+ settings:'设置',
+ settingsText:'个性化设置',
+ empty:'暂无视频',
+ emptyText:'拍摄第一个视频或导入视频。',
+ import:'导入',
+ importVideo:'导入视频',
+ enableCamera:'开启相机',
+ disableCamera:'关闭相机',
+ shapes:'形状',
+ gradients:'渐变',
+ filters:'滤镜',
+ customGradient:'自定义渐变',
+ theme:'主题',
+ language:'语言',
+ appLanguage:'应用语言',
+ customLanguage:'自定义语言',
+ accent:'强调色',
+ cameraSettings:'相机和录制',
+ quality:'画质',
+ exportFPS:'导出帧率',
+ exportMode:'导出模式',
+ mirror:'前置相机镜像',
+ vibration:'振动',
+ showFPS:'显示帧率',
+ subscribe:'获取 Pica Plus',
+ channel:'订阅频道',
+ confirmSub:'我已订阅',
+ subActive:'Pica Plus 已激活',
+ subInactive:'更多样式和更高画质。',
+ plusDetails:'Plus 功能',
+ about:'关于',
+ privacy:'视频在本地处理和保存。',
+ hold:'按住录制 • 双击切换相机',
+ slide:'← 取消     •     ↑ 锁定',
+ locked:'已锁定 • 点击停止',
+ releaseCancel:'松开取消',
+ saved:'视频已保存',
+ deleted:'视频已删除',
+ save:'保存',
+ delete:'删除',
+ download:'下载',
+ share:'分享',
+ cancel:'取消',
+ retry:'重新拍摄',
+ yourVideo:'你的视频',
+ cameraError:'无法开启相机',
+ switching:'正在切换相机…',
+ restoring:'正在恢复相机…',
+ flashError:'闪光灯不可用',
+ unsupported:'浏览器不支持录制视频',
+ storageError:'存储空间不足',
+ recordError:'录制错误',
+ short:'视频太短',
+ confirmDelete:'删除此视频？',
+ processing:'处理视频',
+ editor:'视频编辑',
+ cropHint:'拖动视频并缩放',
+ zoom:'缩放',
+ fragment:'片段',
+ start:'开始',
+ end:'结束',
+ sound:'原声',
+ create:'创建',
+ exportHint:'处理时请保持应用开启。',
+ editAgain:'编辑',
+ importError:'无法处理视频',
+ speed:'播放速度',
+ importMirror:'水平翻转',
+ exportSettings:'导出设置',
+ offlineExport:'逐帧编码',
+ realtimeExport:'兼容编码',
+ audioExport:'准备音频',
+ packing:'生成视频文件',
+ ready:'完成',
+ confirm:'确认',
+ close:'关闭'
+};
+
+const COOL={
+
+ subtitle:'Твои видосики, легенда',
+ hero:'Лови момент',
+ heroText:'Покажи миру свой вайб',
+ record:'Погнали',
+ recent:'Свежачок',
+ gallery:'Видосики',
+ styleText:'Наведи красоту',
+ settingsText:'Всё по красоте',
+ empty:'Тут пока пустовато',
+ emptyText:'Снимай давай, легенда',
+ importVideo:'Залить видос',
+ enableCamera:'Врубить камеру',
+ disableCamera:'Вырубить камеру',
+ gradients:'Расцветки',
+ subscribe:'Залететь в Plus',
+ subActive:'Всё открыто, босс',
+ subInactive:'Открой весь движ и снимай подольше.',
+ saved:'Видос в копилке',
+ deleted:'Видос удалён',
+ cameraError:'Камера не завелась',
+ locked:'Залочено. Тап — стоп',
+ hold:'Зажми и снимай, легенда',
+ editor:'Монтажка',
+ create:'Сделать красиво',
+ processing:'Колдуем над видосом…',
+ ready:'Готово, красавчик!'
+};
+
+function t(key){
+
+ const dictionary={
+
+  ru:RU,
+  en:EN,
+  zh:ZH,
+  ru_cool:COOL,
+  custom:customStrings
+
+ }[state.lang]||RU;
+
+ return dictionary[key]||RU[key]||key;
+}
+
+function h(key){
+
+ return escapeHTML(t(key));
+}
+
+/* ==========================================================
+   МОДАЛЬНЫЕ ОКНА
+========================================================== */
+
+let sheetCleanup=null;
+
+let sheetLocked=false;
+
+function sheet(html,cleanup=null,locked=false){
+
+ closeSheet(true);
+
+ $('sheet').innerHTML=
+  `<div class="handle"></div>${html}`;
+
+ $('backdrop').hidden=false;
+
+ sheetCleanup=cleanup;
+
+ sheetLocked=locked;
+}
+
+function closeSheet(force=false){
+
+ if(sheetLocked&&!force)return;
+
+ const cleanup=sheetCleanup;
+
+ sheetCleanup=null;
+
+ sheetLocked=false;
+
+ try{cleanup?.()}catch(error){console.warn(error)}
+
+ $('sheet').replaceChildren();
+
+ $('backdrop').hidden=true;
+}
+
+$('backdrop').onclick=event=>{
+
+ if(event.target===$('backdrop'))closeSheet();
+};
+
+/* ==========================================================
+   PICA PLUS
+   Подтверждение подписки на доверии.
+========================================================== */
+
+let channelVisited=false;
+
+try{
+
+ channelVisited=
+  localStorage.getItem('pica_channel_visited')==='true';
+
+}catch{}
+
+function openPlus(){
+
+ const features=[
+
+  ['◉','Запись до 90 секунд',
+   'В три раза больше времени для каждого кружочка.'],
+
+  ['✦','12 форм и 20 градиентов',
+   'Дополнительные формы и собственный градиент.'],
+
+  ['◈','1080 × 1080',
+   'Повышенное разрешение видео.'],
+
+  ['⚡','Экспорт до 60 FPS',
+   'Покадровая обработка при поддержке браузером.'],
+
+  ['☾','Дополнительные темы',
+   'AMOLED, Sakura, Forest, Cyberpunk и другие.'],
+
+  ['文','Свой язык интерфейса',
+   'Редактирование строк и обмен JSON-файлами.'],
+
+  ['▶','Расширенный редактор',
+   'Скорость от 0.5× до 2× и отражение видео.']
+
+ ];
+
+ sheet(`
+
+  <div class="row spread">
+   <strong>Pica Plus</strong>
+   <button class="icon-btn" onclick="closeSheet()">
+    ${icon('close')}
+   </button>
+  </div>
+
+  <div class="plus-star">✦</div>
+
+  <h2 style="text-align:center;font-size:25px">
+   ${state.subscribed?'Pica Plus активна':'Открой Pica Plus'}
+  </h2>
+
+  <p class="muted" style="text-align:center">
+   ${h(state.subscribed?'subActive':'subInactive')}
+  </p>
+
+  ${features.map(([symbol,title,text])=>`
+
+   <div class="feature">
+
+    <div class="feature-icon">${symbol}</div>
+
+    <div>
+     <b>${title}</b>
+     <small>${text}</small>
+    </div>
+
+   </div>
+
+  `).join('')}
+
+  ${
+   state.subscribed
+   ? `
+
+    <button class="positive full"
+            style="margin-top:15px"
+            onclick="closeSheet()">
+
+     ${icon('check',19)}
+
+     ${h('ready')}
+
+    </button>
+
+   `
+   : `
+
+    <button class="primary full"
+            style="margin-top:16px"
+            onclick="visitChannel()">
+
+     1. ${h('channel')}
+
+    </button>
+
+    <button class="positive full"
+            id="confirmPlus"
+            style="margin-top:11px"
+            ${channelVisited?'':'disabled'}
+            onclick="activatePlus()">
+
+     2. ${h('confirmSub')}
+
+    </button>
+
+    <p class="small muted"
+       style="margin:13px 0 0;text-align:center">
+
+     Подпишись на канал в MAX, вернись в Pica и подтверди
+     подписку. Активация сохраняется в этом браузере.
+     Автоматической проверки подписки нет.
+
+    </p>
+
+   `
+  }
+
+ `);
+}
+
+function visitChannel(){
+
+ channelVisited=true;
+
+ try{
+
+  localStorage.setItem('pica_channel_visited','true');
+
+ }catch{}
+
+ if($('confirmPlus')){
+
+  $('confirmPlus').disabled=false;
+ }
+
+ window.open(
+  CHANNEL_URL,
+  '_blank',
+  'noopener,noreferrer'
+ );
+}
+
+function activatePlus(){
+
+ if(!channelVisited)return;
+
+ state.subscribed=true;
+
+ saveState();
+
+ closeSheet(true);
+
+ renderUI();
+
+ vibrate([30,60,30]);
+
+ sheet(`
+
+  <div class="plus-star">✦</div>
+
+  <h2 style="text-align:center;font-size:26px">
+   Добро пожаловать в Plus!
+  </h2>
+
+  <p class="muted" style="text-align:center">
+   Все дополнительные возможности Pica открыты.
+  </p>
+
+  <button class="primary full"
+          onclick="closeSheet();go('style')">
+   Попробовать новые стили
+  </button>
+
+  <button class="secondary full"
+          style="margin-top:10px"
+          onclick="closeSheet()">
+   ${h('ready')}
+  </button>
+
+ `);
+}
+
+/* ==========================================================
+   ТЕМЫ И НАСТРОЙКИ
+========================================================== */
+
+function applyTheme(){
+
+ let id=state.theme;
+
+ if(id==='system'){
+
+  id=matchMedia('(prefers-color-scheme: light)').matches
+   ?'light':'dark';
+ }
+
+ const theme=THEMES.find(x=>x.id===id)||THEMES[0];
+
+ const root=document.documentElement;
+
+ root.style.colorScheme=theme.light?'light':'dark';
+
+ for(const key of ['bg','card','panel','text','muted']){
+
+  root.style.setProperty('--'+key,theme[key]);
+ }
+
+ root.style.setProperty(
+  '--line',
+  theme.light?'#00000010':'#ffffff12'
+ );
+
+ document.querySelector('meta[name="theme-color"]')
+  .setAttribute('content',theme.bg);
+
+ const accent=ACCENTS.find(x=>x.id===state.accent)||ACCENTS[0];
+
+ const themed=state.accent==='blue'&&!theme.free;
+
+ root.style.setProperty(
+  '--a',
+  themed?theme.accent:accent.a
+ );
+
+ root.style.setProperty(
+  '--b',
+  themed?theme.accent:accent.b
+ );
+}
+
+function renderThemes(){
+
+ $('themeGrid').replaceChildren();
+
+ for(const item of THEMES){
+
+  const button=document.createElement('button');
+
+  button.className='theme-option';
+
+  button.classList.toggle(
+   'active',
+   item.id===state.theme
+  );
+
+  button.style.setProperty('--mini-bg',item.bg);
+  button.style.setProperty('--mini-card',item.card);
+  button.style.setProperty('--mini-accent',item.accent);
+
+  button.innerHTML=`
+
+   <div class="theme-mini"></div>
+
+   <span class="theme-name">
+    ${item.name}${allowed(item)?'':' 🔒'}
+   </span>
+  `;
+
+  button.onclick=()=>{
+
+   if(!allowed(item)){
+
+    openPlus();
+
+    return;
+   }
+
+   state.theme=item.id;
+
+   saveState();
+
+   applyTheme();
+
+   renderThemes();
+  };
+
+  $('themeGrid').append(button);
+ }
+}
+
+function renderAccents(){
+
+ $('accentGrid').replaceChildren();
+
+ for(const item of ACCENTS){
+
+  const button=document.createElement('button');
+
+  button.className='accent';
+
+  button.title=item.id;
+
+  button.style.setProperty(
+   '--swatch',
+   `linear-gradient(135deg,${item.a},${item.b})`
+  );
+
+  if(item.id===state.accent){
+
+   button.classList.add('active');
+
+   button.innerHTML=icon('check',19);
+  }
+
+  if(!allowed(item))button.textContent='🔒';
+
+  button.onclick=()=>{
+
+   if(!allowed(item))return openPlus();
+
+   state.accent=item.id;
+
+   saveState();
+
+   applyTheme();
+
+   renderAccents();
+  };
+
+  $('accentGrid').append(button);
+ }
+}
+
+function renderChips(id,list,key){
+
+ const area=$(id);
+
+ const scroll=area.scrollLeft;
+
+ area.replaceChildren();
+
+ for(const item of list){
+
+  const button=document.createElement('button');
+
+  button.className='chip';
+
+  button.classList.toggle(
+   'active',
+   item.id===state[key]
+  );
+
+  button.classList.toggle('locked',!allowed(item));
+
+  if(key==='gradient'){
+
+   button.classList.add('gradient-chip');
+
+   button.style.background=item.css;
+  }
+
+  button.textContent=
+   (item.symbol?item.symbol+' ':'')
+   +(item.label||item.id)
+   +(allowed(item)?'':' 🔒');
+
+  button.onclick=()=>{
+
+   if(!allowed(item))return openPlus();
+
+   state[key]=item.id;
+
+   saveState();
+
+   renderChips(id,list,key);
+
+   refreshStyle();
+  };
+
+  area.append(button);
+ }
+
+ area.scrollLeft=scroll;
+}
+
+function openCustomGradient(){
+
+ if(!state.subscribed)return openPlus();
+
+ sheet(`
+
+  <div class="sheet-heading">
+
+   <h2>${h('customGradient')}</h2>
+
+   <button class="icon-btn" onclick="closeSheet()">
+    ${icon('close')}
+   </button>
+
+  </div>
+
+  <div id="gradientSample"
+       style="height:150px;border-radius:22px;margin-bottom:16px">
+  </div>
+
+  <div class="setting-row">
+
+   <span>Первый цвет</span>
+
+   <input type="color" id="colorA"
+          value="${state.customA}">
+
+  </div>
+
+  <div class="setting-row">
+
+   <span>Второй цвет</span>
+
+   <input type="color" id="colorB"
+          value="${state.customB}">
+
+  </div>
+
+  <button class="primary full"
+          id="saveGradient"
+          style="margin-top:15px">
+
+   ${h('save')}
+
+  </button>
+
+ `);
+
+ function update(){
+
+  $('gradientSample').style.background=
+   `linear-gradient(135deg,${$('colorA').value},${$('colorB').value})`;
+ }
+
+ $('colorA').oninput=update;
+ $('colorB').oninput=update;
+
+ update();
+
+ $('saveGradient').onclick=()=>{
+
+  state.customA=$('colorA').value;
+  state.customB=$('colorB').value;
+  state.gradient='custom';
+
+  saveState();
+
+  closeSheet(true);
+
+  renderUI();
+ };
+}
+
+function setLanguage(value){
+
+ if(
+  ['custom','ru_cool'].includes(value)&&
+  !state.subscribed
+ ){
+
+  $('languageSelect').value=state.lang;
+
+  openPlus();
+
+  return;
+ }
+
+ if(value==='custom'&&!Object.keys(customStrings).length){
+
+  $('languageSelect').value=state.lang;
+
+  openLanguageEditor();
+
+  return;
+ }
+
+ state.lang=value;
+
+ saveState();
+
+ renderUI();
+
+ if(currentPage==='home')renderGallery();
+}
+
+function renderUI(){
+
+ validate();
+
+ applyTheme();
+
+ document.documentElement.lang=
+  ['en','zh'].includes(state.lang)?state.lang:'ru';
+
+ document.querySelectorAll('[data-t]').forEach(element=>{
+
+  element.textContent=t(element.dataset.t);
+ });
+
+ $('brandPlus').hidden=!state.subscribed;
+
+ $('subStatus').textContent=
+  t(state.subscribed?'subActive':'subInactive');
+
+ $('plusButton').textContent=
+  t(state.subscribed?'plusDetails':'subscribe');
+
+ $('languageSelect').querySelector('[value="custom"]')
+  .textContent=state.customLanguageName+
+  (state.subscribed?'':' 🔒');
+
+ $('languageSelect').querySelector('[value="ru_cool"]')
+  .textContent='Русский мемный'+(state.subscribed?'':' 🔒');
+
+ $('languageSelect').value=state.lang;
+
+ $('customLanguageButton').textContent=
+  t('customLanguage')+(state.subscribed?'':' 🔒');
+
+ $('customGradientButton').textContent=
+  t('customGradient')+(state.subscribed?'':' 🔒');
+
+ $('qualitySelect').value=state.quality;
+
+ $('fpsSelect').value=state.fps;
+
+ $('modeSelect').value=state.mode;
+
+ $('mirrorToggle').checked=state.mirror;
+
+ $('vibrationToggle').checked=state.vibration;
+
+ $('showFPSToggle').checked=state.showFPS;
+
+ $('previewButton').textContent=
+  t(previewStream?'disableCamera':'enableCamera');
+
+ renderThemes();
+
+ renderAccents();
+
+ renderChips('shapeChips',SHAPES,'shape');
+
+ renderChips('gradientChips',gradients(),'gradient');
+
+ renderChips('filterChips',FILTERS,'filter');
+
+ updateCodecStatus();
+
+ refreshStyle();
+}
+
+/* ==========================================================
+   РЕДАКТОР СОБСТВЕННОГО ЯЗЫКА
+========================================================== */
+
+let languageOpen=false;
+
+let languageDraft=Object.create(null);
+
+function openLanguageEditor(){
+
+ if(!state.subscribed)return openPlus();
+
+ languageOpen=true;
+
+ languageDraft=Object.assign(
+  Object.create(null),
+  customStrings
+ );
+
+ $('customLanguageName').value=state.customLanguageName;
+
+ $('stringSearch').value='';
+
+ $('languageEditor').hidden=false;
+
+ $('languageEditor').scrollTop=0;
+
+ $('dock').hidden=true;
+
+ document.body.classList.add('busy');
+
+ renderLanguageStrings();
+}
+
+function closeLanguageEditor(){
+
+ languageOpen=false;
+
+ $('languageEditor').hidden=true;
+
+ $('dock').hidden=false;
+
+ document.body.classList.remove('busy');
+}
+
+function renderLanguageStrings(){
+
+ const query=$('stringSearch').value
+  .trim().toLowerCase();
+
+ const area=$('stringList');
+
+ area.replaceChildren();
+
+ let count=0;
+
+ for(const [key,original] of Object.entries(RU)){
+
+  const current=languageDraft[key]||'';
+
+  if(query&&![
+   key,original,current
+  ].join(' ').toLowerCase().includes(query)){
+
+   continue;
+  }
+
+  count++;
+
+  const row=document.createElement('div');
+
+  row.className='string-row';
+
+  const code=document.createElement('span');
+
+  code.className='string-key';
+
+  code.textContent=key;
+
+  const label=document.createElement('div');
+
+  label.className='string-original';
+
+  label.textContent=original;
+
+  const input=document.createElement('input');
+
+  input.type='text';
+
+  input.maxLength=500;
+
+  input.placeholder=original;
+
+  input.value=current;
+
+  input.oninput=()=>{
+
+   if(input.value.trim()){
+
+    languageDraft[key]=input.value;
+
+   }else{
+
+    delete languageDraft[key];
+   }
+  };
+
+  row.append(code,label,input);
+
+  area.append(row);
+ }
+
+ $('stringCount').textContent=
+  `${count} из ${Object.keys(RU).length} строк`;
+}
+
+$('stringSearch').oninput=renderLanguageStrings;
+
+function saveLanguageEditor(){
+
+ if(!state.subscribed)return openPlus();
+
+ customStrings=Object.assign(
+  Object.create(null),
+  languageDraft
+ );
+
+ state.customLanguageName=
+  $('customLanguageName').value.trim().slice(0,40)
+  ||'Мой язык';
+
+ state.lang='custom';
+
+ saveState();
+
+ closeLanguageEditor();
+
+ renderUI();
+
+ toast('Собственный язык применён');
+}
+
+function resetLanguageStrings(){
+
+ if(!confirm('Сбросить все изменённые строки?'))return;
+
+ languageDraft=Object.create(null);
+
+ renderLanguageStrings();
+}
+
+function exportLanguageJSON(){
+
+ const data={
+
+  name:$('customLanguageName').value||'Мой язык',
+
+  strings:{
+   ...RU,
+   ...languageDraft
+  }
+ };
+
+ const blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:'application/json'}
+ );
+
+ downloadBlob(blob,'pica-language.json');
+}
+
+$('jsonImport').onchange=async event=>{
+
+ const file=event.target.files?.[0];
+
+ event.target.value='';
+
+ if(!file||!state.subscribed)return;
+
+ try{
+
+  if(file.size>1024*1024){
+
+   throw new Error('Файл слишком большой');
+  }
+
+  const json=JSON.parse(await file.text());
+
+  const source=json.strings||json;
+
+  if(!source||typeof source!=='object'){
+
+   throw new Error('Неверный формат JSON');
+  }
+
+  const result=Object.create(null);
+
+  for(const key of Object.keys(RU)){
+
+   if(typeof source[key]==='string'){
+
+    result[key]=source[key].slice(0,500);
+   }
+  }
+
+  if(!Object.keys(result).length){
+
+   throw new Error('В файле нет подходящих строк');
+  }
+
+  languageDraft=result;
+
+  if(typeof json.name==='string'){
+
+   $('customLanguageName').value=json.name.slice(0,40);
+  }
+
+  renderLanguageStrings();
+
+  toast('Перевод загружен');
+
+ }catch(error){
+
+  toast(error.message||'Ошибка импорта JSON');
+ }
+};
+
+/* ==========================================================
+   INDEXEDDB
+========================================================== */
+
+let db=null;
+
+function openDB(){
+
+ return new Promise((resolve,reject)=>{
+
+  const req=indexedDB.open('pica_db',1);
+
+  req.onupgradeneeded=()=>{
+
+   const database=req.result;
+
+   if(!database.objectStoreNames.contains('videos')){
+
+    database.createObjectStore('videos',{
+
+     keyPath:'id',
+
+     autoIncrement:true
+    });
+   }
+  };
+
+  req.onsuccess=()=>{
+
+   db=req.result;
+
+   db.onversionchange=()=>{
+
+    db.close();
+
+    db=null;
+   };
+
+   resolve(db);
+  };
+
+  req.onerror=()=>reject(req.error);
+
+  req.onblocked=()=>reject(new Error('Database blocked'));
+ });
+}
+
+function dbRequest(mode,operation){
+
+ return new Promise((resolve,reject)=>{
+
+  if(!db)return reject(new Error('Хранилище недоступно'));
+
+  try{
+
+   const tx=db.transaction('videos',mode);
+
+   const req=operation(tx.objectStore('videos'));
+
+   let value;
+
+   req.onsuccess=()=>{value=req.result};
+
+   tx.oncomplete=()=>resolve(value);
+
+   tx.onabort=()=>reject(
+    tx.error||req.error||new Error('Transaction aborted')
+   );
+
+   tx.onerror=()=>reject(tx.error||req.error);
+
+  }catch(error){
+
+   reject(error);
+  }
+ });
+}
+
+function saveVideo(item){
+
+ return dbRequest('readwrite',store=>store.add({
+
+  blob:item.blob,
+  duration:item.duration,
+  shape:item.shape,
+  createdAt:Date.now(),
+
+  mimeType:item.blob.type,
+
+  quality:item.quality||state.quality,
+
+  fps:item.fps||30
+
+ }));
+}
+
+/* ==========================================================
+   ГАЛЕРЕЯ
+========================================================== */
+
+let galleryURLs=[];
+
+let galleryVersion=0;
+
+function freeGallery(){
+
+ for(const url of galleryURLs){
+
+  URL.revokeObjectURL(url);
+ }
+
+ galleryURLs=[];
+
+ $('recentArea').replaceChildren();
+}
+
+async function renderGallery(){
+
+ const version=++galleryVersion;
+
+ const area=$('recentArea');
+
+ if(!db){
+
+  area.textContent=t('storageError');
+
+  return;
+ }
+
+ try{
+
+  const videos=await dbRequest(
+   'readonly',
+   store=>store.getAll()
+  );
+
+  if(version!==galleryVersion)return;
+
+  videos.sort((a,b)=>b.createdAt-a.createdAt);
+
+  freeGallery();
+
+  $('videoCount').textContent=videos.length;
+
+  if(!videos.length){
+
+   area.innerHTML=`
+
+    <div class="empty">
+
+     <div class="empty-icon">
+      ${icon('video',38)}
+     </div>
+
+     <h2>${h('empty')}</h2>
+
+     <p class="muted">${h('emptyText')}</p>
+
+     <button class="secondary" onclick="chooseVideo()">
+
+      ${icon('plus',19)}
+
+      ${h('importVideo')}
+
+     </button>
+
+    </div>
+   `;
+
+   return;
+  }
+
+  const grid=document.createElement('div');
+
+  grid.className='grid';
+
+  area.append(grid);
+
+  for(const item of videos){
+
+   if(!(item.blob instanceof Blob))continue;
+
+   const url=URL.createObjectURL(item.blob);
+
+   galleryURLs.push(url);
+
+   const card=document.createElement('button');
+
+   card.className='video-card';
+
+   card.innerHTML=`
+
+    <div class="thumb ${
+     item.shape&&item.shape!=='circle'?'custom':''
+    }">
+
+     <video muted playsinline preload="metadata"></video>
+
+     <div class="thumb-overlay">
+      <span>${icon('play')}</span>
+     </div>
+
+    </div>
+
+    <div class="video-meta">
+
+     <span>
+      ${new Date(item.createdAt).toLocaleDateString()}
+     </span>
+
+     <span class="duration">
+      ${formatTime(item.duration)}
+     </span>
+
+    </div>
+   `;
+
+   const video=card.querySelector('video');
+
+   video.src=url;
+
+   video.onloadedmetadata=()=>{
+
+    if(Number.isFinite(video.duration)){
+
+     try{
+      video.currentTime=Math.min(.08,video.duration/3);
+     }catch{}
+    }
+   };
+
+   card.onclick=()=>openPlayer(item);
+
+   grid.append(card);
+  }
+
+ }catch(error){
+
+  console.error(error);
+
+  area.textContent=t('storageError');
+ }
+}
+
+function extension(blob){
+
+ if(blob.type.includes('mp4'))return 'mp4';
+
+ if(blob.type.includes('quicktime'))return 'mov';
+
+ return 'webm';
+}
+
+function downloadBlob(blob,name){
+
+ const url=URL.createObjectURL(blob);
+
+ const anchor=document.createElement('a');
+
+ anchor.href=url;
+
+ anchor.download=name||
+  `pica-${Date.now()}.${extension(blob)}`;
+
+ document.body.append(anchor);
+
+ anchor.click();
+
+ anchor.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+async function shareVideo(blob){
+
+ try{
+
+  const file=new File(
+
+   [blob],
+
+   `pica-${Date.now()}.${extension(blob)}`,
+
+   {type:blob.type.split(';')[0]||'video/webm'}
+  );
+
+  if(
+   navigator.share&&
+   (!navigator.canShare||navigator.canShare({files:[file]}))
+  ){
+
+   await navigator.share({
+
+    files:[file],
+
+    title:'Pica'
+   });
+
+  }else{
+
+   downloadBlob(blob);
+  }
+
+ }catch(error){
+
+  if(error.name!=='AbortError')downloadBlob(blob);
+ }
+}
+
+function openPlayer(item,isNew=false,fromEditor=false){
+
+ const url=URL.createObjectURL(item.blob);
+
+ sheet(`
+
+  <div class="sheet-heading">
+
+   <h2>${h('yourVideo')}</h2>
+
+   <button class="icon-btn" id="playerClose">
+    ${icon('close')}
+   </button>
+
+  </div>
+
+  <div class="player">
+
+   <video id="playerVideo"
+          controls playsinline preload="auto"></video>
+
+  </div>
+
+  <div class="row spread muted small wrap">
+
+   <span>${formatTime(item.duration)}</span>
+
+   <span>${(item.blob.size/1048576).toFixed(1)} MB</span>
+
+   ${
+    item.quality
+     ?`<span>${Number(item.quality)} × ${Number(item.quality)}</span>`
+     :''
+   }
+
+   ${
+    item.fps
+     ?`<span>${Number(item.fps)} FPS</span>`
+     :''
+   }
+
+   <span>${extension(item.blob).toUpperCase()}</span>
+
+  </div>
+
+  ${isNew?`
+
+   <div class="actions">
+
+    <button class="secondary" id="retryButton">
+     ${h(fromEditor?'editAgain':'retry')}
+    </button>
+
+    <button class="primary" id="saveButton">
+
+     ${icon('check',19)}
+
+     ${h('save')}
+
+    </button>
+
+   </div>
+
+  `:''}
+
+  <div class="actions">
+
+   <button class="secondary" id="downloadButton">
+
+    ${icon('download',18)}
+
+    ${h('download')}
+
+   </button>
+
+   <button class="secondary" id="shareButton">
+
+    ${icon('share',18)}
+
+    ${h('share')}
+
+   </button>
+
+  </div>
+
+  ${!isNew?`
+
+   <button class="danger full"
+           style="margin-top:11px"
+           id="deleteButton">
+
+    ${icon('trash',18)}
+
+    ${h('delete')}
+
+   </button>
+
+  `:''}
+
+ `,()=>{
+
+  const player=$('playerVideo');
+
+  if(player){
+
+   player.pause();
+
+   player.removeAttribute('src');
+
+   player.load();
+  }
+
+  URL.revokeObjectURL(url);
+
+ },isNew);
+
+ $('playerVideo').src=url;
+
+ $('downloadButton').onclick=()=>downloadBlob(item.blob);
+
+ $('shareButton').onclick=()=>{
+
+  $('playerVideo').pause();
+
+  shareVideo(item.blob);
+ };
+
+ $('playerClose').onclick=()=>{
+
+  if(isNew&&!fromEditor&&!confirm(t('confirmDelete'))){
+
+   return;
+  }
+
+  closeSheet(true);
+ };
+
+ if(isNew){
+
+  $('retryButton').onclick=()=>{
+
+   closeSheet(true);
+
+   if(!fromEditor)openCamera();
+  };
+
+  $('saveButton').onclick=async()=>{
+
+   const button=$('saveButton');
+
+   button.disabled=true;
+
+   try{
+
+    await saveVideo(item);
+
+    closeSheet(true);
+
+    if(fromEditor)closeEditor();
+
+    go('home');
+
+    toast(t('saved'));
+
+   }catch(error){
+
+    console.error(error);
+
+    button.disabled=false;
+
+    toast(t('storageError'));
+   }
+  };
+
+ }else{
+
+  $('deleteButton').onclick=async()=>{
+
+   if(!confirm(t('confirmDelete')))return;
+
+   try{
+
+    await dbRequest(
+     'readwrite',
+     store=>store.delete(Number(item.id))
+    );
+
+    closeSheet(true);
+
+    renderGallery();
+
+    toast(t('deleted'));
+
+   }catch(error){
+
+    toast(t('storageError'));
+   }
+  };
+ }
+}
+
+/* ==========================================================
+   ГРАФИЧЕСКИЙ ДВИЖОК
+========================================================== */
+
+const pathCache=new Map();
+
+const gradientCache=new WeakMap();
+
+const watermarkCache=new Map();
+
+function createStyle(source=state){
+
+ const shape=SHAPES.find(x=>x.id===source.shape)||SHAPES[0];
+
+ const gradient=gradients().find(
+  x=>x.id===source.gradient
+ )||GRADIENTS[0];
+
+ const filter=FILTERS.find(
+  x=>x.id===source.filter
+ )||FILTERS[0];
+
+ if(!pathCache.has(shape.id)){
+
+  pathCache.set(shape.id,new Path2D(shape.path));
+ }
+
+ return {
+
+  shape:shape.id,
+
+  path:pathCache.get(shape.id),
+
+  colors:gradient.colors,
+
+  gradient:gradient.id,
+
+  gradientCSS:gradient.css,
+
+  filter:filter.id,
+
+  filterCSS:filter.css,
+
+  mirror:Boolean(source.mirror)
+ };
+}
+
+function getGradient(ctx,style){
+
+ const size=ctx.canvas.width;
+
+ const key=style.colors.join(',');
+
+ const cache=gradientCache.get(ctx);
+
+ if(cache&&cache.size===size&&cache.key===key){
+
+  return cache.gradient;
+ }
+
+ const gradient=ctx.createLinearGradient(
+  0,0,size,size
+ );
+
+ style.colors.forEach((color,index)=>{
+
+  gradient.addColorStop(
+   index/(style.colors.length-1),
+   color
+  );
+ });
+
+ gradientCache.set(ctx,{size,key,gradient});
+
+ return gradient;
+}
+
+function roundRect(ctx,x,y,w,h,r){
+
+ ctx.beginPath();
+
+ ctx.moveTo(x+r,y);
+
+ ctx.arcTo(x+w,y,x+w,y+h,r);
+
+ ctx.arcTo(x+w,y+h,x,y+h,r);
+
+ ctx.arcTo(x,y+h,x,y,r);
+
+ ctx.arcTo(x,y,x+w,y,r);
+
+ ctx.closePath();
+}
+
+/* ==========================================================
+   АНИМИРОВАННЫЙ ВОДЯНОЙ ЗНАК
+========================================================== */
+
+function watermarkBase(size){
+
+ if(watermarkCache.has(size)){
+
+  return watermarkCache.get(size);
+ }
+
+ const scale=size/720;
+
+ const width=Math.round(166*scale);
+
+ const height=Math.round(43*scale);
+
+ const canvas=document.createElement('canvas');
+
+ canvas.width=width;
+
+ canvas.height=height;
+
+ const ctx=canvas.getContext('2d');
+
+ ctx.scale(scale,scale);
+
+ roundRect(ctx,0,0,166,43,12);
+
+ ctx.fillStyle='rgba(9,12,18,.61)';
+
+ ctx.fill();
+
+ ctx.strokeStyle='rgba(255,255,255,.16)';
+
+ ctx.lineWidth=1;
+
+ ctx.stroke();
+
+ ctx.fillStyle='#fff';
+
+ ctx.font='600 18px Arial,sans-serif';
+
+ ctx.textBaseline='middle';
+
+ ctx.fillText('Shot in Pica',40,22,116);
+
+ const result={canvas,width,height,scale};
+
+ watermarkCache.set(size,result);
+
+ return result;
+}
+
+function smooth(value){
+
+ const x=clamp(value,0,1);
+
+ return x*x*(3-2*x);
+}
+
+function watermark(ctx,seconds){
+
+ const size=ctx.canvas.width;
+
+ const base=watermarkBase(size);
+
+ const margin=Math.round(12*base.scale);
+
+ const time=Math.max(0,seconds||0);
+
+ const phase=time%4;
+
+ const corner=Math.floor(time/4)%4;
+
+ const x=(corner===0||corner===1)
+  ?size-base.width-margin
+  :margin;
+
+ const y=(corner===1||corner===2)
+  ?size-base.height-margin
+  :margin;
+
+ let radius=9;
+
+ if(phase<.8){
+
+  radius=3+6*smooth(phase/.8);
+
+ }else if(phase>3.1){
+
+  radius=9-6*smooth((phase-3.1)/.9);
+
+ }else{
+
+  radius=9+Math.sin((phase-.8)*Math.PI*3)*.65;
+ }
+
+ let opacity=1;
+
+ if(phase<.22){
+
+  opacity=.25+.75*smooth(phase/.22);
+ }
+
+ if(phase>3.72){
+
+  opacity=1-.75*smooth((phase-3.72)/.28);
+ }
+
+ const blinking=phase>=.8&&phase<=3.1;
+
+ const pulse=(Math.sin((phase-.8)*Math.PI*6)+1)/2;
+
+ const cx=x+21*base.scale;
+
+ const cy=y+21.5*base.scale;
+
+ ctx.save();
+
+ ctx.globalAlpha=opacity;
+
+ ctx.drawImage(base.canvas,x,y);
+
+ if(blinking){
+
+  ctx.beginPath();
+
+  ctx.arc(
+   cx,cy,
+   (radius+3+pulse*2)*base.scale,
+   0,Math.PI*2
+  );
+
+  ctx.fillStyle=`rgba(255,52,75,${.1+.22*pulse})`;
+
+  ctx.fill();
+ }
+
+ ctx.beginPath();
+
+ ctx.arc(cx,cy,radius*base.scale,0,Math.PI*2);
+
+ ctx.fillStyle=blinking
+  ?`rgba(255,55,77,${.35+.65*pulse})`
+  :'#ffffff';
+
+ ctx.fill();
+
+ ctx.restore();
+}
+
+function cropGeometry(video,crop){
+
+ const vw=video.videoWidth;
+
+ const vh=video.videoHeight;
+
+ const zoom=clamp(crop.zoom||1,1,4);
+
+ const side=Math.min(vw,vh)/zoom;
+
+ const maxX=(vw-side)/2;
+
+ const maxY=(vh-side)/2;
+
+ const x=clamp(crop.x||0,-maxX,maxX);
+
+ const y=clamp(crop.y||0,-maxY,maxY);
+
+ return {
+
+  side,
+
+  sx:maxX-x,
+
+  sy:maxY-y,
+
+  x,y,maxX,maxY
+ };
+}
+
+function drawFrame(ctx,video,style,crop,time,mirror=false){
+
+ if(
+  !video||
+  video.readyState<2||
+  !video.videoWidth||
+  !video.videoHeight
+ ){
+
+  return false;
+ }
+
+ const size=ctx.canvas.width;
+
+ const g=cropGeometry(video,crop);
+
+ ctx.setTransform(1,0,0,1,0,0);
+
+ ctx.fillStyle=getGradient(ctx,style);
+
+ ctx.fillRect(0,0,size,size);
+
+ ctx.save();
+
+ try{
+
+  ctx.scale(size/100,size/100);
+
+  ctx.clip(style.path);
+
+  ctx.setTransform(1,0,0,1,0,0);
+
+  if(mirror){
+
+   ctx.translate(size,0);
+
+   ctx.scale(-1,1);
+  }
+
+  if(style.filterCSS!=='none'&&'filter' in ctx){
+
+   ctx.filter=style.filterCSS;
+  }
+
+  ctx.drawImage(
+   video,
+   g.sx,g.sy,g.side,g.side,
+   0,0,size,size
+  );
+
+ }finally{
+
+  ctx.restore();
+ }
+
+ watermark(ctx,time);
+
+ return true;
+}
+
+function placeholder(ctx,style,time){
+
+ const size=ctx.canvas.width;
+
+ ctx.fillStyle=getGradient(ctx,style);
+
+ ctx.fillRect(0,0,size,size);
+
+ ctx.save();
+
+ ctx.scale(size/100,size/100);
+
+ ctx.fillStyle='#11182755';
+
+ ctx.fill(style.path);
+
+ ctx.strokeStyle='#ffffffbe';
+
+ ctx.lineWidth=.65;
+
+ ctx.setLineDash([2,2]);
+
+ ctx.stroke(style.path);
+
+ ctx.restore();
+
+ ctx.fillStyle='#ffffffdd';
+
+ ctx.font=`700 ${size*.18}px system-ui`;
+
+ ctx.textAlign='center';
+
+ ctx.textBaseline='middle';
+
+ ctx.fillText('✦',size/2,size/2);
+
+ watermark(ctx,time);
+}
+
+/* ==========================================================
+   ДВИЖОК ВИДЕОКАДРОВ
+========================================================== */
+
+function framePump(video,callback,fps=30){
+
+ let running=false;
+
+ let videoId=null;
+
+ let rafId=null;
+
+ let lastMedia=-1;
+
+ let lastCallback=0;
+
+ let native=typeof video.requestVideoFrameCallback==='function';
+
+ function deliver(time,mediaTime){
+
+  if(!running||video.readyState<2)return;
+
+  if(!Number.isFinite(mediaTime)){
+
+   mediaTime=video.currentTime;
+  }
+
+  if(
+   lastMedia>=0&&
+   mediaTime>=lastMedia&&
+   mediaTime-lastMedia<.72/fps
+  ){
+
+   return;
+  }
+
+  lastMedia=mediaTime;
+
+  callback(time,mediaTime);
+ }
+
+ function videoFrame(time,metadata){
+
+  if(!running)return;
+
+  lastCallback=now();
+
+  videoId=video.requestVideoFrameCallback(videoFrame);
+
+  deliver(time,metadata.mediaTime);
+ }
+
+ function raf(time){
+
+  if(!running)return;
+
+  rafId=requestAnimationFrame(raf);
+
+  if(video.paused||video.ended)return;
+
+  if(!native||now()-lastCallback>180){
+
+   deliver(time,video.currentTime);
+  }
+ }
+
+ return {
+
+  start(){
+
+   if(running)return;
+
+   running=true;
+
+   lastMedia=-1;
+
+   lastCallback=now();
+
+   if(native){
+
+    try{
+
+     videoId=video.requestVideoFrameCallback(videoFrame);
+
+    }catch{
+
+     native=false;
+    }
+   }
+
+   rafId=requestAnimationFrame(raf);
+  },
+
+  stop(){
+
+   running=false;
+
+   if(videoId!==null){
+
+    try{
+     video.cancelVideoFrameCallback?.(videoId);
+    }catch{}
+   }
+
+   if(rafId!==null)cancelAnimationFrame(rafId);
+  },
+
+  reset(){
+
+   lastMedia=-1;
+  }
+ };
+}
+
+function waitVideo(video,metadataOnly=false,ms=15000){
+
+ const ready=()=>metadataOnly
+  ?video.readyState>=1
+  :video.readyState>=2&&video.videoWidth&&video.videoHeight;
+
+ if(ready())return Promise.resolve();
+
+ return new Promise((resolve,reject)=>{
+
+  let finished=false;
+
+  const timer=setTimeout(()=>finish(
+   new Error('Не удалось прочитать видео')
+  ),ms);
+
+  const interval=setInterval(check,80);
+
+  function finish(error){
+
+   if(finished)return;
+
+   finished=true;
+
+   clearTimeout(timer);
+
+   clearInterval(interval);
+
+   video.removeEventListener('error',failed);
+
+   video.removeEventListener('loadedmetadata',check);
+
+   video.removeEventListener('loadeddata',check);
+
+   error?reject(error):resolve();
+  }
+
+  function check(){
+
+   if(ready())finish();
+  }
+
+  function failed(){
+
+   finish(new Error(
+    video.error?.message||
+    'Формат видео не поддерживается браузером'
+   ));
+  }
+
+  video.addEventListener('error',failed);
+
+  video.addEventListener('loadedmetadata',check);
+
+  video.addEventListener('loadeddata',check);
+
+  check();
+ });
+}
+
+function seek(video,time,ms=12000){
+
+ const target=Math.max(0,time);
+
+ if(
+  !video.seeking&&
+  Math.abs(video.currentTime-target)<.0001&&
+  video.readyState>=2
+ ){
+
+  return Promise.resolve();
+ }
+
+ return new Promise((resolve,reject)=>{
+
+  let done=false;
+
+  const timer=setTimeout(()=>finish(
+   new Error('Не удалось получить выбранный кадр')
+  ),ms);
+
+  function finish(error){
+
+   if(done)return;
+
+   done=true;
+
+   clearTimeout(timer);
+
+   video.removeEventListener('seeked',loaded);
+
+   video.removeEventListener('error',failed);
+
+   error?reject(error):resolve();
+  }
+
+  function loaded(){
+
+   if(video.readyState>=2){
+
+    finish();
+
+   }else{
+
+    waitVideo(video,false,ms).then(
+     ()=>finish(),
+     error=>finish(error)
+    );
+   }
+  }
+
+  function failed(){
+
+   finish(new Error('Ошибка декодирования видео'));
+  }
+
+  video.addEventListener('seeked',loaded);
+
+  video.addEventListener('error',failed);
+
+  try{
+
+   video.currentTime=target;
+
+   if(
+    !video.seeking&&
+    Math.abs(video.currentTime-target)<.0001&&
+    video.readyState>=2
+   ){
+
+    finish();
+   }
+
+  }catch(error){
+
+   finish(error);
+  }
+ });
+}
+
+async function readDuration(video){
+
+ if(Number.isFinite(video.duration)&&video.duration>0){
+
+  return video.duration;
+ }
+
+ let duration=0;
+
+ try{
+
+  await seek(video,1e7,5000);
+
+  duration=Number.isFinite(video.duration)
+   ?video.duration
+   :video.currentTime;
+
+ }catch{
+
+  if(video.seekable.length){
+
+   duration=video.seekable.end(video.seekable.length-1);
+  }
+ }
+
+ try{await seek(video,0,5000)}catch{}
+
+ if(
+  !Number.isFinite(duration)||
+  duration<=0||
+  duration>86400
+ ){
+
+  throw new Error('Не удалось определить длительность видео');
+ }
+
+ return duration;
+}
+
+/* ==========================================================
+   ПРЕДПРОСМОТР СТИЛЯ И НАВИГАЦИЯ
+========================================================== */
+
+let currentPage='home';
+
+let previewStream=null;
+
+let previewVersion=0;
+
+let previewRAF=0;
+
+let previewStyle=null;
+
+const styleCtx=$('styleCanvas').getContext('2d',{
+ alpha:false
+});
+
+function refreshStyle(){
+
+ previewStyle=createStyle();
+
+ if(previewStream&&$('styleSource').readyState>=2){
+
+  drawFrame(
+   styleCtx,
+   $('styleSource'),
+   previewStyle,
+   {zoom:1,x:0,y:0},
+   now()/1000,
+   state.mirror&&state.cameraFacing==='user'
+  );
+
+ }else{
+
+  placeholder(styleCtx,previewStyle,now()/1000);
+ }
+}
+
+function startStyleLoop(){
+
+ cancelAnimationFrame(previewRAF);
+
+ let previous=0;
+
+ function frame(time){
+
+  if(
+   currentPage!=='style'||
+   cameraOpen||
+   editorOpen
+  ){
+
+   return;
+  }
+
+  if(time-previous>33){
+
+   previous=time;
+
+   if(previewStream&&$('styleSource').readyState>=2){
+
+    drawFrame(
+     styleCtx,
+     $('styleSource'),
+     previewStyle,
+     {zoom:1,x:0,y:0},
+     time/1000,
+     state.mirror&&state.cameraFacing==='user'
+    );
+
+   }else{
+
+    placeholder(styleCtx,previewStyle,time/1000);
+   }
+  }
+
+  previewRAF=requestAnimationFrame(frame);
+ }
+
+ previewRAF=requestAnimationFrame(frame);
+}
+
+function stopPreview(){
+
+ previewVersion++;
+
+ cancelAnimationFrame(previewRAF);
+
+ stopTracks(previewStream);
+
+ previewStream=null;
+
+ $('styleSource').pause();
+
+ $('styleSource').srcObject=null;
+
+ $('previewButton').disabled=false;
+
+ $('previewButton').textContent=t('enableCamera');
+}
+
+async function togglePreview(){
+
+ if(previewStream){
+
+  stopPreview();
+
+  startStyleLoop();
+
+  return;
+ }
+
+ const version=++previewVersion;
+
+ $('previewButton').disabled=true;
+
+ try{
+
+  const stream=await navigator.mediaDevices.getUserMedia({
+
+   audio:false,
+
+   video:{
+
+    facingMode:{ideal:state.cameraFacing},
+
+    width:{ideal:720},
+
+    height:{ideal:720},
+
+    frameRate:{ideal:30,max:30}
+   }
+  });
+
+  if(
+   version!==previewVersion||
+   currentPage!=='style'||
+   cameraOpen||
+   editorOpen
+  ){
+
+   stopTracks(stream);
+
+   return;
+  }
+
+  previewStream=stream;
+
+  $('styleSource').srcObject=stream;
+
+  await $('styleSource').play();
+
+  $('previewButton').textContent=t('disableCamera');
+
+  startStyleLoop();
+
+ }catch(error){
+
+  console.warn(error);
+
+  if(version===previewVersion){
+
+   stopPreview();
+
+   startStyleLoop();
+
+   toast(t('cameraError'));
+  }
+
+ }finally{
+
+  if(version===previewVersion){
+
+   $('previewButton').disabled=false;
+  }
+ }
+}
+
+function go(page){
+
+ if(cameraOpen||editorOpen||languageOpen)return;
+
+ if(page!=='style')stopPreview();
+
+ currentPage=page;
+
+ document.querySelectorAll('.page').forEach(el=>{
+
+  el.classList.toggle('active',el.id===page);
+ });
+
+ document.querySelectorAll('[data-page]').forEach(el=>{
+
+  el.classList.toggle('active',el.dataset.page===page);
+ });
+
+ if(page==='home'){
+
+  renderGallery();
+
+ }else{
+
+  galleryVersion++;
+
+  freeGallery();
+ }
+
+ if(page==='style'){
+
+  refreshStyle();
+
+  startStyleLoop();
+ }
+
+ window.scrollTo(0,0);
+}
+
+/* ==========================================================
+   MEDIARECORDER
+========================================================== */
+
+function recorderSupported(){
+
+ return Boolean(
+  window.MediaRecorder&&
+  window.MediaStream&&
+  HTMLCanvasElement.prototype.captureStream
+ );
+}
+
+function getBitrate(size,fps=30){
+
+ let base=size>=1080?5500000:size>=720?3000000:1500000;
+
+ if(fps>30)base=Math.round(base*1.65);
+
+ return base;
+}
+
+function mediaRecorder(stream,size,fps=30){
+
+ const audio=stream.getAudioTracks().length>0;
+
+ const apple=
+  /iPhone|iPad|iPod/i.test(navigator.userAgent)||
+  (
+   navigator.platform==='MacIntel'&&
+   navigator.maxTouchPoints>1
+  );
+
+ const webm=audio
+  ?['video/webm;codecs=vp8,opus','video/webm']
+  :['video/webm;codecs=vp8','video/webm'];
+
+ const mp4=audio
+  ?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4']
+  :['video/mp4;codecs=avc1.42E01E','video/mp4'];
+
+ const candidates=apple?[...mp4,...webm]:[...webm,...mp4];
+
+ const options={
+
+  videoBitsPerSecond:getBitrate(size,fps)
+ };
+
+ if(audio)options.audioBitsPerSecond=128000;
+
+ for(const type of candidates){
+
+  try{
+
+   if(
+    MediaRecorder.isTypeSupported&&
+    !MediaRecorder.isTypeSupported(type)
+   ){
+
+    continue;
+   }
+
+   return new MediaRecorder(stream,{
+    ...options,
+    mimeType:type
+   });
+
+  }catch{}
+ }
+
+ try{
+
+  return new MediaRecorder(stream,options);
+
+ }catch{
+
+  return new MediaRecorder(stream);
+ }
+}
+
+function createSession(canvas,audioTracks=[],fps=30){
+
+ const stream=canvas.captureStream(fps);
+
+ if(!stream.getVideoTracks().length){
+
+  stopTracks(stream);
+
+  throw new Error('Canvas captureStream недоступен');
+ }
+
+ for(const track of audioTracks){
+
+  if(track.readyState==='live'){
+
+   stream.addTrack(track.clone());
+  }
+ }
+
+ let recorder;
+
+ try{
+
+  recorder=mediaRecorder(stream,canvas.width,fps);
+
+ }catch(error){
+
+  stopTracks(stream);
+
+  throw error;
+ }
+
+ const chunks=[];
+
+ let resolveDone;
+
+ let finished=false;
+
+ let failure=null;
+
+ const done=new Promise(resolve=>{
+
+  resolveDone=resolve;
+ });
+
+ function finish(){
+
+  if(finished)return;
+
+  finished=true;
+
+  const type=
+   chunks[0]?.type||
+   recorder.mimeType||
+   'video/webm';
+
+  const blob=new Blob(chunks,{type});
+
+  stopTracks(stream);
+
+  resolveDone({blob,error:failure});
+ }
+
+ recorder.ondataavailable=event=>{
+
+  if(event.data?.size)chunks.push(event.data);
+ };
+
+ recorder.onerror=event=>{
+
+  failure=event.error||new Error('Ошибка записи');
+
+  try{
+
+   if(recorder.state!=='inactive')recorder.stop();
+
+  }catch{}
+
+  setTimeout(finish,500);
+ };
+
+ recorder.onstop=finish;
+
+ return {
+
+  recorder,
+  done,
+
+  start(){
+
+   try{
+
+    recorder.start(1000);
+
+   }catch(error){
+
+    stopTracks(stream);
+
+    throw error;
+   }
+  },
+
+  async stop(){
+
+   if(!finished&&recorder.state!=='inactive'){
+
+    try{
+
+     recorder.stop();
+
+    }catch(error){
+
+     failure=error;
+
+     finish();
+    }
+   }
+
+   try{
+
+    return await timeout(done,12000);
+
+   }catch(error){
+
+    failure=error;
+
+    finish();
+
+    return done;
+   }
+  },
+
+  dispose(){
+
+   if(recorder.state!=='inactive'){
+
+    try{recorder.stop()}catch{}
+   }
+
+   stopTracks(stream);
+  }
+ };
+}
+
+/* ==========================================================
+   WAKE LOCK
+========================================================== */
+
+let wakeLock=null;
+
+async function acquireWakeLock(){
+
+ if(
+  !navigator.wakeLock||
+  wakeLock||
+  document.visibilityState!=='visible'
+ ){
+
+  return;
+ }
+
+ try{
+
+  const lock=await navigator.wakeLock.request('screen');
+
+  if(!cameraOpen&&!exporting){
+
+   await lock.release();
+
+   return;
+  }
+
+  wakeLock=lock;
+
+  lock.addEventListener('release',()=>{
+
+   if(wakeLock===lock)wakeLock=null;
+  });
+
+ }catch{}
+}
+
+function releaseWakeLock(){
+
+ const lock=wakeLock;
+
+ wakeLock=null;
+
+ lock?.release().catch(()=>{});
+}
+
+/* ==========================================================
+   КАМЕРА
+========================================================== */
+
+const cam=$('camVideo');
+
+const camCanvas=$('camCanvas');
+
+const camCtx=camCanvas.getContext('2d',{
+ alpha:false
+});
+
+let cameraOpen=false;
+
+let cameraReady=false;
+
+let cameraStarting=false;
+
+let cameraSession=0;
+
+let cameraRequest=0;
+
+let cameraStream=null;
+
+let microphoneStream=null;
+
+let cameraPump=null;
+
+let cameraStyle=null;
+
+let facing='user';
+
+let switching=false;
+
+let recovering=false;
+
+let flashOn=false;
+
+let cameraZoom=1;
+
+let lastCameraFrame=0;
+
+let recoveryAttempts=0;
+
+let lastRecovery=0;
+
+let watchdog=0;
+
+let recording=false;
+
+let finishing=false;
+
+let locked=false;
+
+let recordSession=null;
+
+let recordStart=0;
+
+let recordTimer=0;
+
+let finishTask=null;
+
+let fpsFrames=0;
+
+let fpsStart=0;
+
+let cameraZoomTimer=0;
+
+function cameraStatus(message=''){
+
+ $('cameraStatus').textContent=message;
+}
+
+function progress(percent){
+
+ const p=clamp(percent,0,100);
+
+ $('progressRing').style.strokeDashoffset=String(100-p);
+
+ $('linearValue').style.width=p+'%';
+}
+
+function updateCameraUI(){
+
+ $('recordButton').disabled=
+  finishing||
+  (
+   !recording&&
+   (!cameraReady||cameraStarting||switching||recovering)
+  );
+
+ $('switchButton').disabled=
+  !cameraReady||cameraStarting||switching||recovering||finishing;
+
+ $('flashButton').disabled=
+  !cameraReady||switching||finishing;
+
+ $('rightButton').disabled=finishing;
+
+ $('recordButton').classList.toggle('recording',recording);
+
+ $('recordButton').classList.toggle('locked',locked);
+
+ $('recordDot').classList.toggle('live',recording);
+
+ $('lockGuide').hidden=!recording||locked;
+
+ $('rightIcon').innerHTML=icon(recording?'close':'gallery');
+
+ $('rightButton').style.color=recording?'#ff8491':'';
+
+ $('gestureHint').textContent=
+  t(recording?(locked?'locked':'slide'):'hold');
+
+ $('camInfo').hidden=!state.showFPS;
+}
+
+function updateNativeCamera(){
+
+ const mirror=cameraStyle?.mirror&&facing==='user';
+
+ cam.style.transform=
+  `scale(${mirror?-cameraZoom:cameraZoom},${cameraZoom})`;
+
+ cam.style.filter=cameraStyle?.filterCSS||'none';
+
+ const custom=cameraStyle?.shape!=='circle';
+
+ camCanvas.classList.toggle('visible',custom);
+
+ cam.style.opacity=custom?'.01':'1';
+
+ $('cameraStage').classList.toggle('custom',custom);
+
+ $('cameraCenter').classList.toggle('custom',custom);
+
+ $('linear').hidden=!custom;
+}
+
+function updateCameraFPS(time){
+
+ fpsFrames++;
+
+ if(!fpsStart)fpsStart=time;
+
+ if(time-fpsStart>=1000){
+
+  const fps=Math.round(fpsFrames*1000/(time-fpsStart));
+
+  $('fpsLabel').textContent=fps+' FPS';
+
+  $('fpsLabel').style.color=
+   fps>=25?'#6ce8ae':fps>=18?'#ffcf70':'#ff8a96';
+
+  fpsFrames=0;
+
+  fpsStart=time;
+ }
+}
+
+function cameraFrame(time){
+
+ if(!cameraOpen||!cameraReady)return;
+
+ lastCameraFrame=now();
+
+ if(recording||cameraStyle.shape!=='circle'){
+
+  const drawn=drawFrame(
+   camCtx,
+   cam,
+   cameraStyle,
+   {zoom:cameraZoom,x:0,y:0},
+   recording?(now()-recordStart)/1000:time/1000,
+   cameraStyle.mirror&&facing==='user'
+  );
+
+  if(drawn)updateCameraFPS(time);
+
+ }else{
+
+  updateCameraFPS(time);
+ }
+}
+
+async function requestCamera(target,strict=false,device=null){
+
+ const constraints={
+
+  width:{ideal:state.quality>=1080?1920:1280},
+
+  height:{ideal:state.quality},
+
+  frameRate:{ideal:30,max:30}
+ };
+
+ if(device){
+
+  constraints.deviceId={exact:device};
+
+ }else{
+
+  constraints.facingMode=strict
+   ?{exact:target}
+   :{ideal:target};
+ }
+
+ try{
+
+  return await navigator.mediaDevices.getUserMedia({
+
+   video:constraints,
+
+   audio:false
+  });
+
+ }catch(error){
+
+  if(strict||device||error.name==='NotAllowedError'){
+
+   throw error;
+  }
+
+  return navigator.mediaDevices.getUserMedia({
+
+   video:{facingMode:{ideal:target}},
+
+   audio:false
+  });
+ }
+}
+
+function detachCamera(){
+
+ cameraPump?.stop();
+
+ cameraPump=null;
+
+ const stream=cameraStream;
+
+ cameraStream=null;
+
+ cameraReady=false;
+
+ stream?.getVideoTracks().forEach(track=>{
+
+  track.onended=null;
+ });
+
+ cam.pause();
+
+ cam.srcObject=null;
+
+ stopTracks(stream);
+
+ flashOn=false;
+
+ $('screenFlash').hidden=true;
+
+ $('flashButton').classList.remove('active');
+}
+
+async function attachCamera(stream,session,request){
+
+ if(
+  !cameraOpen||
+  session!==cameraSession||
+  request!==cameraRequest
+ ){
+
+  stopTracks(stream);
+
+  return false;
+ }
+
+ cameraStream=stream;
+
+ const track=stream.getVideoTracks()[0];
+
+ if(!track)throw new Error('Камера не найдена');
+
+ track.onended=()=>{
+
+  if(
+   cameraOpen&&
+   cameraStream===stream&&
+   !switching&&!recovering
+  ){
+
+   recoverCamera();
+  }
+ };
+
+ cam.muted=true;
+
+ cam.srcObject=stream;
+
+ await timeout(cam.play(),8000);
+
+ await waitVideo(cam,false,8000);
+
+ if(
+  !cameraOpen||
+  session!==cameraSession||
+  request!==cameraRequest
+ ){
+
+  stopTracks(stream);
+
+  return false;
+ }
+
+ const actual=track.getSettings?.().facingMode;
+
+ if(actual==='user'||actual==='environment'){
+
+  facing=actual;
+ }
+
+ cameraReady=true;
+
+ cameraZoom=1;
+
+ lastCameraFrame=now();
+
+ fpsFrames=0;
+
+ fpsStart=0;
+
+ updateNativeCamera();
+
+ cameraPump?.stop();
+
+ cameraPump=framePump(cam,time=>cameraFrame(time),30);
+
+ cameraPump.start();
+
+ cameraFrame(now());
+
+ $('cameraLoader').hidden=true;
+
+ updateCameraUI();
+
+ return true;
+}
+
+function startWatchdog(){
+
+ clearInterval(watchdog);
+
+ watchdog=setInterval(()=>{
+
+  if(
+   !cameraOpen||
+   !cameraReady||
+   cameraStarting||
+   switching||
+   recovering||
+   finishing||
+   document.visibilityState!=='visible'
+  ){
+
+   return;
+  }
+
+  const track=cameraStream?.getVideoTracks()[0];
+
+  if(cam.paused)cam.play().catch(()=>{});
+
+  if(
+   !track||
+   track.readyState==='ended'||
+   now()-lastCameraFrame>2500
+  ){
+
+   recoverCamera();
+  }
+
+  if(now()-lastRecovery>12000){
+
+   recoveryAttempts=0;
+  }
+
+ },700);
+}
+
+async function recoverCamera(){
+
+ if(!cameraOpen||recovering||switching||finishing)return;
+
+ if(recoveryAttempts>=3){
+
+  toast(t('cameraError'));
+
+  if(recording){
+
+   await stopRecording(false);
+
+  }else{
+
+   closeCamera();
+  }
+
+  return;
+ }
+
+ recovering=true;
+
+ recoveryAttempts++;
+
+ lastRecovery=now();
+
+ const session=cameraSession;
+
+ const request=++cameraRequest;
+
+ cameraStatus(t('restoring'));
+
+ updateCameraUI();
+
+ try{
+
+  detachCamera();
+
+  await sleep(160);
+
+  if(!cameraOpen||session!==cameraSession)return;
+
+  const stream=await requestCamera(facing);
+
+  await attachCamera(stream,session,request);
+
+ }catch(error){
+
+  console.warn(error);
+
+  setTimeout(()=>{
+
+   if(
+    cameraOpen&&
+    session===cameraSession&&
+    !cameraReady
+   ){
+
+    recoverCamera();
+   }
+
+  },900);
+
+ }finally{
+
+  if(session===cameraSession){
+
+   recovering=false;
+
+   cameraStatus();
+
+   updateCameraUI();
+  }
+ }
+}
+
+async function openCamera(){
+
+ if(
+  cameraOpen||
+  editorOpen||
+  languageOpen||
+  finishing||
+  exporting
+ ){
+
+  return;
+ }
+
+ if(
+  !navigator.mediaDevices?.getUserMedia||
+  !window.isSecureContext
+ ){
+
+  toast('Для камеры требуется HTTPS или localhost',4000);
+
+  return;
+ }
+
+ if(!recorderSupported()){
+
+  toast(t('unsupported'));
+
+  return;
+ }
+
+ closeSheet(true);
+
+ stopPreview();
+
+ galleryVersion++;
+
+ freeGallery();
+
+ cameraOpen=true;
+
+ cameraStarting=true;
+
+ const session=++cameraSession;
+
+ const request=++cameraRequest;
+
+ facing=state.cameraFacing;
+
+ cameraStyle=createStyle();
+
+ cameraReady=false;
+
+ switching=false;
+
+ recovering=false;
+
+ recoveryAttempts=0;
+
+ locked=false;
+
+ cameraZoom=1;
+
+ camCanvas.width=state.quality;
+
+ camCanvas.height=state.quality;
+
+ camCtx.imageSmoothingEnabled=true;
+
+ if('imageSmoothingQuality' in camCtx){
+
+  camCtx.imageSmoothingQuality='low';
+ }
+
+ $('camera').hidden=false;
+
+ $('dock').hidden=true;
+
+ document.body.classList.add('busy');
+
+ $('cameraLoader').hidden=false;
+
+ $('zoomLabel').hidden=true;
+
+ $('timer').textContent='00:00';
+
+ $('limitLabel').textContent=formatTime(limit());
+
+ $('fpsLabel').textContent='— FPS';
+
+ $('resolutionLabel').textContent=
+  `${state.quality} × ${state.quality}`;
+
+ $('cameraGlow').style.background=cameraStyle.gradientCSS;
+
+ progress(0);
+
+ cameraStatus();
+
+ updateNativeCamera();
+
+ updateCameraUI();
+
+ acquireWakeLock();
+
+ try{
+
+  const stream=await requestCamera(facing);
+
+  const attached=await attachCamera(
+   stream,session,request
+  );
+
+  if(!attached)return;
+
+  let audio=null;
+
+  try{
+
+   audio=await navigator.mediaDevices.getUserMedia({
+
+    video:false,
+
+    audio:{
+
+     echoCancellation:true,
+
+     noiseSuppression:true,
+
+     autoGainControl:true
+    }
+   });
+
+  }catch(error){
+
+   if(cameraOpen&&session===cameraSession){
+
+    toast('Микрофон недоступен. Запись будет без звука.',4000);
+   }
+  }
+
+  if(!cameraOpen||session!==cameraSession){
+
+   stopTracks(audio);
+
+   return;
+  }
+
+  microphoneStream=audio;
+
+  cameraStarting=false;
+
+  startWatchdog();
+
+  updateCameraUI();
+
+ }catch(error){
+
+  console.error(error);
+
+  if(session===cameraSession){
+
+   const message=error.name==='NotAllowedError'
+    ?'Разреши доступ к камере в браузере'
+    :t('cameraError');
+
+   toast(message,4000);
+
+   closeCamera();
+  }
+ }
+}
+
+function closeCamera(){
+
+ cameraOpen=false;
+
+ cameraReady=false;
+
+ cameraStarting=false;
+
+ cameraSession++;
+
+ cameraRequest++;
+
+ switching=false;
+
+ recovering=false;
+
+ clearInterval(watchdog);
+
+ clearInterval(recordTimer);
+
+ clearTimeout(cameraZoomTimer);
+
+ detachCamera();
+
+ stopTracks(microphoneStream);
+
+ microphoneStream=null;
+
+ releaseWakeLock();
+
+ $('camera').hidden=true;
+
+ $('dock').hidden=false;
+
+ document.body.classList.remove('busy');
+
+ resetGesture();
+
+ cameraPointers.clear();
+
+ if(currentPage==='home')renderGallery();
+
+ if(currentPage==='style')startStyleLoop();
+}
+
+async function backCamera(){
+
+ if(finishing)return;
+
+ if(recording)await stopRecording(true);
+
+ if(cameraOpen)closeCamera();
+
+ go('home');
+}
+
+async function rightAction(){
+
+ if(finishing)return;
+
+ if(recording){
+
+  await stopRecording(true);
+
+ }else{
+
+  closeCamera();
+
+  chooseVideo();
+ }
+}
+
+async function switchCamera(){
+
+ if(
+  !cameraOpen||
+  !cameraReady||
+  switching||
+  recovering||
+  cameraStarting||
+  finishing
+ ){
+
+  return;
+ }
+
+ switching=true;
+
+ const session=cameraSession;
+
+ const request=++cameraRequest;
+
+ const previous=facing;
+
+ const target=previous==='user'?'environment':'user';
+
+ const oldDevice=
+  cameraStream?.getVideoTracks()[0]?.getSettings?.().deviceId;
+
+ cameraStatus(t('switching'));
+
+ updateCameraUI();
+
+ vibrate(20);
+
+ drawFrame(
+  camCtx,cam,cameraStyle,
+  {zoom:cameraZoom,x:0,y:0},
+  recording?(now()-recordStart)/1000:0,
+  cameraStyle.mirror&&facing==='user'
+ );
+
+ camCanvas.classList.add('visible');
+
+ try{
+
+  detachCamera();
+
+  await sleep(130);
+
+  if(!cameraOpen||session!==cameraSession)return;
+
+  let stream;
+
+  try{
+
+   stream=await requestCamera(target,true);
+
+  }catch(error){
+
+   if(error.name==='NotAllowedError')throw error;
+
+   const devices=await navigator.mediaDevices.enumerateDevices();
+
+   const list=devices.filter(item=>
+    item.kind==='videoinput'&&
+    item.deviceId&&
+    item.deviceId!==oldDevice
+   );
+
+   const preferred=list.find(item=>{
+
+    const label=item.label.toLowerCase();
+
+    return target==='environment'
+     ?/rear|back|environment|задн|основн/.test(label)
+     :/front|user|фронт/.test(label);
+
+   })||list[0];
+
+   stream=preferred
+    ?await requestCamera(target,false,preferred.deviceId)
+    :await requestCamera(target);
+  }
+
+  const settings=stream.getVideoTracks()[0]?.getSettings?.()||{};
+
+  if(
+   oldDevice&&
+   settings.deviceId===oldDevice&&
+   settings.facingMode===previous
+  ){
+
+   stopTracks(stream);
+
+   throw new Error('Вторая камера не найдена');
+  }
+
+  facing=target;
+
+  const attached=await attachCamera(
+   stream,session,request
+  );
+
+  if(!attached)return;
+
+  state.cameraFacing=facing;
+
+  saveState();
+
+ }catch(error){
+
+  console.warn(error);
+
+  if(!cameraOpen||session!==cameraSession)return;
+
+  detachCamera();
+
+  facing=previous;
+
+  try{
+
+   const fallback=await requestCamera(previous);
+
+   await attachCamera(fallback,session,request);
+
+   toast('Не удалось переключить камеру');
+
+  }catch{
+
+   setTimeout(()=>{
+
+    if(cameraOpen&&session===cameraSession){
+
+     recoverCamera();
+    }
+
+   },500);
+  }
+
+ }finally{
+
+  if(session===cameraSession){
+
+   switching=false;
+
+   cameraStatus();
+
+   updateCameraUI();
+  }
+ }
+}
+
+async function toggleFlash(){
+
+ const track=cameraStream?.getVideoTracks()[0];
+
+ if(!track||!cameraReady||switching)return;
+
+ const next=!flashOn;
+
+ try{
+
+  if(track.getCapabilities?.().torch){
+
+   await track.applyConstraints({
+    advanced:[{torch:next}]
+   });
+
+  }else if(facing==='user'){
+
+   $('screenFlash').hidden=!next;
+
+  }else{
+
+   return toast(t('flashError'));
+  }
+
+  flashOn=next;
+
+  $('flashButton').classList.toggle('active',next);
+
+ }catch{
+
+  toast(t('flashError'));
+ }
+}
+
+/* ==========================================================
+   ЗАПИСЬ С КАМЕРЫ
+========================================================== */
+
+function startRecording(){
+
+ if(
+  recording||
+  finishing||
+  !cameraReady||
+  !cameraOpen||
+  cameraStarting||
+  switching||
+  recovering
+ ){
+
+  return false;
+ }
+
+ try{
+
+  const first=drawFrame(
+   camCtx,cam,cameraStyle,
+   {zoom:cameraZoom,x:0,y:0},
+   0,
+   cameraStyle.mirror&&facing==='user'
+  );
+
+  if(!first)throw new Error('Камера ещё не готова');
+
+  const session=createSession(
+   camCanvas,
+   microphoneStream?.getAudioTracks()||[],
+   30
+  );
+
+  recordSession=session;
+
+  session.start();
+
+  recording=true;
+
+  finishing=false;
+
+  locked=false;
+
+  recordStart=now();
+
+  fpsFrames=0;
+
+  fpsStart=recordStart;
+
+  progress(0);
+
+  $('timer').textContent='00:00';
+
+  updateCameraUI();
+
+  vibrate();
+
+  cameraFrame(now());
+
+  clearInterval(recordTimer);
+
+  recordTimer=setInterval(()=>{
+
+   if(!recording)return;
+
+   const elapsed=(now()-recordStart)/1000;
+
+   $('timer').textContent=formatTime(elapsed);
+
+   progress(elapsed/limit()*100);
+
+   if(elapsed>=limit())stopRecording(false);
+
+  },80);
+
+  session.done.then(()=>{
+
+   if(
+    session===recordSession&&
+    recording&&!finishing
+   ){
+
+    stopRecording(false);
+   }
+  });
+
+  return true;
+
+ }catch(error){
+
+  console.error(error);
+
+  recordSession?.dispose();
+
+  recordSession=null;
+
+  recording=false;
+
+  finishing=false;
+
+  updateCameraUI();
+
+  toast(t('recordError'));
+
+  return false;
+ }
+}
+
+function stopRecording(discard=false){
+
+ if(finishing)return finishTask;
+
+ if(!recording||!recordSession)return Promise.resolve();
+
+ const session=recordSession;
+
+ const duration=Math.min(
+  limit(),
+  (now()-recordStart)/1000
+ );
+
+ const shape=cameraStyle.shape;
+
+ recording=false;
+
+ finishing=true;
+
+ locked=false;
+
+ clearInterval(recordTimer);
+
+ resetGesture();
+
+ updateCameraUI();
+
+ cameraStatus(t('processing')+'…');
+
+ vibrate(discard?[20,40,20]:30);
+
+ finishTask=(async()=>{
+
+  try{
+
+   const result=await session.stop();
+
+   if(result.error)throw result.error;
+
+   if(discard)return;
+
+   if(duration<.35||result.blob.size<300){
+
+    toast(t('short'));
+
+    return;
+   }
+
+   closeCamera();
+
+   go('home');
+
+   openPlayer({
+
+    blob:result.blob,
+
+    duration,
+
+    shape,
+
+    quality:state.quality,
+
+    fps:30
+
+   },true,false);
+
+  }catch(error){
+
+   console.error(error);
+
+   toast(t('recordError'));
+
+  }finally{
+
+   session.dispose();
+
+   if(recordSession===session)recordSession=null;
+
+   finishing=false;
+
+   $('timer').textContent='00:00';
+
+   progress(0);
+
+   cameraStatus();
+
+   updateCameraUI();
+
+   finishTask=null;
+  }
+ })();
+
+ return finishTask;
+}
+
+/* ==========================================================
+   ЖЕСТЫ ЗАПИСИ
+========================================================== */
+
+const recButton=$('recordButton');
+
+let gesturePointer=null;
+
+let gestureX=0;
+
+let gestureY=0;
+
+let cancelGesture=false;
+
+function resetGesture(){
+
+ const pointer=gesturePointer;
+
+ gesturePointer=null;
+
+ if(pointer!==null){
+
+  try{
+
+   if(recButton.hasPointerCapture(pointer)){
+
+    recButton.releasePointerCapture(pointer);
+   }
+
+  }catch{}
+ }
+
+ cancelGesture=false;
+
+ recButton.style.translate='';
+
+ recButton.classList.remove('cancelling');
+}
+
+recButton.oncontextmenu=event=>event.preventDefault();
+
+recButton.addEventListener('pointerdown',event=>{
+
+ if(event.pointerType==='mouse'&&event.button!==0)return;
+
+ event.preventDefault();
+
+ if(finishing)return;
+
+ if(recording&&locked){
+
+  stopRecording(false);
+
+  return;
+ }
+
+ if(recording||gesturePointer!==null)return;
+
+ gesturePointer=event.pointerId;
+
+ gestureX=event.clientX;
+
+ gestureY=event.clientY;
+
+ cancelGesture=false;
+
+ try{
+
+  recButton.setPointerCapture(event.pointerId);
+
+ }catch{}
+
+ if(!startRecording())resetGesture();
+});
+
+recButton.addEventListener('pointermove',event=>{
+
+ if(
+  !recording||
+  locked||
+  gesturePointer!==event.pointerId
+ ){
+
+  return;
+ }
+
+ const dx=event.clientX-gestureX;
+
+ const dy=event.clientY-gestureY;
+
+ const cancel=
+  dx<-Math.min(85,innerWidth*.22)&&
+  Math.abs(dx)>Math.abs(dy);
+
+ if(cancel!==cancelGesture){
+
+  cancelGesture=cancel;
+
+  recButton.classList.toggle('cancelling',cancel);
+
+  $('gestureHint').textContent=
+   t(cancel?'releaseCancel':'slide');
+
+  if(cancel)vibrate(20);
+ }
+
+ if(dy<-67&&Math.abs(dy)>Math.abs(dx)){
+
+  locked=true;
+
+  cancelGesture=false;
+
+  recButton.style.translate='';
+
+  recButton.classList.remove('cancelling');
+
+  updateCameraUI();
+
+  vibrate(40);
+
+  return;
+ }
+
+ recButton.style.translate=
+  `${clamp(dx,-48,0)}px ${clamp(dy,-28,0)}px`;
+});
+
+function releaseRecord(event){
+
+ if(gesturePointer!==event.pointerId)return;
+
+ const cancel=cancelGesture;
+
+ resetGesture();
+
+ if(recording&&!locked){
+
+  stopRecording(cancel);
+ }
+}
+
+recButton.addEventListener('pointerup',releaseRecord);
+
+recButton.addEventListener('pointercancel',releaseRecord);
+
+recButton.addEventListener('lostpointercapture',releaseRecord);
+
+recButton.addEventListener('keydown',event=>{
+
+ if(!['Enter',' '].includes(event.key))return;
+
+ event.preventDefault();
+
+ if(event.repeat||finishing)return;
+
+ if(recording){
+
+  stopRecording(false);
+
+ }else if(startRecording()){
+
+  locked=true;
+
+  updateCameraUI();
+ }
+});
+
+/* ==========================================================
+   ЗУМ КАМЕРЫ
+========================================================== */
+
+const cameraPointers=new Map();
+
+let cameraPinch=null;
+
+let previousTap=0;
+
+let cameraTap=null;
+
+function showCameraZoom(){
+
+ $('zoomLabel').textContent=cameraZoom.toFixed(1)+'×';
+
+ $('zoomLabel').hidden=false;
+
+ clearTimeout(cameraZoomTimer);
+
+ cameraZoomTimer=setTimeout(()=>{
+
+  $('zoomLabel').hidden=true;
+
+ },1100);
+
+ updateNativeCamera();
+}
+
+$('cameraStage').onpointerdown=event=>{
+
+ if(!cameraReady||switching)return;
+
+ event.preventDefault();
+
+ cameraPointers.set(event.pointerId,{
+
+  x:event.clientX,
+
+  y:event.clientY
+ });
+
+ try{
+
+  $('cameraStage').setPointerCapture(event.pointerId);
+
+ }catch{}
+
+ if(cameraPointers.size===1){
+
+  cameraTap={
+
+   x:event.clientX,
+
+   y:event.clientY,
+
+   time:now()
+  };
+ }
+
+ if(cameraPointers.size===2){
+
+  const [a,b]=Array.from(cameraPointers.values());
+
+  cameraPinch={
+
+   distance:Math.hypot(a.x-b.x,a.y-b.y),
+
+   zoom:cameraZoom
+  };
+
+  cameraTap=null;
+
+  previousTap=0;
+ }
+};
+
+$('cameraStage').onpointermove=event=>{
+
+ if(!cameraPointers.has(event.pointerId))return;
+
+ cameraPointers.set(event.pointerId,{
+
+  x:event.clientX,
+
+  y:event.clientY
+ });
+
+ if(cameraPointers.size===2&&cameraPinch){
+
+  const [a,b]=Array.from(cameraPointers.values());
+
+  const distance=Math.hypot(a.x-b.x,a.y-b.y);
+
+  if(cameraPinch.distance>0){
+
+   cameraZoom=clamp(
+    cameraPinch.zoom*distance/cameraPinch.distance,
+    1,4
+   );
+
+   showCameraZoom();
+  }
+ }
+};
+
+function releaseCameraPointer(event){
+
+ cameraPointers.delete(event.pointerId);
+
+ if(
+  event.type==='pointerup'&&
+  !cameraPinch&&
+  cameraTap
+ ){
+
+  const time=now();
+
+  const distance=Math.hypot(
+   event.clientX-cameraTap.x,
+   event.clientY-cameraTap.y
+  );
+
+  if(distance<14&&time-cameraTap.time<300){
+
+   if(previousTap&&time-previousTap<320){
+
+    previousTap=0;
+
+    switchCamera();
+
+   }else{
+
+    previousTap=time;
+   }
+  }
+ }
+
+ if(!cameraPointers.size){
+
+  cameraPinch=null;
+
+  cameraTap=null;
+ }
+}
+
+$('cameraStage').onpointerup=releaseCameraPointer;
+
+$('cameraStage').onpointercancel=releaseCameraPointer;
+
+/* ==========================================================
+   МИНИ-РЕДАКТОР
+========================================================== */
+
+const editVideo=$('editorVideo');
+
+const editCanvas=$('editorCanvas');
+
+const editCtx=editCanvas.getContext('2d',{
+ alpha:false
+});
+
+let editorOpen=false;
+
+let editorReady=false;
+
+let editorVersion=0;
+
+let editorFile=null;
+
+let editorURL=null;
+
+let editorDuration=0;
+
+let editorStyle=null;
+
+let editorPump=null;
+
+let editorTimer=0;
+
+let editorSeekVersion=0;
+
+let seekDebounce=0;
+
+let trimStart=0;
+
+let trimEnd=0;
+
+let speed=1;
+
+let editMirror=false;
+
+let editCrop={zoom:1,x:0,y:0};
+
+let exporting=false;
+
+let exportCancelled=false;
+
+let exportAbort=null;
+
+let activeExportSession=null;
+
+let fallbackAudioContext=null;
+
+let fallbackSource=null;
+
+let fallbackDestination=null;
+
+let fallbackMonitor=null;
+
+function chooseVideo(){
+
+ if(cameraOpen||editorOpen||exporting||finishing)return;
+
+ $('videoImport').click();
+}
+
+$('videoImport').onchange=event=>{
+
+ const file=event.target.files?.[0];
+
+ event.target.value='';
+
+ if(file)openEditor(file);
+};
+
+function fillSelect(id,items,value){
+
+ const select=$(id);
+
+ select.replaceChildren();
+
+ for(const item of items){
+
+  const option=document.createElement('option');
+
+  option.value=item.id;
+
+  option.textContent=
+   (item.symbol?item.symbol+' ':'')
+   +(item.label||item.id)
+   +(allowed(item)?'':' 🔒');
+
+  option.disabled=!allowed(item);
+
+  select.append(option);
+ }
+
+ select.value=value;
+}
+
+function refreshEditorStyle(){
+
+ editorStyle=createStyle({
+
+  shape:$('editShape').value,
+
+  filter:$('editFilter').value,
+
+  gradient:$('editGradient').value,
+
+  mirror:false
+ });
+
+ drawEditor();
+}
+
+$('editShape').onchange=refreshEditorStyle;
+
+$('editGradient').onchange=refreshEditorStyle;
+
+$('editFilter').onchange=refreshEditorStyle;
+
+function drawEditor(){
+
+ if(
+  !editorOpen||
+  !editorReady||
+  !editorStyle||
+  exporting
+ ){
+
+  return;
+ }
+
+ drawFrame(
+  editCtx,
+  editVideo,
+  editorStyle,
+  editCrop,
+  Math.max(0,(editVideo.currentTime-trimStart)/speed),
+  editMirror
+ );
+}
+
+function updateEditorTime(){
+
+ $('editCurrent').textContent=
+  formatTime(editVideo.currentTime);
+
+ $('editSeek').value=clamp(
+  editVideo.currentTime,0,editorDuration
+ );
+}
+
+function updateTrim(){
+
+ if(!editorDuration)return;
+
+ const maxSource=limit()*speed;
+
+ trimStart=clamp(trimStart,0,editorDuration);
+
+ trimEnd=clamp(trimEnd,trimStart,editorDuration);
+
+ if(trimEnd-trimStart>maxSource){
+
+  trimEnd=Math.min(
+   editorDuration,
+   trimStart+maxSource
+  );
+ }
+
+ $('trimStart').value=trimStart;
+
+ $('trimEnd').value=trimEnd;
+
+ $('startValue').textContent=exactTime(trimStart);
+
+ $('endValue').textContent=exactTime(trimEnd);
+
+ $('fragmentDuration').textContent=
+  exactTime((trimEnd-trimStart)/speed);
+
+ $('timelineSelection').style.left=
+  trimStart/editorDuration*100+'%';
+
+ $('timelineSelection').style.width=
+  (trimEnd-trimStart)/editorDuration*100+'%';
+
+ $('trimHint').textContent=
+  `Максимальная длительность результата: ${limit()} сек.`;
+
+ $('exportButton').disabled=
+  !editorReady||(trimEnd-trimStart)/speed<.15;
+}
+
+function pauseEditor(){
+
+ editVideo.pause();
+
+ clearInterval(editorTimer);
+
+ editorPump?.stop();
+
+ $('editPlay').innerHTML=icon('play');
+}
+
+async function seekEditor(time){
+
+ if(!editorReady||exporting)return;
+
+ const version=++editorSeekVersion;
+
+ pauseEditor();
+
+ try{
+
+  await seek(
+   editVideo,
+   clamp(time,0,Math.max(0,editorDuration-.001))
+  );
+
+  if(version!==editorSeekVersion||!editorOpen)return;
+
+  editorPump?.reset();
+
+  drawEditor();
+
+  updateEditorTime();
+
+ }catch(error){
+
+  if(version===editorSeekVersion){
+
+   console.warn(error);
+
+   toast('Не удалось перейти к выбранному кадру');
+  }
+ }
+}
+
+function resetCrop(){
+
+ if(exporting)return;
+
+ editCrop={zoom:1,x:0,y:0};
+
+ $('editZoom').value=1;
+
+ $('zoomValue').textContent='1.0×';
+
+ drawEditor();
+}
+
+function editZoom(value){
+
+ if(!editorReady||exporting)return;
+
+ editCrop.zoom=clamp(value,1,4);
+
+ const g=cropGeometry(editVideo,editCrop);
+
+ editCrop.x=g.x;
+
+ editCrop.y=g.y;
+
+ $('editZoom').value=editCrop.zoom;
+
+ $('zoomValue').textContent=editCrop.zoom.toFixed(1)+'×';
+
+ drawEditor();
+}
+
+$('editZoom').oninput=event=>{
+
+ editZoom(Number(event.target.value));
+};
+
+$('editMirror').onchange=event=>{
+
+ if(!state.subscribed){
+
+  event.target.checked=false;
+
+  openPlus();
+
+  return;
+ }
+
+ editMirror=event.target.checked;
+
+ drawEditor();
+};
+
+$('editSpeed').onchange=event=>{
+
+ const value=Number(event.target.value);
+
+ if(value!==1&&!state.subscribed){
+
+  event.target.value='1';
+
+  openPlus();
+
+  return;
+ }
+
+ pauseEditor();
+
+ speed=value;
+
+ editVideo.playbackRate=speed;
+
+ if('preservesPitch' in editVideo){
+
+  editVideo.preservesPitch=false;
+ }
+
+ updateTrim();
+
+ drawEditor();
+};
+
+$('editSound').onchange=()=>{
+
+ if(fallbackSource){
+
+  editVideo.muted=false;
+
+  fallbackMonitor.gain.value=$('editSound').checked?1:0;
+
+ }else{
+
+  editVideo.muted=!$('editSound').checked;
+ }
+};
+
+$('editSeek').oninput=event=>{
+
+ pauseEditor();
+
+ const value=Number(event.target.value);
+
+ $('editCurrent').textContent=formatTime(value);
+
+ clearTimeout(seekDebounce);
+
+ seekDebounce=setTimeout(()=>seekEditor(value),45);
+};
+
+$('trimStart').oninput=event=>{
+
+ if(!editorReady||exporting)return;
+
+ pauseEditor();
+
+ const length=Math.min(.25,editorDuration);
+
+ trimStart=clamp(
+  Number(event.target.value),
+  0,
+  Math.max(0,editorDuration-length)
+ );
+
+ if(trimEnd<trimStart+length){
+
+  trimEnd=Math.min(
+   editorDuration,
+   trimStart+limit()*speed
+  );
+ }
+
+ updateTrim();
+
+ clearTimeout(seekDebounce);
+
+ seekDebounce=setTimeout(()=>seekEditor(trimStart),55);
+};
+
+$('trimEnd').oninput=event=>{
+
+ if(!editorReady||exporting)return;
+
+ pauseEditor();
+
+ const length=Math.min(.25,editorDuration);
+
+ trimEnd=clamp(
+  Number(event.target.value),
+  length,
+  editorDuration
+ );
+
+ if(trimStart>trimEnd-length){
+
+  trimStart=Math.max(0,trimEnd-limit()*speed);
+ }
+
+ if(trimEnd-trimStart>limit()*speed){
+
+  trimStart=trimEnd-limit()*speed;
+ }
+
+ updateTrim();
+
+ clearTimeout(seekDebounce);
+
+ seekDebounce=setTimeout(()=>{
+
+  seekEditor(Math.max(trimStart,trimEnd-.04));
+
+ },55);
+};
+
+async function toggleEditorPlayback(){
+
+ if(!editorReady||exporting)return;
+
+ clearTimeout(seekDebounce);
+
+ if(!editVideo.paused){
+
+  pauseEditor();
+
+  return;
+ }
+
+ try{
+
+  if(
+   editVideo.currentTime<trimStart||
+   editVideo.currentTime>=trimEnd-.03
+  ){
+
+   await seek(editVideo,trimStart);
+  }
+
+  if(fallbackAudioContext?.state==='suspended'){
+
+   await fallbackAudioContext.resume();
+  }
+
+  if(fallbackSource){
+
+   editVideo.muted=false;
+
+   fallbackMonitor.gain.value=$('editSound').checked?1:0;
+
+  }else{
+
+   editVideo.muted=!$('editSound').checked;
+  }
+
+  editVideo.playbackRate=speed;
+
+  await editVideo.play();
+
+  editorPump?.reset();
+
+  editorPump?.start();
+
+  $('editPlay').innerHTML=icon('pause');
+
+  clearInterval(editorTimer);
+
+  editorTimer=setInterval(()=>{
+
+   if(editVideo.currentTime>=trimEnd||editVideo.ended){
+
+    pauseEditor();
+
+    seekEditor(trimStart);
+   }
+
+  },40);
+
+ }catch(error){
+
+  console.error(error);
+
+  toast('Не удалось воспроизвести видео');
+ }
+}
+
+async function openEditor(file){
+
+ if(editorOpen||cameraOpen||exporting)return;
+
+ if(
+  file.type&&
+  !file.type.startsWith('video/')&&
+  !/\.(mp4|mov|webm|m4v|avi|mkv)$/i.test(file.name)
+ ){
+
+  return toast('Выбери видеофайл');
+ }
+
+ stopPreview();
+
+ galleryVersion++;
+
+ freeGallery();
+
+ editorOpen=true;
+
+ editorReady=false;
+
+ const version=++editorVersion;
+
+ editorFile=file;
+
+ $('editor').hidden=false;
+
+ $('editor').scrollTop=0;
+
+ $('dock').hidden=true;
+
+ document.body.classList.add('busy');
+
+ $('editorLoader').hidden=false;
+
+ $('editControls').hidden=false;
+
+ $('exportPanel').hidden=true;
+
+ $('exportButton').disabled=true;
+
+ $('editPlay').disabled=true;
+
+ $('editorClose').disabled=false;
+
+ $('editorReset').disabled=false;
+
+ $('editSound').checked=true;
+
+ $('editMirror').checked=false;
+
+ $('editSpeed').value='1';
+
+ speed=1;
+
+ editMirror=false;
+
+ fillSelect('editShape',SHAPES,state.shape);
+
+ fillSelect('editFilter',FILTERS,state.filter);
+
+ fillSelect('editGradient',gradients(),state.gradient);
+
+ editorStyle=createStyle();
+
+ editCanvas.width=state.quality;
+
+ editCanvas.height=state.quality;
+
+ editCtx.imageSmoothingEnabled=true;
+
+ if('imageSmoothingQuality' in editCtx){
+
+  editCtx.imageSmoothingQuality='high';
+ }
+
+ editCtx.fillStyle='#11151d';
+
+ editCtx.fillRect(0,0,editCanvas.width,editCanvas.height);
+
+ editorURL=URL.createObjectURL(file);
+
+ editVideo.pause();
+
+ editVideo.playsInline=true;
+
+ editVideo.preload='auto';
+
+ editVideo.muted=true;
+
+ editVideo.playbackRate=1;
+
+ editVideo.src=editorURL;
+
+ editVideo.load();
+
+ try{
+
+  await waitVideo(editVideo,true);
+
+  if(version!==editorVersion||!editorOpen)return;
+
+  if(!editVideo.videoWidth||!editVideo.videoHeight){
+
+   throw new Error('В файле нет видеодорожки');
+  }
+
+  editorDuration=await readDuration(editVideo);
+
+  if(editorDuration<.15){
+
+   throw new Error('Слишком короткий файл');
+  }
+
+  if(version!==editorVersion||!editorOpen)return;
+
+  if(editVideo.readyState<2){
+
+   try{
+
+    await timeout(editVideo.play(),4000);
+
+    editVideo.pause();
+
+   }catch{}
+  }
+
+  await waitVideo(editVideo);
+
+  if(version!==editorVersion||!editorOpen)return;
+
+  await seek(editVideo,0);
+
+  if(version!==editorVersion||!editorOpen)return;
+
+  trimStart=0;
+
+  trimEnd=Math.min(editorDuration,limit());
+
+  $('trimStart').max=editorDuration;
+
+  $('trimEnd').max=editorDuration;
+
+  $('editSeek').max=editorDuration;
+
+  $('editDuration').textContent=formatTime(editorDuration);
+
+  $('editQuality').textContent=
+   `${state.quality} × ${state.quality}`;
+
+  $('editFPS').textContent=`${state.fps} FPS`;
+
+  $('editCodecHint').textContent=
+   state.mode==='realtime'
+    ?'Совместимый режим с обработкой в реальном времени.'
+    :hasWebCodecs()
+    ?'Доступен покадровый экспорт. Скорость зависит от устройства.'
+    :'WebCodecs недоступен. Будет использован совместимый режим.';
+
+  editorReady=true;
+
+  editVideo.muted=false;
+
+  resetCrop();
+
+  updateTrim();
+
+  updateEditorTime();
+
+  editorPump?.stop();
+
+  editorPump=framePump(editVideo,()=>{
+
+   if(exporting)return;
+
+   drawEditor();
+
+   updateEditorTime();
+
+  },60);
+
+  editVideo.onseeked=()=>{
+
+   if(!exporting){
+
+    drawEditor();
+
+    updateEditorTime();
+   }
+  };
+
+  editVideo.onended=()=>{
+
+   if(!exporting){
+
+    pauseEditor();
+
+    updateEditorTime();
+   }
+  };
+
+  $('editPlay').disabled=false;
+
+  $('editorLoader').hidden=true;
+
+  drawEditor();
+
+ }catch(error){
+
+  console.error(error);
+
+  if(version===editorVersion){
+
+   closeEditor();
+
+   toast(error.message||t('importError'),5000);
+  }
+ }
+}
+
+function closeEditor(){
+
+ if(exporting){
+
+  cancelExport();
+
+  return;
+ }
+
+ editorVersion++;
+
+ editorSeekVersion++;
+
+ editorOpen=false;
+
+ editorReady=false;
+
+ clearTimeout(seekDebounce);
+
+ clearInterval(editorTimer);
+
+ editorPump?.stop();
+
+ editorPump=null;
+
+ editVideo.onseeked=null;
+
+ editVideo.onended=null;
+
+ editVideo.pause();
+
+ editVideo.removeAttribute('src');
+
+ editVideo.load();
+
+ if(editorURL){
+
+  URL.revokeObjectURL(editorURL);
+
+  editorURL=null;
+ }
+
+ editorFile=null;
+
+ if(fallbackMonitor){
+
+  fallbackMonitor.gain.value=0;
+ }
+
+ if(fallbackAudioContext?.state==='running'){
+
+  fallbackAudioContext.suspend().catch(()=>{});
+ }
+
+ editorPointers.clear();
+
+ editorDrag=null;
+
+ editorPinch=null;
+
+ $('editor').hidden=true;
+
+ $('dock').hidden=false;
+
+ document.body.classList.remove('busy');
+
+ if(currentPage==='home')renderGallery();
+
+ if(currentPage==='style')startStyleLoop();
+}
+
+/* ==========================================================
+   ПЕРЕМЕЩЕНИЕ ВИДЕО В РЕДАКТОРЕ
+========================================================== */
+
+const editStage=$('editorStage');
+
+const editorPointers=new Map();
+
+let editorDrag=null;
+
+let editorPinch=null;
+
+editStage.onpointerdown=event=>{
+
+ if(!editorReady||exporting)return;
+
+ event.preventDefault();
+
+ editorPointers.set(event.pointerId,{
+
+  x:event.clientX,
+
+  y:event.clientY
+ });
+
+ try{
+
+  editStage.setPointerCapture(event.pointerId);
+
+ }catch{}
+
+ editStage.classList.add('dragging');
+
+ if(editorPointers.size===1){
+
+  editorDrag={
+
+   x:event.clientX,
+
+   y:event.clientY,
+
+   offsetX:editCrop.x,
+
+   offsetY:editCrop.y
+  };
+ }
+
+ if(editorPointers.size===2){
+
+  const [a,b]=Array.from(editorPointers.values());
+
+  editorPinch={
+
+   distance:Math.hypot(a.x-b.x,a.y-b.y),
+
+   zoom:editCrop.zoom
+  };
+
+  editorDrag=null;
+ }
+};
+
+editStage.onpointermove=event=>{
+
+ if(
+  !editorReady||
+  exporting||
+  !editorPointers.has(event.pointerId)
+ ){
+
+  return;
+ }
+
+ editorPointers.set(event.pointerId,{
+
+  x:event.clientX,
+
+  y:event.clientY
+ });
+
+ if(editorPointers.size===2&&editorPinch){
+
+  const [a,b]=Array.from(editorPointers.values());
+
+  const distance=Math.hypot(a.x-b.x,a.y-b.y);
+
+  if(editorPinch.distance>0){
+
+   editZoom(editorPinch.zoom*distance/editorPinch.distance);
+  }
+
+  return;
+ }
+
+ if(editorPointers.size===1&&editorDrag){
+
+  const g=cropGeometry(editVideo,editCrop);
+
+  const ratio=g.side/editStage.getBoundingClientRect().width;
+
+  const dx=(event.clientX-editorDrag.x)*ratio;
+
+  const dy=(event.clientY-editorDrag.y)*ratio;
+
+  editCrop.x=clamp(
+   editorDrag.offsetX+dx*(editMirror?-1:1),
+   -g.maxX,g.maxX
+  );
+
+  editCrop.y=clamp(
+   editorDrag.offsetY+dy,
+   -g.maxY,g.maxY
+  );
+
+  drawEditor();
+ }
+};
+
+function releaseEditorPointer(event){
+
+ editorPointers.delete(event.pointerId);
+
+ if(editorPointers.size===1){
+
+  const remaining=Array.from(editorPointers.values())[0];
+
+  editorPinch=null;
+
+  editorDrag={
+
+   x:remaining.x,
+
+   y:remaining.y,
+
+   offsetX:editCrop.x,
+
+   offsetY:editCrop.y
+  };
+ }
+
+ if(!editorPointers.size){
+
+  editorDrag=null;
+
+  editorPinch=null;
+
+  editStage.classList.remove('dragging');
+ }
+}
+
+editStage.onpointerup=releaseEditorPointer;
+
+editStage.onpointercancel=releaseEditorPointer;
+
+editStage.addEventListener('wheel',event=>{
+
+ if(!editorReady||exporting)return;
+
+ event.preventDefault();
+
+ editZoom(editCrop.zoom-event.deltaY*.002);
+
+},{passive:false});
+
+editStage.ondblclick=()=>{
+
+ if(!exporting)resetCrop();
+};
+
+/* ==========================================================
+   WEB CODECS
+   Подготовка и проверка возможностей браузера
+========================================================== */
+
+function hasWebCodecs(){
+
+ return Boolean(
+
+  window.VideoEncoder&&
+
+  window.VideoFrame&&
+
+  window.VideoEncoder.isConfigSupported
+ );
+}
+
+function videoEncoderConfig(size,fps){
+
+ return {
+
+  codec:'vp8',
+
+  width:size,
+
+  height:size,
+
+  bitrate:getBitrate(size,fps),
+
+  framerate:fps,
+
+  latencyMode:'quality'
+ };
+}
+
+async function supportedVideoConfig(size,fps){
+
+ if(!hasWebCodecs())return null;
+
+ const base=videoEncoderConfig(size,fps);
+
+ for(const config of [
+
+  base,
+
+  {
+
+   codec:'vp8',
+
+   width:size,
+
+   height:size,
+
+   bitrate:getBitrate(size,fps),
+
+   framerate:fps
+  }
+
+ ]){
+
+  try{
+
+   const support=await VideoEncoder.isConfigSupported(config);
+
+   if(support.supported)return support.config;
+
+  }catch{}
+ }
+
+ return null;
+}
+
+let codecCheckVersion=0;
+
+async function updateCodecStatus(){
+
+ const version=++codecCheckVersion;
+
+ $('codecStatus').textContent='Проверка кодировщика…';
+
+ const config=await supportedVideoConfig(
+  state.quality,state.fps
+ );
+
+ if(version!==codecCheckVersion)return;
+
+ $('codecStatus').textContent=config
+  ?`✓ WebCodecs доступен: ${state.quality} × ${state.quality}, ${state.fps} FPS.`
+  :'Для выбранных параметров доступен только совместимый режим MediaRecorder.';
+}
+
+/* ==========================================================
+   НЕБОЛЬШОЙ WEBM-МУЛЬТИПЛЕКСОР
+
+   Контейнер:
+   - WebM
+   - VP8
+   - Opus
+   - TimecodeScale = 1 миллисекунда
+   - Кластеры с ключевыми кадрами
+
+   Используется для покадрового экспорта без внешних библиотек.
+========================================================== */
+
+const textEncoder=new TextEncoder();
+
+function concatBytes(...parts){
+
+ const size=parts.reduce(
+  (sum,part)=>sum+part.byteLength,0
+ );
+
+ const result=new Uint8Array(size);
+
+ let offset=0;
+
+ for(const part of parts){
+
+  result.set(part,offset);
+
+  offset+=part.byteLength;
+ }
+
+ return result;
+}
+
+function uintBytes(value,length=0){
+
+ value=Math.max(0,Math.floor(value));
+
+ if(!length){
+
+  length=1;
+
+  while(value>=Math.pow(256,length)&&length<8){
+
+   length++;
+  }
+ }
+
+ const result=new Uint8Array(length);
+
+ for(let i=length-1;i>=0;i--){
+
+  result[i]=value%256;
+
+  value=Math.floor(value/256);
+ }
+
+ return result;
+}
+
+function floatBytes(value){
+
+ const data=new Uint8Array(8);
+
+ new DataView(data.buffer).setFloat64(0,value,false);
+
+ return data;
+}
+
+function vint(value){
+
+ for(let length=1;length<=8;length++){
+
+  const max=Math.pow(2,7*length)-1;
+
+  if(value<max){
+
+   const result=uintBytes(value,length);
+
+   result[0]|=1<<(8-length);
+
+   return result;
+  }
+ }
+
+ throw new Error('Слишком большой элемент WebM');
+}
+
+function ebml(id,data){
+
+ return concatBytes(
+
+  uintBytes(id),
+
+  vint(data.byteLength),
+
+  data
+ );
+}
+
+function ebmlUInt(id,value){
+
+ return ebml(id,uintBytes(value));
+}
+
+function ebmlString(id,value){
+
+ return ebml(id,textEncoder.encode(value));
+}
+
+function ebmlFloat(id,value){
+
+ return ebml(id,floatBytes(value));
+}
+
+function master(id,...children){
+
+ return ebml(id,concatBytes(...children));
+}
+
+function opusHeader(channels=2,preSkip=312){
+
+ const data=new Uint8Array(19);
+
+ data.set(textEncoder.encode('OpusHead'),0);
+
+ data[8]=1;
+
+ data[9]=channels;
+
+ const view=new DataView(data.buffer);
+
+ view.setUint16(10,preSkip,true);
+
+ view.setUint32(12,48000,true);
+
+ view.setUint16(16,0,true);
+
+ data[18]=0;
+
+ return data;
+}
+
+function simpleBlock(track,time,data,keyframe){
+
+ const header=new Uint8Array(4);
+
+ header[0]=0x80|track;
+
+ new DataView(header.buffer).setInt16(1,time,false);
+
+ header[3]=keyframe?0x80:0;
+
+ return ebml(
+  0xA3,
+  concatBytes(header,data)
+ );
+}
+
+function buildWebM({
+
+ videoChunks,
+
+ audioChunks,
+
+ audioHeader,
+
+ width,
+
+ height,
+
+ fps,
+
+ duration
+
+}){
+
+ if(!videoChunks.length){
+
+  throw new Error('Нет закодированных видеокадров');
+ }
+
+ const header=master(
+
+  0x1A45DFA3,
+
+  ebmlUInt(0x4286,1),
+
+  ebmlUInt(0x42F7,1),
+
+  ebmlUInt(0x42F2,4),
+
+  ebmlUInt(0x42F3,8),
+
+  ebmlString(0x4282,'webm'),
+
+  ebmlUInt(0x4287,4),
+
+  ebmlUInt(0x4285,2)
+ );
+
+ const info=master(
+
+  0x1549A966,
+
+  ebmlUInt(0x2AD7B1,1000000),
+
+  ebmlString(0x4D80,'Pica'),
+
+  ebmlString(0x5741,'Pica 4.0'),
+
+  ebmlFloat(0x4489,duration*1000)
+ );
+
+ const videoTrack=master(
+
+  0xAE,
+
+  ebmlUInt(0xD7,1),
+
+  ebmlUInt(0x73C5,1),
+
+  ebmlUInt(0x83,1),
+
+  ebmlUInt(0x9C,0),
+
+  ebmlString(0x86,'V_VP8'),
+
+  ebmlUInt(0x23E383,Math.round(1e9/fps)),
+
+  master(
+
+   0xE0,
+
+   ebmlUInt(0xB0,width),
+
+   ebmlUInt(0xBA,height)
+  )
+ );
+
+ const trackEntries=[videoTrack];
+
+ if(audioChunks.length){
+
+  const privateData=audioHeader||opusHeader();
+
+  let preSkip=312;
+
+  if(privateData.byteLength>=12){
+
+   preSkip=new DataView(
+
+    privateData.buffer,
+
+    privateData.byteOffset,
+
+    privateData.byteLength
+
+   ).getUint16(10,true);
+  }
+
+  const channels=privateData[9]||2;
+
+  trackEntries.push(master(
+
+   0xAE,
+
+   ebmlUInt(0xD7,2),
+
+   ebmlUInt(0x73C5,2),
+
+   ebmlUInt(0x83,2),
+
+   ebmlUInt(0x9C,0),
+
+   ebmlString(0x86,'A_OPUS'),
+
+   ebml(0x63A2,privateData),
+
+   ebmlUInt(0x56AA,Math.round(preSkip*1e9/48000)),
+
+   ebmlUInt(0x56BB,80000000),
+
+   master(
+
+    0xE1,
+
+    ebmlFloat(0xB5,48000),
+
+    ebmlUInt(0x9F,channels)
+   )
+  ));
+ }
+
+ const tracks=master(0x1654AE6B,...trackEntries);
+
+ const chunks=[
+
+  ...videoChunks.map(chunk=>({
+
+   ...chunk,
+
+   track:1
+
+  })),
+
+  ...audioChunks.map(chunk=>({
+
+   ...chunk,
+
+   track:2
+
+  }))
+
+ ].sort((a,b)=>
+
+  a.timestamp-b.timestamp||
+
+  a.track-b.track
+ );
+
+ const clusters=[];
+
+ const cues=[];
+
+ let clusterStart=0;
+
+ let clusterBlocks=[];
+
+ let clusterHasKey=false;
+
+ let clusterKeyTime=0;
+
+ let segmentOffset=info.byteLength+tracks.byteLength;
+
+ function flushCluster(){
+
+  if(!clusterBlocks.length)return;
+
+  const cluster=master(
+
+   0x1F43B675,
+
+   ebmlUInt(0xE7,clusterStart),
+
+   ...clusterBlocks
+  );
+
+  if(clusterHasKey){
+
+   cues.push(master(
+
+    0xBB,
+
+    ebmlUInt(0xB3,clusterKeyTime),
+
+    master(
+
+     0xB7,
+
+     ebmlUInt(0xF7,1),
+
+     ebmlUInt(0xF1,segmentOffset)
+    )
+   ));
+  }
+
+  clusters.push(cluster);
+
+  segmentOffset+=cluster.byteLength;
+
+  clusterBlocks=[];
+
+  clusterHasKey=false;
+ }
+
+ for(const chunk of chunks){
+
+  const timestamp=Math.max(
+   0,
+   Math.round(chunk.timestamp/1000)
+  );
+
+  if(
+
+   clusterBlocks.length&&
+
+   (
+
+    timestamp-clusterStart>=5000||
+
+    (
+
+     chunk.track===1&&
+
+     chunk.key&&
+
+     timestamp-clusterStart>=900
+    )
+   )
+  ){
+
+   flushCluster();
+  }
+
+  if(!clusterBlocks.length){
+
+   clusterStart=timestamp;
+  }
+
+  if(chunk.track===1&&chunk.key&&!clusterHasKey){
+
+   clusterHasKey=true;
+
+   clusterKeyTime=timestamp;
+  }
+
+  clusterBlocks.push(
+
+   simpleBlock(
+
+    chunk.track,
+
+    timestamp-clusterStart,
+
+    chunk.data,
+
+    chunk.track===2||chunk.key
+   )
+  );
+ }
+
+ flushCluster();
+
+ const cueTable=master(0x1C53BB6B,...cues);
+
+ const segmentSize=
+
+  info.byteLength+
+
+  tracks.byteLength+
+
+  clusters.reduce(
+   (sum,item)=>sum+item.byteLength,0
+  )+
+
+  cueTable.byteLength;
+
+ const segmentHeader=concatBytes(
+
+  uintBytes(0x18538067),
+
+  vint(segmentSize)
+ );
+
+ return new Blob([
+
+  header,
+
+  segmentHeader,
+
+  info,
+
+  tracks,
+
+  ...clusters,
+
+  cueTable
+
+ ],{
+
+  type:'video/webm'
+ });
+}
+
+/* ==========================================================
+   ПОКАДРОВЫЙ ЭКСПОРТ ЗВУКА
+
+   Исходный звук:
+   decodeAudioData → PCM → фрагмент → 48 kHz → Opus.
+
+   При изменении скорости используется ресемплинг.
+   В этом варианте меняется и высота звука.
+========================================================== */
+
+function checkCancelled(){
+
+ if(exportCancelled){
+
+  throw new DOMException('Отменено','AbortError');
+ }
+}
+
+function setExportProgress(percent,status='',details=''){
+
+ const value=clamp(percent,0,100);
+
+ $('exportBar').style.width=value+'%';
+
+ $('exportPercent').textContent=Math.floor(value)+'%';
+
+ if(status)$('exportStatus').textContent=status;
+
+ $('exportFrames').textContent=details;
+}
+
+async function encodeAudioOffline(job){
+
+ if(!job.sound){
+
+  return {chunks:[],header:null};
+ }
+
+ if(!window.AudioEncoder||!window.AudioData){
+
+  throw new Error('Браузер не поддерживает кодирование Opus');
+ }
+
+ const config={
+
+  codec:'opus',
+
+  sampleRate:48000,
+
+  numberOfChannels:2,
+
+  bitrate:128000
+ };
+
+ const support=await AudioEncoder.isConfigSupported(config);
+
+ if(!support.supported){
+
+  throw new Error('Кодирование Opus недоступно');
+ }
+
+ if(job.file.size>160*1024*1024){
+
+  throw new Error(
+   'Большой исходный файл: используем совместимую обработку звука'
+  );
+ }
+
+ const AudioContextClass=
+  window.AudioContext||window.webkitAudioContext;
+
+ if(!AudioContextClass){
+
+  throw new Error('Web Audio недоступен');
+ }
+
+ setExportProgress(1,t('audioExport'));
+
+ let context=null;
+
+ let buffer=null;
+
+ try{
+
+  context=new AudioContextClass();
+
+  const encoded=await job.file.arrayBuffer();
+
+  checkCancelled();
+
+  buffer=await context.decodeAudioData(encoded);
+
+ }catch(error){
+
+  if(error.name==='AbortError')throw error;
+
+  throw new Error(
+   'Браузер не смог отдельно декодировать исходный звук'
+  );
+
+ }finally{
+
+  if(context){
+
+   try{await context.close()}catch{}
+  }
+ }
+
+ checkCancelled();
+
+ if(!buffer||!buffer.numberOfChannels){
+
+  return {chunks:[],header:null};
+ }
+
+ const left=buffer.getChannelData(0);
+
+ const right=buffer.numberOfChannels>1
+  ?buffer.getChannelData(1)
+  :left;
+
+ const sourceRate=buffer.sampleRate;
+
+ const outputRate=48000;
+
+ const totalSamples=Math.ceil(job.duration*outputRate);
+
+ const blockSize=960;
+
+ const chunks=[];
+
+ let header=null;
+
+ let failure=null;
+
+ const encoder=new AudioEncoder({
+
+  output(chunk,metadata){
+
+   const data=new Uint8Array(chunk.byteLength);
+
+   chunk.copyTo(data);
+
+   if(metadata.decoderConfig?.description){
+
+    header=new Uint8Array(
+     metadata.decoderConfig.description
+    ).slice();
+   }
+
+   chunks.push({
+
+    timestamp:chunk.timestamp,
+
+    data,
+
+    key:true
+   });
+  },
+
+  error(error){
+
+   failure=error;
+  }
+ });
+
+ try{
+
+  encoder.configure(config);
+
+  for(let offset=0;offset<totalSamples;offset+=blockSize){
+
+   checkCancelled();
+
+   if(failure)throw failure;
+
+   const frames=Math.min(
+    blockSize,
+    totalSamples-offset
+   );
+
+   const pcm=new Float32Array(frames*2);
+
+   for(let i=0;i<frames;i++){
+
+    const position=(
+
+     job.start+
+
+     ((offset+i)/outputRate)*job.speed
+
+    )*sourceRate;
+
+    const index=Math.floor(position);
+
+    const fraction=position-index;
+
+    if(index>=0&&index<left.length){
+
+     const next=Math.min(left.length-1,index+1);
+
+     pcm[i]=
+      left[index]*(1-fraction)+left[next]*fraction;
+
+     pcm[frames+i]=
+      right[index]*(1-fraction)+right[next]*fraction;
+    }
+   }
+
+   const audio=new AudioData({
+
+    format:'f32-planar',
+
+    sampleRate:outputRate,
+
+    numberOfFrames:frames,
+
+    numberOfChannels:2,
+
+    timestamp:Math.round(offset*1e6/outputRate),
+
+    data:pcm
+   });
+
+   try{
+
+    encoder.encode(audio);
+
+   }finally{
+
+    audio.close();
+   }
+
+   if(encoder.encodeQueueSize>24){
+
+    await encoder.flush();
+   }
+
+   if(offset%(blockSize*20)===0){
+
+    setExportProgress(
+
+     1+offset/totalSamples*8,
+
+     t('audioExport')
+    );
+
+    await sleep(0);
+   }
+  }
+
+  await encoder.flush();
+
+  if(failure)throw failure;
+
+ }finally{
+
+  if(encoder.state!=='closed'){
+
+   try{encoder.close()}catch{}
+  }
+ }
+
+ checkCancelled();
+
+ /*
+   Убираем отрицательную начальную метку PTS Opus,
+   оставляя задержку кодека в CodecDelay.
+ */
+
+ if(chunks.length){
+
+  const first=chunks[0].timestamp;
+
+  for(const chunk of chunks){
+
+   chunk.timestamp-=first;
+  }
+ }
+
+ return {
+
+  chunks,
+
+  header:header||opusHeader()
+ };
+}
+
+/* ==========================================================
+   ОСНОВНОЙ ПОКАДРОВЫЙ ЭКСПОРТ
+
+   Не использует MediaRecorder.
+   Видео не проигрывается в реальном времени.
+
+   Для каждого выходного кадра:
+   1. Рассчитывается точное время.
+   2. Запрашивается исходная позиция видео.
+   3. Рисуется кадр.
+   4. Создаётся VideoFrame с заданным timestamp.
+   5. Кадр передаётся VideoEncoder.
+
+   Таким образом, скорость устройства не определяет
+   временные метки кадров выходного файла.
+========================================================== */
+
+async function renderOffline(job,config){
+
+ const fps=job.fps;
+
+ const total=Math.max(
+  1,
+  Math.ceil(job.duration*fps-1e-7)
+ );
+
+ const startProcessing=now();
+
+ const audio=await encodeAudioOffline(job);
+
+ checkCancelled();
+
+ const chunks=[];
+
+ let failure=null;
+
+ const encoder=new VideoEncoder({
+
+  output(chunk){
+
+   const data=new Uint8Array(chunk.byteLength);
+
+   chunk.copyTo(data);
+
+   chunks.push({
+
+    data,
+
+    timestamp:chunk.timestamp,
+
+    key:chunk.type==='key'
+   });
+  },
+
+  error(error){
+
+   failure=error;
+
+   console.error('VideoEncoder:',error);
+  }
+ });
+
+ editVideo.pause();
+
+ editVideo.muted=true;
+
+ editVideo.playbackRate=1;
+
+ try{
+
+  encoder.configure(config);
+
+  for(let i=0;i<total;i++){
+
+   checkCancelled();
+
+   if(failure)throw failure;
+
+   const outputTime=i/fps;
+
+   const inputTime=Math.min(
+
+    job.end-.00001,
+
+    job.start+outputTime*job.speed
+   );
+
+   /*
+     Не fastSeek: он способен перемещаться
+     к соседнему ключевому кадру.
+   */
+
+   await seek(editVideo,inputTime,15000);
+
+   checkCancelled();
+
+   if(editVideo.readyState<2){
+
+    await waitVideo(editVideo);
+   }
+
+   const drawn=drawFrame(
+
+    editCtx,
+
+    editVideo,
+
+    job.style,
+
+    job.crop,
+
+    outputTime,
+
+    job.mirror
+   );
+
+   if(!drawn){
+
+    throw new Error(
+     `Не удалось получить кадр ${i+1}`
+    );
+   }
+
+   const timestamp=Math.round(i*1e6/fps);
+
+   const nextTimestamp=Math.min(
+
+    Math.round((i+1)*1e6/fps),
+
+    Math.round(job.duration*1e6)
+   );
+
+   const frame=new VideoFrame(editCanvas,{
+
+    timestamp,
+
+    duration:Math.max(
+     1,
+     nextTimestamp-timestamp
+    ),
+
+    alpha:'discard'
+   });
+
+   try{
+
+    encoder.encode(frame,{
+
+     keyFrame:i%(fps*2)===0
+    });
+
+   }finally{
+
+    frame.close();
+   }
+
+   /*
+     Ограничиваем очередь кодировщика —
+     это предотвращает неограниченный рост памяти.
+   */
+
+   if(encoder.encodeQueueSize>10){
+
+    await timeout(
+
+     encoder.flush(),
+
+     30000,
+
+     'Кодировщик не отвечает'
+    );
+   }
+
+   if(i%3===0||i===total-1){
+
+    const elapsed=(now()-startProcessing)/1000;
+
+    const average=(i+1)/Math.max(.01,elapsed);
+
+    const remaining=(total-i-1)/Math.max(.01,average);
+
+    setExportProgress(
+
+     10+(i+1)/total*86,
+
+     t('offlineExport'),
+
+     `Кадр ${i+1} / ${total} · Осталось примерно ${formatTime(remaining)}`
+    );
+
+    await sleep(0);
+   }
+  }
+
+  await timeout(
+
+   encoder.flush(),
+
+   60000,
+
+   'Не удалось завершить кодирование'
+  );
+
+  if(failure)throw failure;
+
+ }finally{
+
+  if(encoder.state!=='closed'){
+
+   try{encoder.close()}catch{}
+  }
+ }
+
+ checkCancelled();
+
+ if(chunks.length!==total){
+
+  throw new Error(
+
+   `Кодировщик вернул ${chunks.length} кадров вместо ${total}`
+  );
+ }
+
+ setExportProgress(
+
+  97,
+
+  t('packing'),
+
+  `${chunks.length} кадров · ${fps} FPS`
+ );
+
+ await sleep(20);
+
+ checkCancelled();
+
+ const blob=buildWebM({
+
+  videoChunks:chunks,
+
+  audioChunks:audio.chunks,
+
+  audioHeader:audio.header,
+
+  width:job.size,
+
+  height:job.size,
+
+  fps,
+
+  duration:job.duration
+ });
+
+ if(blob.size<300){
+
+  throw new Error('Экспорт создал пустой файл');
+ }
+
+ setExportProgress(
+
+  100,
+
+  t('ready'),
+
+  `${chunks.length} кадров · ${fps} FPS`
+ );
+
+ return {
+
+  blob,
+
+  shape:job.style.shape,
+
+  duration:job.duration,
+
+  quality:job.size,
+
+  fps,
+
+  frameCount:chunks.length
+ };
+}
+
+/* ==========================================================
+   СОВМЕСТИМЫЙ ЭКСПОРТ
+========================================================== */
+
+async function prepareRealtimeAudio(enabled){
+
+ if(!enabled){
+
+  editVideo.muted=true;
+
+  if(fallbackMonitor){
+
+   fallbackMonitor.gain.value=0;
+  }
+
+  return [];
+ }
+
+ const AC=window.AudioContext||window.webkitAudioContext;
+
+ if(!AC){
+
+  throw new Error('Web Audio не поддерживается');
+ }
+
+ if(!fallbackAudioContext){
+
+  fallbackAudioContext=new AC();
+ }
+
+ if(fallbackAudioContext.state==='suspended'){
+
+  await fallbackAudioContext.resume();
+ }
+
+ if(!fallbackSource){
+
+  fallbackSource=
+   fallbackAudioContext.createMediaElementSource(editVideo);
+
+  fallbackDestination=
+   fallbackAudioContext.createMediaStreamDestination();
+
+  fallbackMonitor=fallbackAudioContext.createGain();
+
+  fallbackSource.connect(fallbackDestination);
+
+  fallbackSource.connect(fallbackMonitor);
+
+  fallbackMonitor.connect(
+   fallbackAudioContext.destination
+  );
+ }
+
+ fallbackMonitor.gain.value=0;
+
+ editVideo.muted=false;
+
+ return fallbackDestination.stream.getAudioTracks();
+}
+
+async function renderRealtime(job){
+
+ if(!recorderSupported()){
+
+  throw new Error(t('unsupported'));
+ }
+
+ const tracks=await prepareRealtimeAudio(job.sound);
+
+ checkCancelled();
+
+ editVideo.pause();
+
+ editVideo.playbackRate=job.speed;
+
+ if('preservesPitch' in editVideo){
+
+  editVideo.preservesPitch=false;
+ }
+
+ await seek(editVideo,job.start);
+
+ await waitVideo(editVideo);
+
+ checkCancelled();
+
+ const first=drawFrame(
+
+  editCtx,
+
+  editVideo,
+
+  job.style,
+
+  job.crop,
+
+  0,
+
+  job.mirror
+ );
+
+ if(!first){
+
+  throw new Error('Не удалось подготовить первый кадр');
+ }
+
+ const session=createSession(
+  editCanvas,
+  tracks,
+  job.fps
+ );
+
+ activeExportSession=session;
+
+ let pump=null;
+
+ let raf=0;
+
+ let checker=0;
+
+ let frameCount=0;
+
+ try{
+
+  session.start();
+
+  drawFrame(
+   editCtx,editVideo,
+   job.style,job.crop,
+   0,job.mirror
+  );
+
+  await new Promise((resolve,reject)=>{
+
+   let finished=false;
+
+   let lastMovement=now();
+
+   let previousTime=editVideo.currentTime;
+
+   function cleanup(){
+
+    clearInterval(checker);
+
+    cancelAnimationFrame(raf);
+
+    pump?.stop();
+
+    editVideo.removeEventListener('ended',ended);
+
+    editVideo.removeEventListener('error',failed);
+
+    exportAbort=null;
+   }
+
+   function finish(error){
+
+    if(finished)return;
+
+    finished=true;
+
+    cleanup();
+
+    if(error)reject(error);
+
+    else resolve();
+   }
+
+   function ended(){finish()}
+
+   function failed(){
+
+    finish(new Error('Ошибка воспроизведения видео'));
+   }
+
+   exportAbort=()=>finish();
+
+   editVideo.addEventListener('ended',ended);
+
+   editVideo.addEventListener('error',failed);
+
+   pump=framePump(editVideo,(time,mediaTime)=>{
+
+    if(finished||exportCancelled)return;
+
+    if(mediaTime>=job.end){
+
+     finish();
+
+     return;
+    }
+
+    try{
+
+     const ok=drawFrame(
+
+      editCtx,
+
+      editVideo,
+
+      job.style,
+
+      job.crop,
+
+      Math.max(0,(mediaTime-job.start)/job.speed),
+
+      job.mirror
+     );
+
+     if(ok)frameCount++;
+
+    }catch(error){
+
+     finish(error);
+    }
+
+   },job.fps);
+
+   pump.start();
+
+   function update(){
+
+    if(finished)return;
+
+    if(exportCancelled){
+
+     finish();
+
+     return;
+    }
+
+    const current=editVideo.currentTime;
+
+    const percent=
+     (current-job.start)/(job.end-job.start)*100;
+
+    setExportProgress(
+
+     percent,
+
+     t('realtimeExport'),
+
+     `${formatTime((current-job.start)/job.speed)} / ${formatTime(job.duration)}`
+    );
+
+    if(current>=job.end||editVideo.ended){
+
+     finish();
+
+     return;
+    }
+
+    raf=requestAnimationFrame(update);
+   }
+
+   raf=requestAnimationFrame(update);
+
+   checker=setInterval(()=>{
+
+    if(exportCancelled){
+
+     finish();
+
+     return;
+    }
+
+    if(Math.abs(editVideo.currentTime-previousTime)>.005){
+
+     previousTime=editVideo.currentTime;
+
+     lastMovement=now();
+    }
+
+    if(now()-lastMovement>12000){
+
+     finish(new Error('Воспроизведение остановилось'));
+    }
+
+    if(session.recorder.state==='inactive'&&!finished){
+
+     finish(new Error('Кодировщик остановился'));
+    }
+
+   },500);
+
+   editVideo.play().catch(error=>finish(error));
+  });
+
+  editVideo.pause();
+
+  const encoded=await session.stop();
+
+  checkCancelled();
+
+  if(encoded.error)throw encoded.error;
+
+  if(encoded.blob.size<300){
+
+   throw new Error('Пустой результат кодирования');
+  }
+
+  const duration=Math.max(
+
+   .01,
+
+   Math.min(
+    job.duration,
+    (editVideo.currentTime-job.start)/job.speed
+   )
+  );
+
+  if(duration<.1){
+
+   throw new Error('Не удалось прочитать выбранный фрагмент');
+  }
+
+  setExportProgress(100,t('ready'));
+
+  return {
+
+   blob:encoded.blob,
+
+   duration,
+
+   shape:job.style.shape,
+
+   quality:job.size,
+
+   fps:Math.min(
+    job.fps,
+    Math.max(1,Math.round(frameCount/duration))
+   )
+  };
+
+ }finally{
+
+  pump?.stop();
+
+  clearInterval(checker);
+
+  cancelAnimationFrame(raf);
+
+  exportAbort=null;
+
+  session.dispose();
+
+  activeExportSession=null;
+ }
+}
+
+/* ==========================================================
+   УПРАВЛЕНИЕ ЭКСПОРТОМ
+========================================================== */
+
+function cancelExport(){
+
+ if(!exporting)return;
+
+ exportCancelled=true;
+
+ exportAbort?.();
+
+ editVideo.pause();
+
+ $('exportStatus').textContent='Отмена обработки…';
+}
+
+async function exportVideo(){
+
+ if(
+  !editorOpen||
+  !editorReady||
+  exporting
+ ){
+
+  return;
+ }
+
+ const start=trimStart;
+
+ const end=Math.min(
+
+  trimEnd,
+
+  trimStart+limit()*speed,
+
+  editorDuration
+ );
+
+ const duration=(end-start)/speed;
+
+ if(duration<.15){
+
+  toast(t('short'));
+
+  return;
+ }
+
+ clearTimeout(seekDebounce);
+
+ pauseEditor();
+
+ editorSeekVersion++;
+
+ exporting=true;
+
+ exportCancelled=false;
+
+ const job={
+
+  file:editorFile,
+
+  start,
+
+  end,
+
+  duration,
+
+  speed,
+
+  style:editorStyle,
+
+  crop:{...editCrop},
+
+  mirror:editMirror,
+
+  sound:$('editSound').checked,
+
+  size:state.quality,
+
+  fps:state.fps
+ };
+
+ $('editControls').hidden=true;
+
+ $('exportPanel').hidden=false;
+
+ $('editorReset').disabled=true;
+
+ $('editorClose').disabled=true;
+
+ $('editor').scrollTop=0;
+
+ setExportProgress(0,'Проверка кодировщика…');
+
+ acquireWakeLock();
+
+ let result=null;
+
+ try{
+
+  if(state.mode!=='realtime'){
+
+   const config=await supportedVideoConfig(
+    job.size,job.fps
+   );
+
+   checkCancelled();
+
+   if(config){
+
+    try{
+
+     result=await renderOffline(job,config);
+
+    }catch(error){
+
+     if(
+      exportCancelled||
+      error.name==='AbortError'
+     ){
+
+      throw error;
+     }
+
+     console.warn('Offline export:',error);
+
+     if(state.mode==='offline'){
+
+      throw error;
+     }
+
+     if(!recorderSupported())throw error;
+
+     setExportProgress(
+
+      0,
+
+      'Переход в совместимый режим',
+
+      error.message
+     );
+
+     toast(
+
+      'Покадровый экспорт недоступен для этого файла. Используется совместимый режим.',
+
+      4500
+     );
+
+     await sleep(250);
+    }
+
+   }else if(state.mode==='offline'){
+
+    throw new Error(
+     'WebCodecs VP8 недоступен для выбранного разрешения и FPS'
+    );
+   }
+  }
+
+  checkCancelled();
+
+  if(!result){
+
+   result=await renderRealtime(job);
+  }
+
+  checkCancelled();
+
+  await sleep(250);
+
+ }catch(error){
+
+  console.error('Pica export:',error);
+
+  if(
+   !exportCancelled&&
+   error.name!=='AbortError'
+  ){
+
+   toast(error.message||t('importError'),5500);
+  }
+
+ }finally{
+
+  exportAbort=null;
+
+  activeExportSession?.dispose();
+
+  activeExportSession=null;
+
+  editVideo.pause();
+
+  editVideo.playbackRate=speed;
+
+  if(fallbackMonitor){
+
+   fallbackMonitor.gain.value=
+    $('editSound').checked?1:0;
+
+   editVideo.muted=false;
+
+  }else{
+
+   editVideo.muted=!$('editSound').checked;
+  }
+
+  releaseWakeLock();
+
+  exporting=false;
+
+  $('editControls').hidden=false;
+
+  $('exportPanel').hidden=true;
+
+  $('editorReset').disabled=false;
+
+  $('editorClose').disabled=false;
+
+  $('editPlay').innerHTML=icon('play');
+
+  if(editorOpen){
+
+   try{
+
+    await seek(editVideo,start,5000);
+
+   }catch{}
+
+   drawEditor();
+
+   updateEditorTime();
+  }
+
+  if(result&&!exportCancelled){
+
+   openPlayer(result,true,true);
+  }
+
+  if(exportCancelled){
+
+   toast('Обработка отменена');
+  }
+
+  exportCancelled=false;
+ }
+}
+
+/* ==========================================================
+   ЖИЗНЕННЫЙ ЦИКЛ
+========================================================== */
+
+document.addEventListener('visibilitychange',()=>{
+
+ if(document.visibilityState==='hidden'){
+
+  if(recording){
+
+   stopRecording(false);
+
+  }else if(cameraOpen&&!finishing){
+
+   closeCamera();
+  }
+
+  if(previewStream){
+
+   stopPreview();
+  }
+
+  if(editorOpen){
+
+   if(exporting){
+
+    cancelExport();
+
+   }else{
+
+    pauseEditor();
+   }
+  }
+
+  releaseWakeLock();
+
+ }else{
+
+  if(cameraOpen){
+
+   acquireWakeLock();
+
+   lastCameraFrame=now();
+
+   if(cameraStream&&cam.paused){
+
+    cam.play().catch(()=>{});
+   }
+  }
+
+  if(
+   currentPage==='style'&&
+   !cameraOpen&&
+   !editorOpen&&
+   !previewStream
+  ){
+
+   refreshStyle();
+
+   startStyleLoop();
+  }
+
+  if(channelVisited&&$('confirmPlus')){
+
+   $('confirmPlus').disabled=false;
+  }
+ }
+});
+
+window.addEventListener('pagehide',()=>{
+
+ if(recording)stopRecording(false);
+
+ if(exporting)cancelExport();
+
+ stopPreview();
+
+ cameraPump?.stop();
+
+ clearInterval(watchdog);
+
+ stopTracks(cameraStream);
+
+ stopTracks(microphoneStream);
+
+ releaseWakeLock();
+
+ freeGallery();
+});
+
+window.addEventListener('pageshow',event=>{
+
+ if(event.persisted){
+
+  if(cameraOpen&&!recording)closeCamera();
+
+  if(currentPage==='home')renderGallery();
+ }
+});
+
+window.addEventListener('keydown',event=>{
+
+ if(event.key!=='Escape')return;
+
+ if(!$('backdrop').hidden){
+
+  if(!sheetLocked)closeSheet();
+
+  return;
+ }
+
+ if(languageOpen){
+
+  closeLanguageEditor();
+
+  return;
+ }
+
+ if(editorOpen){
+
+  if(exporting)cancelExport();
+
+  else closeEditor();
+
+  return;
+ }
+
+ if(cameraOpen)backCamera();
+});
+
+/* ==========================================================
+   ИНИЦИАЛИЗАЦИЯ
+========================================================== */
+
+async function init(){
+
+ loadState();
+
+ renderUI();
+
+ try{
+
+  await openDB();
+
+ }catch(error){
+
+  console.error('IndexedDB:',error);
+
+  toast(t('storageError'));
+ }
+
+ go('home');
+
+ matchMedia('(prefers-color-scheme: light)')
+  .addEventListener?.('change',()=>{
+
+   if(state.theme==='system')applyTheme();
+  });
+}
+
+init();
+
+</script>
+
+</body>
+</html>
