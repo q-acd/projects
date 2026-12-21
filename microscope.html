@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Микроскоп — тест</title>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GSQ1XVY3XW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GSQ1XVY3XW');
+</script>
+
+<style>
+  :root{
+    --lime: #c8f56a;
+    --ink: #2b3a1a;
+    --card: #ffffff;
+    --good: #43c463;
+    --bad: #ff5c5c;
+    --shadow: 0 6px 0 rgba(0,0,0,.18);
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%; margin:0;}
+
+  body{
+    font-family: 'Trebuchet MS', 'Comic Sans MS', system-ui, sans-serif;
+    background: var(--lime);
+    color: var(--ink);
+    overflow-x:hidden;
+    user-select:none;
+  }
+
+  #bg{ position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  #bg .bg-mic{
+    position:absolute; width:120px; height:120px;
+    background-image:url('https://i.pinimg.com/originals/c8/e9/23/c8e9237e3fccdaa5a32f4dfeebb3a8ed.png?nii=t');
+    background-size:contain; background-repeat:no-repeat; background-position:center;
+    opacity:.14; filter: hue-rotate(20deg) saturate(.6);
+    animation: floaty linear infinite;
+  }
+  @keyframes floaty{
+    0%{transform:translateY(0) rotate(-6deg);}
+    50%{transform:translateY(-28px) rotate(6deg);}
+    100%{transform:translateY(0) rotate(-6deg);}
+  }
+
+  header{
+    position:sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; padding:12px 18px;
+    background:rgba(255,255,255,.55); backdrop-filter: blur(6px);
+    border-bottom:3px solid rgba(0,0,0,.08);
+  }
+  .btn{
+    font-family:inherit; font-weight:bold; font-size:16px; color:var(--ink);
+    background:var(--card); border:3px solid var(--ink); border-radius:16px;
+    padding:8px 16px; cursor:pointer; box-shadow:var(--shadow);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .btn:active{ transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+  .btn.primary{ background:#ffe066; }
+
+  .hud-center{ font-size:20px; font-weight:bold; letter-spacing:.5px; }
+  .hud-right{ display:flex; gap:14px; font-weight:bold; font-size:17px; }
+  .hud-right .good{ color:#1f8f3e; }
+  .hud-right .bad{ color:#c0392b; }
+
+  main{
+    position:relative; z-index:1; max-width:1100px; margin:0 auto;
+    padding:22px 18px 60px;
+    display:grid; grid-template-columns: 1fr 1fr; gap:26px; align-items:start;
+  }
+
+  .panel{
+    background:var(--card); border:4px solid var(--ink); border-radius:24px;
+    padding:20px; box-shadow: 0 10px 0 rgba(0,0,0,.15);
+  }
+
+  .question-title{ font-size:22px; margin:0 0 6px; }
+  .question-sub{ font-size:15px; opacity:.7; margin:0 0 16px; }
+
+  .options{ display:flex; flex-direction:column; gap:12px; }
+  .option{
+    font-family:inherit; text-align:left; font-size:18px; font-weight:bold;
+    color:var(--ink); background:#f4ffe0; border:3px solid var(--ink);
+    border-radius:16px; padding:14px 16px; cursor:pointer;
+    box-shadow:var(--shadow);
+    transition: transform .08s, background .15s, box-shadow .08s;
+  }
+  .option:hover{ background:#e8ffc2; }
+  .option:active{ transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+  .option.chosen{ background:#ffe066; }
+  .option.correct{ background:#b8f5c6; border-color:var(--good); }
+  .option.wrong{ background:#ffc9c9; border-color:var(--bad); }
+  .option:disabled{ cursor:default; opacity:.9; }
+
+  .stage{
+    position:relative; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; min-height:480px;
+    padding:16px; background:rgba(255,255,255,.5);
+    border:4px dashed rgba(43,58,26,.35); border-radius:24px;
+  }
+
+  #micWrap{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; touch-action:none;
+  }
+
+  .mic-box{
+    position:relative;
+    display:inline-block;
+    line-height:0;
+  }
+  #micImg{
+    display:block;
+    max-width: min(340px, 80vw);
+    max-height: min(430px, 68vh);
+    width:auto; height:auto;
+    transition: transform .12s, filter .2s;
+    filter: drop-shadow(0 10px 8px rgba(0,0,0,.18));
+    pointer-events:none;
+  }
+
+  #micWrap.shake .mic-box{ animation: shake .12s infinite; }
+  @keyframes shake{
+    0%{transform:translate(0,0) rotate(0);}
+    25%{transform:translate(-4px,2px) rotate(-1.5deg);}
+    50%{transform:translate(4px,-2px) rotate(1.5deg);}
+    75%{transform:translate(-3px,-1px) rotate(-1deg);}
+    100%{transform:translate(3px,1px) rotate(1deg);}
+  }
+  #micWrap.exploded .mic-box{ animation: popOut .45s forwards; }
+  @keyframes popOut{
+    0%{ transform: scale(1) rotate(0); opacity:1; }
+    60%{ transform: scale(1.5) rotate(25deg); opacity:.4; }
+    100%{ transform: scale(.2) rotate(90deg); opacity:0; }
+  }
+
+  #micNumbers{
+    position:absolute; inset:0; pointer-events:none;
+    transition: opacity .3s;
+  }
+  #micWrap.exploded #micNumbers{ opacity:0; }
+
+  .num-badge{
+    position:absolute;
+    transform: translate(-50%, -50%);
+    width:28px; height:28px;
+    border-radius:50%;
+    background:#ff3b3b;
+    color:#fff;
+    border:2px solid #fff;
+    box-shadow:0 2px 6px rgba(0,0,0,.45);
+    display:flex; align-items:center; justify-content:center;
+    font-size:15px; font-weight:900;
+    font-family:'Trebuchet MS', sans-serif;
+    z-index:5;
+  }
+
+  .hold-hint{
+    position:absolute; bottom:-36px; left:50%; transform:translateX(-50%);
+    font-size:14px; font-weight:bold;
+    background:#fff; border:3px solid var(--ink); border-radius:999px;
+    padding:6px 14px; box-shadow:var(--shadow); white-space:nowrap;
+    z-index:6; line-height:1.2;
+  }
+
+  #boom{ position:absolute; inset:0; pointer-events:none; display:none; }
+  #boom.show{ display:block; }
+  .boom-star{
+    position:absolute; left:50%; top:50%;
+    width:14px; height:14px; background:#ffd23f; border-radius:50%;
+    transform: translate(-50%,-50%);
+    animation: boomOut .7s ease-out forwards;
+    box-shadow:0 0 8px #ffd23f;
+  }
+  @keyframes boomOut{
+    0%{ transform: translate(-50%,-50%) scale(1); opacity:1; }
+    100%{ transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2); opacity:0; }
+  }
+
+  #resultCard{
+    display:none; text-align:center; animation: popIn .35s ease-out;
+  }
+  #resultCard.show{ display:block; }
+  @keyframes popIn{
+    0%{ transform: scale(.6); opacity:0; }
+    100%{ transform: scale(1); opacity:1; }
+  }
+  .result-score{ font-size:64px; font-weight:900; line-height:1; margin:6px 0 4px; }
+  .result-sub{ font-size:16px; opacity:.75; margin-bottom:14px; }
+  .result-grade{ font-size:32px; font-weight:900; color:#1f8f3e; margin:6px 0; }
+  .result-emoji{ font-size:44px; }
+
+  #infoBlock{
+    display:none; margin-top:18px; padding:16px;
+    background:#f4ffe0; border:3px solid var(--ink); border-radius:18px;
+    animation: slideIn .3s ease-out;
+  }
+  #infoBlock.show{ display:block; }
+  @keyframes slideIn{
+    0%{ transform: translateY(-10px); opacity:0; }
+    100%{ transform: translateY(0); opacity:1; }
+  }
+  #infoBlock h3{ margin:0 0 8px; font-size:18px; }
+  #infoBlock p{ margin:0 0 10px; font-size:15px; line-height:1.4; }
+
+  .criteria{
+    font-size:14px;
+    background:#fff;
+    border:2px dashed rgba(43,58,26,.35);
+    border-radius:12px;
+    padding:10px 12px;
+    margin-bottom:14px;
+  }
+  .criteria b{ display:block; margin-bottom:4px; }
+
+  @media (max-width: 820px){
+    main{ grid-template-columns: 1fr; }
+    .stage{ order:-1; min-height:380px; }
+    #micImg{ max-width:min(260px, 70vw); max-height:min(340px, 55vh); }
+    header{ flex-wrap:wrap; justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+
+<header>
+  <button class="btn" id="restartTop">🔄 Начать заново</button>
+  <div class="hud-center" id="hudQuestion">Вопрос 1 из 8</div>
+  <div class="hud-right">
+    <span class="good">✅ <span id="hudCorrect">0</span></span>
+    <span class="bad">❌ <span id="hudWrong">0</span></span>
+  </div>
+</header>
+
+<main>
+  <section class="panel" id="leftPanel">
+    <h2 class="question-title" id="qTitle">Что это за часть микроскопа?</h2>
+    <p class="question-sub" id="qSub">Выбери правильный вариант ответа.</p>
+    <div class="options" id="options"></div>
+
+    <div id="infoBlock">
+      <h3 id="infoTitle">Информация</h3>
+      <p id="infoText"></p>
+      <div class="criteria" id="criteriaBlock" style="display:none;">
+        <b>Критерии оценивания:</b>
+        7–8 правильных — оценка 5<br>
+        5–6 правильных — оценка 4<br>
+        3–4 правильных — оценка 3<br>
+        1–2 правильных — оценка 2<br>
+        0 правильных — оценка 2
+      </div>
+      <button class="btn primary" id="actionBtn">Далее ➡️</button>
+    </div>
+  </section>
+
+  <section class="stage" id="stage">
+    <div id="micWrap">
+      <div class="mic-box">
+        <img id="micImg"
+             src="microscope.png"
+             onerror="this.onerror=null; this.src='https://i.pinimg.com/originals/c8/e9/23/c8e9237e3fccdaa5a32f4dfeebb3a8ed.png?nii=t';"
+             alt="Микроскоп">
+        <div id="micNumbers"></div>
+        <div id="boom"></div>
+      </div>
+      <div class="hold-hint" id="holdHint">Зажми микроскоп, чтобы узнать ответ</div>
+    </div>
+
+    <div id="resultCard">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <div class="result-score" id="resultScore">0/8</div>
+      <div class="result-sub">правильных ответов</div>
+      <div class="result-grade" id="resultGrade">Оценка: 5</div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   ДАННЫЕ
+   ============================================================ */
+const QUESTIONS = [
+  { num:1, correct:"Ту́бус", options:["Окуляр","Ту́бус","Револьвер"],
+    info:"Ту́бус — верхняя часть микроскопа, в которую вставляются окуляры." },
+  { num:2, correct:"Окуляр", options:["Объектив","Макровинт","Окуляр"],
+    info:"Окуляр — линзы, в которые смотрит наблюдатель." },
+  { num:3, correct:"Револьвер", options:["Конденсор с диафрагмой","Микровинт","Револьвер"],
+    info:"Револьвер — вращающаяся часть, в которую вкручиваются объективы." },
+  { num:4, correct:"Объектив", options:["Предметный столик","Объектив","Ту́бус"],
+    info:"Объектив — линзы, расположенные прямо над предметным столиком." },
+  { num:5, correct:"Конденсор с диафрагмой", options:["Макровинт","Конденсор с диафрагмой","Микровинт"],
+    info:"Конденсор с диафрагмой — система под столиком, собирающая и регулирующая свет." },
+  { num:6, correct:"Макровинт", options:["Объектив","Макровинт","Револьвер"],
+    info:"Макровинт — ручка грубой настройки (большие обороты)." },
+  { num:7, correct:"Микровинт", options:["Микровинт","Окуляр","Револьвер"],
+    info:"Микровинт — ручка точной настройки (малые обороты)." },
+  { num:8, correct:"Предметный столик", options:["Конденсор с диафрагмой","Предметный столик","Ту́бус"],
+    info:"Предметный столик — площадка, на которую кладут препарат." }
+];
+
+/* Координаты для белого микроскопа (в % от размеров фото) */
+const NUM_POS = {
+  1: {x:43, y:23},  // ту́бус (белая головка)
+  2: {x:18, y:8},   // окуляр
+  3: {x:38, y:33},  // револьвер
+  4: {x:32, y:43},  // объектив
+  5: {x:43, y:71},  // конденсор
+  6: {x:85, y:65},  // макровинт (большая ручка справа)
+  7: {x:89, y:53},  // микровинт (малый выступ выше справа)
+  8: {x:36, y:56}   // предметный столик
+};
+
+/* ============================================================
+   СОСТОЯНИЕ
+   ============================================================ */
+let currentIndex = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let answered = false;
+let finished = false;
+let selectedOption = null;
+let selectedBtn = null;
+
+/* ============================================================
+   DOM
+   ============================================================ */
+const bg          = document.getElementById('bg');
+const hudQuestion = document.getElementById('hudQuestion');
+const hudCorrect  = document.getElementById('hudCorrect');
+const hudWrong    = document.getElementById('hudWrong');
+const qTitle      = document.getElementById('qTitle');
+const qSub        = document.getElementById('qSub');
+const optionsEl   = document.getElementById('options');
+const micWrap     = document.getElementById('micWrap');
+const micNumbers  = document.getElementById('micNumbers');
+const boom        = document.getElementById('boom');
+const holdHint    = document.getElementById('holdHint');
+const resultCard  = document.getElementById('resultCard');
+const resultScore = document.getElementById('resultScore');
+const resultGrade = document.getElementById('resultGrade');
+const resultEmoji = document.getElementById('resultEmoji');
+const infoBlock   = document.getElementById('infoBlock');
+const infoTitle   = document.getElementById('infoTitle');
+const infoText    = document.getElementById('infoText');
+const criteriaBlock = document.getElementById('criteriaBlock');
+const actionBtn   = document.getElementById('actionBtn');
+const restartTop  = document.getElementById('restartTop');
+
+/* ============================================================
+   ЗВУКИ
+   ============================================================ */
+let audioCtx = null;
+function getAudio(){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq, duration, type='sine', volume=0.18, delay=0){
+  const ctx = getAudio();
+  const t = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t);
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(volume, t + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t); osc.stop(t + duration + 0.02);
+}
+function soundCorrect(){ playTone(660,.12,'triangle',.18,0); playTone(880,.18,'triangle',.18,.1); }
+function soundWrong(){ playTone(220,.18,'sawtooth',.14,0); playTone(160,.25,'sawtooth',.14,.14); }
+function soundBoom(){
+  const ctx = getAudio(); const t = ctx.currentTime;
+  const bufferSize = ctx.sampleRate * 0.4;
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for(let i=0;i<bufferSize;i++) data[i] = (Math.random()*2-1) * Math.pow(1 - i/bufferSize, 2);
+  const src = ctx.createBufferSource(); src.buffer = buffer;
+  const filter = ctx.createBiquadFilter(); filter.type='lowpass';
+  filter.frequency.setValueAtTime(1200,t);
+  filter.frequency.exponentialRampToValueAtTime(120,t+0.4);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.35,t);
+  gain.gain.exponentialRampToValueAtTime(0.0001,t+0.4);
+  src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  src.start(t); src.stop(t+0.45);
+  playTone(90,.35,'sine',.28,0);
+}
+function soundClick(){ playTone(440,.06,'square',.08,0); }
+function soundFinish(){
+  [523,659,784,1046].forEach((f,i)=>playTone(f,.18,'triangle',.16,i*.12));
+}
+
+/* ============================================================
+   ФОН
+   ============================================================ */
+function buildBackground(){
+  for(let i=0;i<14;i++){
+    const el = document.createElement('div');
+    el.className = 'bg-mic';
+    const size = 70 + Math.random()*130;
+    el.style.width = size+'px'; el.style.height = size+'px';
+    el.style.left = (Math.random()*100)+'%';
+    el.style.top  = (Math.random()*100)+'%';
+    el.style.animationDuration = (4+Math.random()*6)+'s';
+    el.style.animationDelay = (-Math.random()*8)+'s';
+    el.style.opacity = (0.08+Math.random()*0.12).toFixed(2);
+    bg.appendChild(el);
+  }
+}
+
+/* ============================================================
+   ЦИФРЫ
+   ============================================================ */
+function buildNumbers(){
+  micNumbers.innerHTML = '';
+  for(let i=1;i<=8;i++){
+    const pos = NUM_POS[i];
+    if(!pos) continue;
+    const d = document.createElement('div');
+    d.className = 'num-badge';
+    d.textContent = i;
+    d.style.left = pos.x + '%';
+    d.style.top  = pos.y + '%';
+    micNumbers.appendChild(d);
+  }
+}
+
+/* ============================================================
+   РЕНДЕР ВОПРОСА
+   ============================================================ */
+function renderQuestion(){
+  answered = false;
+  finished = false;
+  selectedOption = null;
+  selectedBtn = null;
+
+  const q = QUESTIONS[currentIndex];
+  hudQuestion.textContent = `Вопрос ${currentIndex + 1} из ${QUESTIONS.length}`;
+  qTitle.textContent = `Что обозначено цифрой ${q.num}?`;
+  qSub.textContent = 'Выбери один вариант слева (можно передумать), затем зажми микроскоп справа.';
+
+  optionsEl.innerHTML = '';
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.dataset.value = opt;
+    btn.addEventListener('click', () => onSelectOption(opt, btn));
+    optionsEl.appendChild(btn);
+  });
+
+  micWrap.classList.remove('exploded', 'shake');
+  micWrap.style.display = 'flex';
+  holdHint.style.display = 'block';
+  holdHint.textContent = 'Зажми микроскоп, чтобы узнать ответ';
+  resultCard.classList.remove('show');
+  boom.classList.remove('show');
+  boom.innerHTML = '';
+  infoBlock.classList.remove('show');
+  criteriaBlock.style.display = 'none';
+  actionBtn.textContent = 'Далее ➡️';
+}
+
+/* ============================================================
+   ВЫБОР ВАРИАНТА (можно менять до взрыва)
+   ============================================================ */
+function onSelectOption(opt, btn){
+  if(answered) return;
+  soundClick();
+
+  Array.from(optionsEl.children).forEach(b => b.classList.remove('chosen'));
+  selectedOption = opt;
+  selectedBtn = btn;
+  btn.classList.add('chosen');
+}
+
+/* ============================================================
+   ЗАЖАТИЕ МИКРОСКОПА
+   ============================================================ */
+let holdTimer = null;
+let holding = false;
+
+function startHold(e){
+  if(answered || finished) return;
+  if(!selectedOption){
+    holdHint.textContent = 'Сначала выбери вариант ответа слева!';
+    soundWrong();
+    setTimeout(()=>{ holdHint.textContent = 'Зажми микроскоп, чтобы узнать ответ'; }, 1500);
+    return;
+  }
+  e.preventDefault();
+  holding = true;
+  micWrap.classList.add('shake');
+  holdTimer = setTimeout(()=>{
+    if(!holding) return;
+    holding = false;
+    micWrap.classList.remove('shake');
+    explodeAndReveal();
+  }, 700);
+}
+function endHold(){
+  if(!holding) return;
+  holding = false;
+  clearTimeout(holdTimer);
+  micWrap.classList.remove('shake');
+}
+
+micWrap.addEventListener('pointerdown', startHold);
+window.addEventListener('pointerup', endHold);
+window.addEventListener('pointercancel', endHold);
+micWrap.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ============================================================
+   ВЗРЫВ И ПОКАЗ ОТВЕТА
+   ============================================================ */
+function explodeAndReveal(){
+  if(answered) return;
+  answered = true;
+
+  const q = QUESTIONS[currentIndex];
+  const isCorrect = (selectedOption === q.correct);
+
+  soundBoom();
+  micWrap.classList.add('exploded');
+  holdHint.style.display = 'none';
+
+  boom.classList.add('show');
+  boom.innerHTML = '';
+  const stars = 18;
+  for(let i=0;i<stars;i++){
+    const s = document.createElement('div');
+    s.className = 'boom-star';
+    const angle = (Math.PI*2*i)/stars;
+    const dist = 80 + Math.random()*80;
+    s.style.setProperty('--dx', Math.cos(angle)*dist+'px');
+    s.style.setProperty('--dy', Math.sin(angle)*dist+'px');
+    s.style.background = i%3===0?'#ff7b54':(i%3===1?'#ffd23f':'#7be0ff');
+    s.style.animationDelay = (Math.random()*0.08)+'s';
+    boom.appendChild(s);
+  }
+  setTimeout(()=>boom.classList.remove('show'), 900);
+
+  Array.from(optionsEl.children).forEach(btn => {
+    btn.disabled = true;
+    btn.classList.remove('chosen');
+    if(btn.dataset.value === q.correct){
+      btn.classList.add('correct');
+    } else if(btn === selectedBtn){
+      btn.classList.add('wrong');
+    } else {
+      btn.style.opacity = '.5';
+    }
+  });
+
+  if(isCorrect){ correctCount++; hudCorrect.textContent = correctCount; soundCorrect(); }
+  else { wrongCount++; hudWrong.textContent = wrongCount; soundWrong(); }
+
+  gtag('event', 'answer', {
+    event_category: 'microscope_quiz',
+    event_label: `Q${q.num}_${isCorrect?'correct':'wrong'}`,
+    value: isCorrect?1:0,
+    question: q.num,
+    selected: selectedOption,
+    correct_answer: q.correct
+  });
+
+  infoBlock.classList.add('show');
+  criteriaBlock.style.display = 'none';
+  infoTitle.textContent = isCorrect ? '✅ Верно!' : `❌ Неверно. Правильный ответ: ${q.correct}`;
+  infoText.textContent = q.info;
+
+  // Кнопка "Далее" или "Результат" на последнем вопросе
+  if(currentIndex < QUESTIONS.length - 1){
+    actionBtn.textContent = 'Далее ➡️';
+  } else {
+    actionBtn.textContent = 'Показать результат 🏁';
+  }
+
+  resultCard.classList.add('show');
+  resultScore.textContent = `${correctCount} / ${QUESTIONS.length}`;
+  resultEmoji.textContent = isCorrect ? '🎉' : '💥';
+  resultGrade.textContent = isCorrect ? 'Ответ верный!' : 'Ответ неверный';
+}
+
+/* ============================================================
+   КНОПКА "ДАЛЕЕ" / "ЗАНОВО"
+   ============================================================ */
+let onFinalScreen = false;
+
+actionBtn.addEventListener('click', () => {
+  soundClick();
+  if(onFinalScreen){
+    restartGame();
+    return;
+  }
+  if(!answered) return;
+
+  if(currentIndex < QUESTIONS.length - 1){
+    currentIndex++;
+    renderQuestion();
+  } else {
+    finishGame();
+  }
+});
+
+/* ============================================================
+   ФИНАЛ
+   ============================================================ */
+function finishGame(){
+  finished = true;
+  onFinalScreen = true;
+  hudQuestion.textContent = 'Тест завершён!';
+
+  optionsEl.innerHTML = '';
+  qTitle.textContent = 'Тест завершён!';
+  qSub.textContent = 'Посмотри результат справа и информацию слева.';
+
+  let grade;
+  if(correctCount >= 7) grade = 5;
+  else if(correctCount >= 5) grade = 4;
+  else if(correctCount >= 3) grade = 3;
+  else grade = 2;
+
+  micWrap.style.display = 'none';
+  resultCard.classList.add('show');
+  resultScore.textContent = `${correctCount} / ${QUESTIONS.length}`;
+  resultEmoji.textContent = grade===5?'🏆':(grade===4?'👍':(grade===3?'🙂':'😢'));
+  resultGrade.textContent = `Оценка: ${grade}`;
+
+  infoBlock.classList.add('show');
+  criteriaBlock.style.display = 'block';
+  infoTitle.textContent = 'Результат теста';
+  infoText.textContent = `Правильных ответов: ${correctCount} из ${QUESTIONS.length}. Неправильных: ${wrongCount}. Твоя оценка: ${grade}.`;
+  actionBtn.textContent = '🔄 Заново';
+
+  soundFinish();
+
+  gtag('event', 'quiz_finished', {
+    event_category: 'microscope_quiz',
+    event_label: `grade_${grade}`,
+    value: correctCount,
+    correct: correctCount,
+    wrong: wrongCount,
+    grade: grade
+  });
+}
+
+/* ============================================================
+   РЕСТАРТ
+   ============================================================ */
+function restartGame(){
+  soundClick();
+  currentIndex = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  answered = false;
+  finished = false;
+  onFinalScreen = false;
+  selectedOption = null;
+  selectedBtn = null;
+
+  hudCorrect.textContent = '0';
+  hudWrong.textContent = '0';
+  micWrap.style.display = 'flex';
+  criteriaBlock.style.display = 'none';
+  actionBtn.textContent = 'Далее ➡️';
+
+  renderQuestion();
+
+  gtag('event', 'quiz_restart', { event_category: 'microscope_quiz' });
+}
+
+restartTop.addEventListener('click', restartGame);
+
+/* ============================================================
+   СТАРТ
+   ============================================================ */
+buildBackground();
+buildNumbers();
+renderQuestion();
+
+gtag('event', 'quiz_start', { event_category: 'microscope_quiz', event_label: 'start' });
+</script>
+</body>
+</html>
