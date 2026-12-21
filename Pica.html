@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GSQ1XVY3XW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GSQ1XVY3XW');
+</script>
 <meta name="theme-color" content="#101018">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Pica 4.0 — видеокружочки</title>
@@ -5960,9 +5967,9 @@ async function requestCamera(target,strict=false,device=null){
 
  const constraints={
 
-  width:{ideal:state.quality>=1080?1920:1280},
+  width:{ideal:state.quality,min:Math.round(state.quality*0.75)},
 
-  height:{ideal:state.quality},
+  height:{ideal:state.quality,min:Math.round(state.quality*0.75)},
 
   frameRate:{ideal:30,max:30}
  };
@@ -5996,7 +6003,11 @@ async function requestCamera(target,strict=false,device=null){
 
   return navigator.mediaDevices.getUserMedia({
 
-   video:{facingMode:{ideal:target}},
+   video:{
+    facingMode:{ideal:target},
+    width:{ideal:state.quality,min:Math.round(state.quality*0.75)},
+    height:{ideal:state.quality,min:Math.round(state.quality*0.75)}
+   },
 
    audio:false
   });
@@ -6082,6 +6093,8 @@ async function attachCamera(stream,session,request){
 
   return false;
  }
+
+ $('resolutionLabel').textContent=`${cam.videoWidth||state.quality} × ${cam.videoHeight||state.quality}`;
 
  const actual=track.getSettings?.().facingMode;
 
