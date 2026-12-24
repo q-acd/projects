@@ -1277,6 +1277,20 @@ body {
 .link-chip .material-icons-round { font-size: 14px; }
 
 #fileInput, #importInput { display: none; }
+.editor-folder-select .material-icons-round { font-size: 18px; color: var(--md-primary); }
+.editor-folder-arrow { margin-left: auto; color: var(--md-on-surface-variant) !important; }
+.folder-picker-list { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 4px; max-height: 50vh; overflow-y: auto; }
+.folder-picker-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--md-outline-variant); background: var(--md-surface-container-low); color: var(--md-on-surface);
+    font-size: 14px; cursor: pointer; font-family: inherit; text-align: left; width: 100%; }
+.folder-picker-item .material-icons-round { font-size: 18px; color: var(--md-primary); }
+.folder-picker-item.active { border-color: var(--md-primary); background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container); }
+.folder-picker-item .folder-picker-check { margin-left: auto; }
+.folder-picker-del { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 17px; color: var(--md-error); flex-shrink: 0; }
+.folder-picker-del .material-icons-round { font-size: 20px; }
+.folder-picker-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--md-surface); border: 1px solid var(--md-outline-variant); color: var(--md-on-surface); font-size: 15px; cursor: pointer; width: 100%; text-align: left; }
+
 /* ==== Create mode (Заметка | × | История) ==== */
 .bottom-nav .nav-create-item { display: none; }
 .bottom-nav.create-mode .nav-item { display: none; }
@@ -1519,6 +1533,21 @@ body {
 .tut-dot { width: 7px; height: 7px; border-radius: 4px; background: var(--md-outline-variant); transition: all 0.2s; }
 .tut-dot.active { background: var(--md-primary); width: 20px; }
 .tut-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+
+.folder-bar { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.folder-bar::-webkit-scrollbar { display: none; }
+.folder-chip { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 16px; border: 1px solid var(--md-outline-variant); background: transparent; color: var(--md-on-surface-variant); font-size: 13px; white-space: nowrap; cursor: pointer; }
+.folder-chip.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; }
+.folder-chip .material-icons-round { font-size: 16px; }
+.folder-chip.add { border-style: dashed; }
+.folder-bar { display:flex; gap:8px; overflow-x:auto; padding: 0 0 10px; scrollbar-width:none; }
+.folder-bar::-webkit-scrollbar { display:none; }
+.folder-chip.dragging { opacity:.5; }
+.folder-chip { flex: 0 0 auto; }
+.editor-folder-select { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--md-outline); text-align: left; cursor: pointer; font-family: inherit; background: var(--md-surface-container-low); color: var(--md-on-surface); font-size: 14px; margin-bottom: 12px; outline: none; }
+.card-imp { display: inline-flex; align-items: center; gap: 3px; color: var(--md-primary); margin-left: 8px; }
+.card-imp .material-icons-round { font-size: 12px; }
+.card-folder { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; }
 </style>
 </head>
 <body>
@@ -1568,6 +1597,7 @@ body {
 
 <div class="content">
     <div class="view active" id="viewTasks">
+        <div class="folder-bar" id="foldersTasks"></div>
         <div class="sort-bar">
             <button class="sort-btn active" data-sort="date" onclick="setSort('tasks','date')">
                 <span class="material-icons-round">schedule</span><span id="sortTasksDate">По дате</span>
@@ -1583,6 +1613,7 @@ body {
     </div>
 
     <div class="view" id="viewNotes">
+        <div class="folder-bar" id="foldersNotes"></div>
         <div class="sort-bar">
             <button class="sort-btn active" data-sort="date" onclick="setSort('notes','date')">
                 <span class="material-icons-round">schedule</span><span id="sortNotesDate">По дате</span>
@@ -1667,6 +1698,16 @@ body {
             </button>
         </div>
         <div class="settings-section">
+            <h3 id="archiveLabel">Архив</h3>
+            <button class="about-btn" onclick="openArchive()">
+                <div class="about-icon"><span class="material-icons-round">archive</span></div>
+                <div class="about-info">
+                    <div class="about-title" id="archiveBtnTitle">Архив</div>
+                    <div class="about-sub" id="archiveCount">0</div>
+                </div>
+            </button>
+        </div>
+        <div class="settings-section">
             <h3 id="dataLabel">Данные</h3>
             <div class="data-actions">
                 <button class="btn btn-tonal" id="exportAllBtn" onclick="exportAll()">
@@ -1728,6 +1769,12 @@ body {
         </button>
         <div class="fs-title" id="noteViewTitleText"></div>
         <div class="fs-actions">
+            <button class="icon-btn" onclick="toggleImportantCurrent()" title="Important">
+                <span class="material-icons-round">bookmark</span>
+            </button>
+            <button class="icon-btn" onclick="archiveCurrent()" title="Archive">
+                <span class="material-icons-round">archive</span>
+            </button>
             <button class="icon-btn" onclick="shareCurrentNote()" title="Share">
                 <span class="material-icons-round">share</span>
             </button>
@@ -1761,6 +1808,12 @@ body {
     </div>
     <div class="fs-body">
         <input type="text" class="editor-name-input" id="editorName" placeholder="Название...">
+        <button type="button" class="editor-folder-select editor-folder-btn" id="editorFolderBtn" onclick="openFolderPicker()">
+            <span class="material-icons-round">folder</span>
+            <span id="editorFolderLabel"></span>
+            <span class="material-icons-round editor-folder-arrow">expand_more</span>
+        </button>
+        <input type="hidden" id="editorFolder" value="">
         <div class="editor-toolbar">
             <button type="button" class="tool-btn" data-cmd="bold" title="Bold">
                 <span class="material-icons-round">format_bold</span>
@@ -1903,7 +1956,7 @@ body {
 
 <script>
 /* ============ CONSTANTS ============ */
-const APP_VERSION = '1.2';
+const APP_VERSION = '1.6';
 const NOTIF_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#6750A4"/><path d="M20 16h17l9 9v23a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="#ffffff"/><path d="M37 16v9h9" fill="none" stroke="#6750A4" stroke-width="3"/><path d="M23 33h18M23 40h13" stroke="#6750A4" stroke-width="3" stroke-linecap="round"/></svg>');
 
 const FONTS = [
@@ -1973,6 +2026,8 @@ const I18N = {
         fromFile: 'Из файла', fromUrl: 'По ссылке',
         toastSaved: 'Сохранено', toastDeleted: 'Удалено',
         toastCopied: 'Скопировано в буфер',
+        chooseFolder: 'Выбрать папку', toFolderTitle: 'Переместить в папку?',
+        toFolderText: 'Создать запись в выбранной папке?',
         monday: 'Пн', tuesday: 'Вт', wednesday: 'Ср', thursday: 'Чт',
         friday: 'Пт', saturday: 'Сб', sunday: 'Вс',
         noEvents: 'Нет событий', add: 'Добавить',
@@ -1982,6 +2037,12 @@ const I18N = {
         copy: 'Копировать', editLinkTitle: 'Редактирование ссылки',
         version: 'Версия',
         aboutTitle: 'О приложении',
+        allFolders: 'Все', newFolder: 'Новая папка', folderName: 'Название папки',
+        editFolder: 'Переименовать папку', deleteFolder: 'Удалить папку?',
+        deleteFolderText: 'Заметки и задачи из неё останутся без папки.', noFolder: 'Без папки',
+        archiveEmpty: 'Архив пуст', toastRestored: 'Возвращено из архива',
+        important: 'Важное', archive: 'В архив', toastArchived: 'Ушло в архив',
+
         aboutText: 'QNotes — простое и удобное приложение для заметок и задач.',
         aboutBtnLabel: 'QNotes · Версия 1.1',
         font: 'Шрифт', fontSystem: 'Системный', fontSearchPlaceholder: 'Поиск шрифта...',
@@ -2024,6 +2085,8 @@ const I18N = {
         fromFile: 'From file', fromUrl: 'By URL',
         toastSaved: 'Saved', toastDeleted: 'Deleted',
         toastCopied: 'Copied to clipboard',
+        chooseFolder: 'Choose folder', toFolderTitle: 'Move to folder?',
+        toFolderText: 'Create the entry in the selected folder?',
         monday: 'Mon', tuesday: 'Tue', wednesday: 'Wed', thursday: 'Thu',
         friday: 'Fri', saturday: 'Sat', sunday: 'Sun',
         noEvents: 'No events', add: 'Add',
@@ -2033,6 +2096,12 @@ const I18N = {
         copy: 'Copy', editLinkTitle: 'Edit link',
         version: 'Version',
         aboutTitle: 'About',
+        allFolders: 'All', newFolder: 'New folder', folderName: 'Folder name',
+        editFolder: 'Rename folder', deleteFolder: 'Delete folder?',
+        deleteFolderText: 'Notes and tasks in it will stay without a folder.', noFolder: 'No folder',
+        archiveEmpty: 'Archive is empty', toastRestored: 'Restored from archive',
+        important: 'Important', archive: 'Archive', toastArchived: 'Archived',
+
         aboutText: 'QNotes — a simple and convenient app for notes and tasks.',
         aboutBtnLabel: 'QNotes · Version 1.1',
         font: 'Font', fontSystem: 'System', fontSearchPlaceholder: 'Search font...',
@@ -2075,6 +2144,8 @@ const I18N = {
         fromFile: '从文件', fromUrl: '通过网址',
         toastSaved: '已保存', toastDeleted: '已删除',
         toastCopied: '已复制到剪贴板',
+        chooseFolder: '选择文件夹', toFolderTitle: '移动到文件夹？',
+        toFolderText: '在所选文件夹中创建条目？',
         monday: '周一', tuesday: '周二', wednesday: '周三', thursday: '周四',
         friday: '周五', saturday: '周六', sunday: '周日',
         noEvents: '无事件', add: '添加',
@@ -2084,6 +2155,12 @@ const I18N = {
         copy: '复制', editLinkTitle: '编辑链接',
         version: '版本',
         aboutTitle: '关于',
+        allFolders: '全部', newFolder: '新文件夹', folderName: '文件夹名称',
+        editFolder: '重命名文件夹', deleteFolder: '删除文件夹？',
+        deleteFolderText: '其中的笔记和任务将不再属于任何文件夹。', noFolder: '无文件夹',
+        archiveEmpty: '档案为空', toastRestored: '已从档案恢复',
+        important: '重要', archive: '归档', toastArchived: '已归档',
+
         aboutText: 'QNotes — 简单便捷的笔记和任务应用。',
         aboutBtnLabel: 'QNotes · 版本 1.1',
         font: '字体', fontSystem: '系统', fontSearchPlaceholder: '搜索字体...',
@@ -2115,6 +2192,8 @@ const I18N = {
 let state = {
     tasks: [],
     notes: [],
+    folders: [],
+    activeFolder: null,
     dateEvents: {},
     settings: { lang: 'ru', theme: 'light', accent: 'lavender', font: 'system', notifyTime: '09:00', textScale: 1, subscribed: false },
     sort: { tasks: 'date', notes: 'date' },
@@ -2140,6 +2219,8 @@ function saveState() {
         localStorage.setItem('qnotes_data', JSON.stringify({
             tasks: state.tasks,
             notes: state.notes,
+            folders: state.folders,
+            activeFolder: state.activeFolder,
             dateEvents: state.dateEvents,
             stories: state.stories,
             settings: state.settings,
@@ -2156,6 +2237,8 @@ function loadState() {
             if (Array.isArray(d.tasks)) state.tasks = d.tasks;
             if (Array.isArray(d.notes)) state.notes = d.notes;
             if (Array.isArray(d.stories)) state.stories = d.stories;
+            if (Array.isArray(d.folders)) state.folders = d.folders;
+            if (typeof d.activeFolder === 'string') state.activeFolder = d.activeFolder;
             if (d.dateEvents) state.dateEvents = d.dateEvents;
             if (d.settings) Object.assign(state.settings, d.settings);
             if (d.sort) Object.assign(state.sort, d.sort);
@@ -2376,6 +2459,294 @@ function openFontPicker() {
 }
 
 /* ============ RENDER ============ */
+/* ============ FOLDERS ============ */
+function folderById(id) { return state.folders.find(f => f.id === id) || null; }
+function folderName(id) { const f = folderById(id); return f ? f.name : ''; }
+
+/* ==== LIMITS (free: 6 folders / 30 stories; subscribed: unlimited) ==== */
+const FREE_LIMIT_FOLDERS = 6;
+const FREE_LIMIT_STORIES = 30;
+function isSubscribed() { return !!(state.settings && state.settings.subscribed); }
+function limitBlocked(kind) {
+    if (isSubscribed()) return false;
+    const n = kind === 'folders' ? state.folders.length : state.stories.length;
+    const max = kind === 'folders' ? FREE_LIMIT_FOLDERS : FREE_LIMIT_STORIES;
+    return n >= max;
+}
+function limitDialog(kind) {
+    const isF = kind === 'folders';
+    const txt = isF
+        ? (state.settings.lang === 'en' ? 'Without subscription you can create up to 6 folders. Subscribe to the channel for unlimited folders.' : state.settings.lang === 'zh' ? '未订阅时最多创建 6 个文件夹。订阅频道后不限数量。' : 'Без подписки можно создать до 6 папок. Подпишись на канал — и папок будет безлимит.')
+        : (state.settings.lang === 'en' ? 'Without subscription you can create up to 30 stories. Subscribe to the channel for unlimited stories.' : state.settings.lang === 'zh' ? '未订阅时最多创建 30 条动态。订阅频道后不限数量。' : 'Без подписки можно создать до 30 историй. Подпишись на канал — и историй будет безлимит.');
+    const title = state.settings.lang === 'en' ? 'Limit reached' : state.settings.lang === 'zh' ? '已达上限' : 'Лимит исчерпан';
+    const ok = state.settings.lang === 'en' ? 'Subscribe' : state.settings.lang === 'zh' ? '订阅' : 'Подписаться';
+    const close = state.settings.lang === 'en' ? 'Close' : state.settings.lang === 'zh' ? '关闭' : 'Закрыть';
+    showDialog(`<div class="dialog-icon"><span class="material-icons-round">lock</span></div><div class="dialog-title">${escapeHtml(title)}</div><div class="dialog-text">${escapeHtml(txt)}</div><div class="dialog-actions"><button class="btn btn-outline" id="limClose">${escapeHtml(close)}</button><button class="btn btn-primary" id="limSub">${escapeHtml(ok)}</button></div>`, () => {
+        document.getElementById('limClose').onclick = hideDialog;
+        document.getElementById('limSub').onclick = () => { hideDialog(); lockTheme('tangerine'); };
+    });
+}
+
+function renderFolderBar(containerId, listId) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.classList.add('folder-bar');
+    let html = `<button class="folder-chip ${!state.activeFolder ? 'active' : ''}" onclick="setActiveFolder('')"><span class="material-icons-round">all_inbox</span>${t('allFolders')}</button>`;
+    state.folders.forEach((f, idx) => {
+        html += `<button class="folder-chip ${state.activeFolder === f.id ? 'active' : ''}" data-fid="${escapeAttr(f.id)}" data-idx="${idx}" draggable="true" onclick="setActiveFolder('${escapeAttr(f.id)}')" ondblclick="editFolder('${escapeAttr(f.id)}')"><span class="material-icons-round">folder</span>${escapeHtml(f.name)}</button>`;
+    });
+    html += `<button class="folder-chip add" onclick="addFolder()"><span class="material-icons-round">create_new_folder</span>${t('newFolder')}</button>`;
+    el.innerHTML = html;
+    bindFolderBar(el);
+}
+
+function folderMenu(id) {
+    const f = folderById(id);
+    if (!f) return;
+    showDialog(`
+        <div class="dialog-icon"><span class="material-icons-round">folder</span></div>
+        <div class="dialog-title">${escapeHtml(f.name)}</div>
+        <div class="dialog-actions" style="flex-direction:column;gap:8px;margin-top:12px;">
+            <button class="btn btn-tonal" id="fmMove" style="width:100%;"><span class="material-icons-round">swap_horiz</span>Переместить</button>
+            <button class="btn btn-tonal" id="fmRename" style="width:100%;"><span class="material-icons-round">edit</span>Переименовать</button>
+            <button class="btn btn-danger" id="fmDelete" style="width:100%;"><span class="material-icons-round">delete</span>Удалить</button>
+            <button class="btn btn-outline" id="fmCancel" style="width:100%;">${escapeHtml(t('cancel'))}</button>
+        </div>`, () => {
+        document.getElementById('fmCancel').onclick = hideDialog;
+        document.getElementById('fmRename').onclick = () => { hideDialog(); editFolder(id); };
+        document.getElementById('fmDelete').onclick = () => { hideDialog(); deleteFolder(id); };
+        document.getElementById('fmMove').onclick = () => { hideDialog(); folderMoveDialog(id); };
+    });
+}
+
+function folderMoveDialog(id) {
+    const cur = state.folders.findIndex(x => x.id === id);
+    if (cur < 0) return;
+    const rows = state.folders.map((f, i) => `<button class="btn btn-outline" style="width:100%;justify-content:space-between;${i === cur ? 'opacity:.5;' : ''}" data-mv="${i}"><span>${escapeHtml(f.name)}</span><span class="material-icons-round">${i === cur ? 'check' : 'arrow_upward'}</span></button>`).join('');
+    showDialog(`<div class="dialog-icon"><span class="material-icons-round">swap_horiz</span></div><div class="dialog-title">Переместить</div><div style="display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;">${rows}<button class="btn btn-outline" style="width:100%;" id="mvCancel">${escapeHtml(t('cancel'))}</button></div>`, () => {
+        document.getElementById('mvCancel').onclick = hideDialog;
+        document.querySelectorAll('#dialogBox [data-mv]').forEach(b => {
+            b.onclick = () => {
+                const to = parseInt(b.dataset.mv, 10);
+                hideDialog();
+                if (isNaN(to) || to === cur) return;
+                const moved = state.folders.splice(cur, 1)[0];
+                state.folders.splice(to > cur ? to : to, 0, moved);
+                saveState(); renderAll(); showToast(t('toastSaved'));
+            };
+        });
+    });
+}
+
+function bindFolderBar(el) {
+    let pressTimer = null, menuShown = false, dragIdx = null, dragging = false;
+    const longMs = 450;
+    const clearTimer = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
+    el.querySelectorAll('.folder-chip[data-fid]').forEach(chip => {
+        const id = chip.dataset.fid;
+        chip.addEventListener('pointerdown', () => {
+            menuShown = false;
+            clearTimer();
+            pressTimer = setTimeout(() => {
+                menuShown = true;
+                pressTimer = null;
+                folderMenu(id);
+            }, longMs);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => chip.addEventListener(ev, clearTimer));
+        chip.addEventListener('click', (e) => { if (menuShown) { e.preventDefault(); e.stopPropagation(); menuShown = false; } });
+        chip.addEventListener('dragstart', (e) => {
+            dragIdx = parseInt(chip.dataset.idx, 10);
+            dragging = true;
+            clearTimer();
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', String(dragIdx)); } catch (_) {}
+            chip.classList.add('dragging');
+        });
+        chip.addEventListener('dragend', () => { dragging = false; chip.classList.remove('dragging'); });
+        chip.addEventListener('dragover', (e) => {
+            if (!dragging) return;
+            e.preventDefault();
+            const over = parseInt(chip.dataset.idx, 10);
+            if (isNaN(over) || over === dragIdx) return;
+            const moved = state.folders.splice(dragIdx, 1)[0];
+            state.folders.splice(over, 0, moved);
+            dragIdx = over;
+            saveState(); renderAll();
+        });
+    });
+}
+
+function setActiveFolder(id) {
+    state.activeFolder = id || '';
+    renderAll();
+}
+
+function addFolder() {
+    if (limitBlocked('folders')) { limitDialog('folders'); return; }
+    showInput(t('newFolder'), '', (v) => {
+        if (!v) return;
+        if (limitBlocked('folders')) { limitDialog('folders'); return; }
+        state.folders.push({ id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: v });
+        saveState();
+        renderAll();
+        showToast(t('toastSaved'));
+    }, t('folderName'));
+}
+
+function editFolder(id) {
+    const f = folderById(id);
+    if (!f) return;
+    showInput(t('editFolder'), f.name, (v) => {
+        if (!v) return;
+        f.name = v;
+        saveState();
+        renderAll();
+        showToast(t('toastSaved'));
+    }, t('folderName'));
+}
+
+function deleteFolder(id) {
+    const f = folderById(id);
+    if (!f) return;
+    showConfirm(t('deleteFolder'), t('deleteFolderText'), () => {
+        state.folders = state.folders.filter(x => x.id !== id);
+        state.tasks.forEach(i => { if (i.folder === id) i.folder = ''; });
+        state.notes.forEach(i => { if (i.folder === id) i.folder = ''; });
+        if (state.activeFolder === id) state.activeFolder = '';
+        saveState();
+        renderAll();
+        showToast(t('toastDeleted'));
+    });
+}
+
+function renderEditorFolderSelect(current) {
+    const sel = document.getElementById('editorFolder');
+    const label = document.getElementById('editorFolderLabel');
+    if (sel) sel.value = current || '';
+    if (label) {
+        const f = state.folders.find(x => x.id === current);
+        label.textContent = f ? f.name : t('noFolder');
+    }
+}
+
+function openFolderPicker() {
+    const sel = document.getElementById('editorFolder');
+    const current = sel ? sel.value : '';
+    let html = `<div class="dialog-icon"><span class="material-icons-round">folder</span></div>
+        <div class="dialog-title">${escapeHtml(t('chooseFolder'))}</div>
+        <div class="folder-picker-list" id="folderPickerList">
+            <button type="button" class="folder-picker-item ${current ? '' : 'active'}" data-folder="">
+                <span class="material-icons-round">remove</span><span>${escapeHtml(t('noFolder'))}</span>
+                ${current ? '' : '<span class="material-icons-round folder-picker-check">check</span>'}
+            </button>`;
+    state.folders.forEach(f => {
+        const act = f.id === current;
+        html += `<button type="button" class="folder-picker-item ${act ? 'active' : ''}" data-folder="${escapeAttr(f.id)}">
+            <span class="material-icons-round">folder</span><span>${escapeHtml(f.name)}</span>
+            ${act ? '<span class="material-icons-round folder-picker-check">check</span>' : ''}
+            <span class="folder-picker-del" data-del="${escapeAttr(f.id)}"><span class="material-icons-round">delete</span></span>
+        </button>`;
+    });
+    html += `</div>
+        <div class="dialog-actions" style="flex-direction:column;gap:8px;">
+            <button class="btn btn-tonal" id="folderPickerNew" style="width:100%;">
+                <span class="material-icons-round">create_new_folder</span>${escapeHtml(t('newFolder'))}
+            </button>
+            <button class="btn btn-outline" id="folderPickerCancel" style="width:100%;">${escapeHtml(t('cancel'))}</button>
+        </div>`;
+    showDialog(html, () => {
+        document.getElementById('folderPickerCancel').onclick = hideDialog;
+        document.querySelectorAll('#folderPickerList .folder-picker-item').forEach(b => {
+            b.onclick = (e) => {
+                const del = e.target.closest('.folder-picker-del');
+                if (del) {
+                    e.stopPropagation();
+                    const id = del.dataset.del;
+                    const f = folderById(id);
+                    if (!f) return;
+                    hideDialog();
+                    deleteFolder(id);
+                    return;
+                }
+                state.pendingFolder = b.dataset.folder || '';
+                hideDialog();
+                pickFolderConfirm();
+            };
+        });
+        document.getElementById('folderPickerNew').onclick = () => {
+            hideDialog();
+            showInput(t('newFolder'), '', (v) => {
+                if (!v) return;
+                const f = { id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2,6), name: v };
+                state.folders.push(f);
+                saveState();
+                state.pendingFolder = f.id;
+                renderEditorFolderSelect(f.id);
+                renderAll();
+                showToast(t('toastSaved'));
+            }, t('folderName'));
+        };
+    });
+}
+
+function pickFolderConfirm() {
+    const pick = state.pendingFolder;
+    const apply = () => {
+        renderEditorFolderSelect(pick);
+        state.pendingFolder = null;
+    };
+    if (state.editing) { apply(); return; }
+    showConfirm(t('toFolderTitle'), t('toFolderText'), apply);
+}
+
+function archiveItems() {
+    const out = [];
+    state.tasks.filter(i => i.archived).forEach(i => out.push({ type: 'task', item: i }));
+    state.notes.filter(i => i.archived).forEach(i => out.push({ type: 'note', item: i }));
+    return out;
+}
+
+function openArchive() {
+    const items = archiveItems();
+    let html = `<div class="dialog-icon"><span class="material-icons-round">archive</span></div>
+        <div class="dialog-title">${escapeHtml(t('archive'))}</div>
+        <div class="folder-picker-list" id="archiveList">`;
+    if (!items.length) {
+        html += `<div class="dialog-text" style="margin:8px 0;">${escapeHtml(t('archiveEmpty'))}</div>`;
+    } else {
+        items.forEach(({ type, item }) => {
+            html += `<div class="folder-picker-item" style="cursor:default;">
+                <span class="material-icons-round">${type === 'task' ? 'checklist' : 'sticky_note_2'}</span>
+                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(item.name || t('emptyName'))}</span>
+                <span class="archive-restore" data-id="${escapeAttr(item.id)}" data-type="${type}"><span class="material-icons-round">unarchive</span></span>
+            </div>`;
+        });
+    }
+    html += `</div>
+        <div class="dialog-actions">
+            <button class="btn btn-outline" id="archiveClose" style="width:100%;">${escapeHtml(t('cancel'))}</button>
+        </div>`;
+    showDialog(html, () => {
+        document.getElementById('archiveClose').onclick = hideDialog;
+        document.querySelectorAll('#archiveList .archive-restore').forEach(b => {
+            b.onclick = () => {
+                const id = b.dataset.id;
+                const type = b.dataset.type;
+                const list = type === 'task' ? state.tasks : state.notes;
+                const it = list.find(x => x.id === id);
+                if (!it) return;
+                it.archived = false;
+                saveState();
+                renderAll();
+                hideDialog();
+                showToast(t('toastRestored'));
+                setTimeout(openArchive, 60);
+            };
+        });
+    });
+}
+
 function renderAll() {
     renderTasks();
     renderNotes();
@@ -2440,7 +2811,7 @@ function updateSortButtons() {
 }
 
 function sortItems(items, sortBy) {
-    const arr = [...items];
+    const arr = items.filter(i => !i.archived);
     if (sortBy === 'name') {
         arr.sort((a, b) => (a.name || '').localeCompare(b.name || '', state.settings.lang));
     } else if (sortBy === 'done') {
@@ -2448,10 +2819,22 @@ function sortItems(items, sortBy) {
     } else {
         arr.sort((a, b) => (b.created || 0) - (a.created || 0));
     }
+    arr.sort((a, b) => (a.important === b.important) ? 0 : (a.important ? -1 : 1));
     return arr;
 }
 
 function filterItems(items) {
+    let src = items;
+    if (state.activeFolder) src = src.filter(i => i.folder === state.activeFolder);
+    const q = state.searchQuery.trim().toLowerCase();
+    if (!q) return src;
+    return src.filter(i => {
+        const text = (i.name || '') + ' ' + (i.content || '').replace(/<[^>]*>/g, ' ');
+        return text.toLowerCase().includes(q);
+    });
+}
+
+function filterItemsOld(items) {
     const q = state.searchQuery.trim().toLowerCase();
     if (!q) return items;
     return items.filter(i => {
@@ -2461,6 +2844,7 @@ function filterItems(items) {
 }
 
 function renderTasks() {
+    renderFolderBar('foldersTasks', 'tasksList');
     const el = document.getElementById('tasksList');
     const items = filterItems(sortItems(state.tasks, state.sort.tasks));
     if (!items.length) {
@@ -2471,6 +2855,7 @@ function renderTasks() {
 }
 
 function renderNotes() {
+    renderFolderBar('foldersNotes', 'notesList');
     const el = document.getElementById('notesList');
     const items = filterItems(sortItems(state.notes, state.sort.notes));
     if (!items.length) {
@@ -2498,6 +2883,8 @@ function cardHTML(item, type) {
                 <div class="card-meta">
                     <span class="material-icons-round">schedule</span>
                     ${formatDate(item.created)}
+                    ${item.folder ? `<span class="card-folder"><span class="material-icons-round">folder</span>${escapeHtml(folderName(item.folder))}</span>` : ''}
+                    ${item.important ? `<span class="card-imp"><span class="material-icons-round">bookmark</span>${t('important')}</span>` : ''}
                 </div>
             </div>
             ${img ? `<div class="card-thumb"><img src="${escapeAttr(img)}" alt="" loading="lazy" onerror="this.closest('.card-thumb').style.display='none'"></div>` : ''}
@@ -2856,6 +3243,31 @@ function closeNoteView() {
     state.currentNote = null;
 }
 
+function toggleImportantCurrent() {
+    if (!state.currentNote) return;
+    const { type, id } = state.currentNote;
+    const list = type === 'task' ? state.tasks : state.notes;
+    const item = list.find(i => i.id === id);
+    if (!item) return;
+    item.important = !item.important;
+    saveState();
+    renderAll();
+    showToast(t('toastSaved'));
+}
+
+function archiveCurrent() {
+    if (!state.currentNote) return;
+    const { type, id } = state.currentNote;
+    const list = type === 'task' ? state.tasks : state.notes;
+    const item = list.find(i => i.id === id);
+    if (!item) return;
+    item.archived = !item.archived;
+    saveState();
+    closeNoteView();
+    renderAll();
+    showToast(t('toastSaved'));
+}
+
 function editCurrentNote() {
     if (!state.currentNote) return;
     const { type, id } = state.currentNote;
@@ -2908,6 +3320,7 @@ function openCreate() {
     const contentEl = document.getElementById('editorContent');
     contentEl.innerHTML = '';
     state.savedRange = null;
+    renderEditorFolderSelect(state.activeFolder || '');
     document.getElementById('editorPage').classList.add('active');
     setTimeout(() => document.getElementById('editorName').focus(), 100);
 }
@@ -2921,6 +3334,7 @@ function openEdit(type, id) {
     document.getElementById('editorTitle').textContent = t('edit');
     document.getElementById('editorName').value = item.name || '';
     document.getElementById('editorContent').innerHTML = item.content || '';
+    renderEditorFolderSelect(item.folder || '');
     state.savedRange = null;
     document.getElementById('editorPage').classList.add('active');
 }
@@ -2941,17 +3355,22 @@ function saveEditor() {
         showToast(t('empty'));
         return;
     }
+    const folderSel = document.getElementById('editorFolder');
+    const folderVal = folderSel ? folderSel.value : '';
     if (state.editing) {
         const list = state.editing.type === 'task' ? state.tasks : state.notes;
         const item = list.find(i => i.id === state.editing.id);
-        if (item) { item.name = name; item.content = content; }
+        if (item) { item.name = name; item.content = content; item.folder = folderVal; }
     } else {
         const item = {
             id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
             name: name,
             content: content,
             done: false,
-            created: Date.now()
+            created: Date.now(),
+            folder: folderVal,
+            important: false,
+            archived: false
         };
         if (state.editorType === 'task') state.tasks.unshift(item);
         else state.notes.unshift(item);
@@ -3280,6 +3699,7 @@ function exportAll() {
         exportedAt: new Date().toISOString(),
         tasks: state.tasks,
         notes: state.notes,
+        folders: state.folders,
         dateEvents: state.dateEvents
     };
     const ok = downloadFile(`qnotes-backup-${dateKey(new Date())}.json`, JSON.stringify(payload, null, 2));
@@ -3312,7 +3732,10 @@ function normalizeItem(raw) {
         name: raw.name || '',
         content: raw.content || '',
         done: !!raw.done,
-        created: raw.created || Date.now()
+        created: raw.created || Date.now(),
+        folder: raw.folder || '',
+        important: !!raw.important,
+        archived: !!raw.archived
     };
 }
 
@@ -3330,6 +3753,12 @@ function importData(data) {
             if (!it || typeof it !== 'object') return;
             if (it.type === 'note') incomingNotes.push(it);
             else incomingTasks.push(it);
+        });
+    }
+
+    if (Array.isArray(data.folders)) {
+        data.folders.forEach(f => {
+            if (f && f.id && f.name && !state.folders.some(x => x.id === f.id)) state.folders.push({ id: f.id, name: f.name });
         });
     }
 
@@ -4028,6 +4457,7 @@ function saveStoryEditor() {
             s.text = JSON.parse(JSON.stringify(storyDraft.text || { x: 50, y: 50, scale: 1 }));
         }
     } else {
+        if (limitBlocked('stories')) { closeStoryEditor(); limitDialog('stories'); return; }
         state.stories.unshift({
             id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             content: storyDraft.content,
